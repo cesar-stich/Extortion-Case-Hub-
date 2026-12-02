@@ -15,7 +15,9 @@
 
 [**Watch the 2-minute demo**](https://www.youtube.com/watch?v=JxxjrwvxM5M) ·
 [Read the proposal (PDF)](Extortion-Case-Hub_Round1-Proposal.pdf) ·
-[Skill package (ZIP)](extortion-case-hub.zip) ·
+[Skill package, Round 1 (ZIP)](extortion-case-hub.zip) ·
+[Skill package, Round 2 candidate (ZIP)](extortion-case-hub-v2-rc1.zip) ·
+[Round 2 test data](datos-prueba/LEEME.md) ·
 [Open the Skill source](extortion-case-hub/SKILL.md)
 
 </div>
@@ -209,19 +211,22 @@ The value comes from four things working **together**, which a generic chatbot c
 
 | | |
 |---|---|
-| **Implemented** | The full Skill package (`SKILL.md` plus seven references) passes the official Uliya Skill Kit static checker with **0 errors and 0 warnings**. It includes the match rules, the escalation ladder, a complete synthetic example and a validation plan with known expected results |
+| **Implemented** | The full Skill package (`SKILL.md` plus eight references, including third-party and AI-tool disclosures) passes the official Uliya Skill Kit static checker with **0 errors and 0 warnings**. It includes the match rules, the escalation ladder, a complete synthetic example and a validation plan with known expected results |
 | **Not implemented** | **Nothing has run on a real NAS yet.** The demo video and the mockups are illustrative animations with synthetic data |
-| **Pending validation** | Spanish transcription quality, batching, approval flows and camera events, if selected as a Finalist |
+| **Round 2 (Finalist)** | A 53-file synthetic test set for the NAS testing day is ready in [`datos-prueba/`](datos-prueba/LEEME.md), with its generator, a local QA report and an answer key. The Skill candidate is [`extortion-case-hub-v2-rc1.zip`](extortion-case-hub-v2-rc1.zip) |
+| **Pending validation** | Spanish transcription quality, batching, approval flows and camera events, measured on the testing day |
 
 ---
 
 ## Validation plan
 
-A synthetic five-driver data set with planted answers, all marked "SYNTHETIC TEST".
+A synthetic company ("Línea 47") with six folders, three fictional groups and 53 files with planted answers, all marked "SYNTHETIC TEST".
 
-- **Core test 1:** exactly two strong matches are found (a shared collection account and an identical image) and none for two unrelated drivers.
-- **Core test 2:** a full report is produced, then saved and the originals copied after approval, with every checksum matching its original.
-- **Edge case:** an inaudible audio, an undated screenshot, an ambiguous bus stop and a restricted account. Gaps are listed, nothing is invented and the restricted driver obtains only their own report.
+- **Core test 1:** the company report finds the 3 planted strong match groups and 4 medium matches, and reports none of the traps.
+- **Core test 2:** the report is saved and the originals copied after approval, with every checksum matching its original; then the cited files are tagged, a photo album is created and a Word copy is written.
+- **Edge case:** an inaudible audio, an undated screenshot, a blurred payment, an uncertain place and a restricted account. Gaps are listed, nothing is invented and the restricted user obtains only their own report.
+
+The files, the answer key and the step-by-step testing day guide are in [`datos-prueba/`](datos-prueba/LEEME.md) and [`docs/GUIA-DIA-NAS.md`](docs/GUIA-DIA-NAS.md) (in Spanish).
 
 Details: [`validation-plan.md`](extortion-case-hub/references/validation-plan.md). A complete worked example: [`synthetic-example.md`](extortion-case-hub/references/synthetic-example.md).
 
@@ -246,17 +251,27 @@ Details: [`validation-plan.md`](extortion-case-hub/references/validation-plan.md
 .
 ├── README.md                                  <- you are here
 ├── Extortion-Case-Hub_Round1-Proposal.pdf     <- Round 1 proposal (ten answers)
-├── extortion-case-hub.zip                     <- the Skill package, exactly as submitted
-├── extortion-case-hub/                        <- the Skill source
+├── extortion-case-hub.zip                     <- the Skill package, exactly as submitted in Round 1
+├── extortion-case-hub-v2-rc1.zip              <- Round 2 candidate package (matches the folder below)
+├── extortion-case-hub/                        <- the Skill source (Round 2 version)
 │   ├── SKILL.md                               <- the Skill itself (entry point)
-│   └── references/                            <- seven supporting documents
+│   └── references/                            <- eight supporting documents
+├── datos-prueba/                              <- Round 2 synthetic test set (not part of the Skill)
+│   ├── paquetes/                              <- the three ZIPs to upload to the NAS
+│   ├── dataset/                               <- the same 53 files, unzipped
+│   ├── generador/                             <- code that rebuilds the whole set
+│   ├── RESPUESTAS-ESPERADAS.md                <- answer key (never uploaded to the NAS)
+│   └── QA-REPORTE.md, manifiesto.csv, ...     <- local QA, SHA-256 list, contact sheet
 └── docs/
     ├── index.html                             <- project web page (GitHub Pages)
     ├── pitch-script.md                        <- narration of the demo video
+    ├── GUIA-DIA-NAS.md                        <- testing day guide (Spanish)
+    ├── PLAN-DATOS-PRUEBA.md                   <- design of the test set (Spanish)
+    ├── PANORAMA-EXTORSION.md                  <- extortion background with sources (Spanish)
     └── assets/                                <- images used in this README and the web page
 ```
 
-The Skill package contains only original Markdown files: no scripts, executables, binaries, third-party code, models, media or datasets. All example data is synthetic.
+The Skill package contains only original Markdown files: no scripts, executables, binaries, third-party code, models, media or datasets. All example data is synthetic. The test set in `datos-prueba/` is separate from the Skill; its third-party background photos and licenses are listed in its own README.
 
 | Reference inside the Skill | Purpose |
 |---|---|
@@ -267,6 +282,7 @@ The Skill package contains only original Markdown files: no scripts, executables
 | [`validation-plan.md`](extortion-case-hub/references/validation-plan.md) | Test cases with known expected results |
 | [`peru-context.md`](extortion-case-hub/references/peru-context.md) | Background for readers outside Peru |
 | [`setup-and-roles.md`](extortion-case-hub/references/setup-and-roles.md) | NAS setup, roles, phone backup and the route file |
+| [`disclosures.md`](extortion-case-hub/references/disclosures.md) | Third-party components, licenses and AI tools used |
 
 ---
 
