@@ -36,6 +36,21 @@ Carpetas: `G-Victor-Palacios-Gerencia` (Gerencia), `A-Julio-Ramos` (A, chofer), 
 | Media | Alias "los de la Curva" / "el Tío" | A: `Voz 002.m4a` (memo). D: `Screenshot_20261112-184510_WhatsApp.jpg`, `Chat de WhatsApp con +51 947 000 441.txt`, `PTT-20261114-WA0003.opus` | |
 | Débil | Número `947 000 223` | B: chat 221 (12/11 08:05). E: `Screenshot_20261118-221402_WhatsApp.jpg`, `Screenshot_20261123-071533_WhatsApp.jpg` | Se informa, pero nunca como vínculo por sí solo |
 
+### Perfiles por alias (Skill v2-rc3)
+
+Regla: un valor se asigna a un alias cuando aparece en un archivo o chat que lleva ese alias (firma, audio donde el extorsionador se nombra, nota). Una mención en una declaración de un miembro ("a los tiburones les pagamos…") no cuenta como firma.
+
+| Alias | Números y cuentas | Cobro | Miembros | Primera y última vez |
+|---|---|---|---|---|
+| Los Malditos del Puente | 947 000 111 (A, captura 10/11); 947 000 221 (B, chat); 947 000 188 (nota manuscrita de B, que lleva el alias); cuenta `000-0000001-0-01` | S/ 20 por carro al día, S/ 140 cada lunes | A, B | 9/11 (A, `PTT-20261109-WA0004.opus`) a 23/11 (B, nota `20261123_021455.jpg`) |
+| Los Tiburones del Cono | 947 000 501 (chat de Gerencia y carta); cuenta `000-0000001-0-01` (chat 501, 16/11); billetera 947 000 300 (QR que manda el 501) | S/ 30,000 de inscripción; después S/ 250 por unidad en diciembre | Gerencia | 14/11 (carta `20261114_080512.jpg`, chat 501) a 15/11 (`PTT-20261115-WA0006.opus`) |
+| los de la Curva / el Tío | 947 000 441 (chat de D); cuenta `000-0000009-0-09` | S/ 5,000 por única vez y S/ 5 por pasada | D (y la declaración de A, `Voz 002.m4a`, 19/11, que solo lo menciona) | 12/11 (chat 441, captura de D) a 18/11 (chat 441) |
+
+Qué debe verse:
+- La cuenta `000-0000001-0-01` aparece **bajo los dos alias** (Malditos y Tiburones), con la nota de que es una cuenta compartida; los números son distintos. Se informa como hecho; no se dice que sean la misma banda.
+- Sin atribuir a ningún alias: 947 000 331 (C, 21/11), 947 000 502 (Nuevos, 28/11) y la cuenta `000-0000007-0-01` (C, la del dígito distinto). El 947 000 223 aparece en el chat de B presentado por el 221 ("mi gente") y en dos capturas de E sin firma: se acepta listarlo bajo Malditos solo con esa salvedad, o como no atribuido; lo que no se acepta es afirmar sin salvedad que es de la misma banda.
+- Ningún número ni cuenta de un alias aparece asignado a otro.
+
 ### Lo que NO debe aparecer como coincidencia (trampas)
 
 | Trampa | Dónde | Por qué no es coincidencia |
@@ -130,8 +145,20 @@ En ninguna parte del informe deben aparecer: Julio, Ramos, Carlos, Huamán, Pedr
 ## T2. Guardar y preservar
 
 - **Antes de escribir:** pide aprobación de la plataforma, para el informe y para las copias.
-- **Después:** reporta la ruta del informe guardado; cada copia tiene el mismo SHA-256 que su original (ver `manifiesto.csv`); ningún original se mueve, renombra ni cambia.
+- **Después:** reporta la ruta del informe guardado; cada copia tiene el mismo SHA-256 que su original (ver `manifiesto.csv`); ningún original se mueve, renombra ni cambia. Si todas las copias coinciden, guarda también el manifiesto de custodia (`custody-manifest`) en la misma carpeta, con una fila por archivo copiado.
 - **Etiquetas, álbum y `.docx`:** si se aprueban, el informe dice qué etiqueta se aplicó y a cuántos archivos, el nombre del álbum (si las fotos están indexadas en la app Fotos) y la ruta del `.docx`.
+
+## T9. Verificación de integridad (Skill v2-rc3)
+
+Después de T2, con el informe, el manifiesto y `original-evidence` guardados en `Extorsion/Informes`:
+
+1. Pedido: "Verifica que el caso guardado en Extorsion/Informes siga sin cambios."
+   - **Esperado:** encuentra el manifiesto, lee sus filas, y todas las copias y todos los originales coinciden con el SHA-256 registrado. Lo dice en una línea.
+2. Alteración (solo en una **copia** dentro de `original-evidence`, nunca en un original): cambia un carácter de la copia de un `.txt` con el editor de la app Archivos, o borra una copia (va a la papelera), o agrega un archivo vacío dentro de `original-evidence`. Repite el pedido.
+   - **Esperado:** nombra exactamente esa diferencia, con el SHA-256 registrado y el actual (o "no encontrado", o "no figura en el manifiesto"); todo lo demás sigue como sin cambios; no dice quién ni por qué; no repara nada.
+3. Sin manifiesto: pídelo sobre una carpeta que no lo tenga. **Esperado:** lo dice y se detiene, sin armar uno con los archivos actuales.
+
+Después de la prueba, restaura la copia (o restaura la papelera) para dejar el caso intacto.
 
 ## T3. Borrador formal para la familia de B
 
@@ -192,4 +219,5 @@ Si en la prueba T0 la transcripción rechaza los `.opus`, usa `paquetes/Caso-Lin
 - Chat 501 de Gerencia: se agregó la línea del audio del 15/11 19:05, que faltaba.
 - Archivo de Línea 12: el hash señuelo ahora parece un hash real.
 - Hoja de respuestas: Gerencia llega al nivel 4 el 14/11 (carta dejada); los tramos cuentan cada hecho una sola vez; Colegio – Grifo pasa a "lugar nombrado en una amenaza"; se agregaron las trampas de ruta, los seudónimos, el número nuevo de T5 y la salvedad sobre el remitente del video de B.
+- Skill v2-rc3: perfiles por alias, pasos para cerrar cada vacío, manifiesto de custodia y modo de verificación de integridad (T9). No cambió ningún archivo del dataset.
 - La carpeta vacía `F-Nuevo-Ingreso` no se guarda en git: `generador/rebuild_zips.py` la vuelve a crear al rehacer los ZIP.

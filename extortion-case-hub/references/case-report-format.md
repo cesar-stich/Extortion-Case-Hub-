@@ -36,7 +36,7 @@ Boilerplate is not content: the fixed labels of a payment app, the encryption no
 6. Cupos paid: one row per readable payment capture (date, amount, currency, destination as written, source file). Unreadable captures are listed but not summed. Payments mentioned only in a chat, a memo or a document are listed as "stated, not verified" and not summed.
 7. Payments and what followed: for each readable payment, the threats, attacks or deaths recorded after it, as dated facts ("paid S/ 140 on 16 Nov; note left at the depot on 23 Nov").
 8. Evidence index: file name, member folder (or member label), type, size, original times, media metadata when present, SHA-256.
-9. Gaps: unreadable, undated, inaudible, failed or inaccessible items.
+9. Gaps: unreadable, undated, inaudible, failed or inaccessible items, each with the documentation step that would close it. Allowed steps are only about keeping and documenting evidence: export the whole chat with its media from the phone, keep the original file instead of a forwarded copy, write down the date from memory and mark it as a member statement, back up the file to the NAS today. Never suggest contacting, paying, negotiating with or confronting anyone, and never suggest deleting anything.
 
 ## 2. Company report
 
@@ -44,12 +44,13 @@ Boilerplate is not content: the fixed labels of a payment app, the encryption no
 2. Overview: members affected, incidents, distinct phone numbers seen, distinct collection accounts seen, total cupos paid per currency.
 3. Escalation board: one line per member with level, date reached and justifying quote or image description.
 4. Cross-member matches: grouped by strength as defined in [Cross-case rules](cross-case-rules.md), each with the members, the shared value and the source file of every occurrence.
-5. Route segments: incidents per segment between consecutive stops of the route file, each event counted once with all its source files; places named only in threats and uncertain locations listed apart.
-6. Payments and what followed, for the whole company.
-7. Per-member driver report sections 3 to 6, condensed.
-8. Combined evidence index and gaps.
-9. Saved outputs, when Steps 9 and 11 ran: report path, copy folder with the checksum result, tag names and counts, album name and count, Word copy path.
-10. Closing statement: "Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible; that assessment belongs to the police and the prosecutor."
+5. Alias profiles: one row per alias or group name, with the phone numbers, accounts or wallets and demand patterns found in files signed with it, the members whose files carry it, and the first and last date seen with their source files. A number or account that appears under more than one alias is repeated under each, with a note that it is shared. Numbers and accounts that no signed file ties to an alias are listed apart as "unattributed". Show how long each value was in use, never a conclusion about who is behind an alias; a phone number that changes while an account stays the same is reported as that fact.
+6. Route segments: incidents per segment between consecutive stops of the route file, each event counted once with all its source files; places named only in threats and uncertain locations listed apart.
+7. Payments and what followed, for the whole company.
+8. Per-member driver report sections 3 to 6, condensed.
+9. Combined evidence index and gaps.
+10. Saved outputs, when Steps 9 and 11 ran: report path, copy folder with the checksum result, custody manifest path, tag names and counts, album name and count, Word copy path.
+11. Closing statement: "Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible; that assessment belongs to the police and the prosecutor."
 
 ## 3. Indicator exchange file
 
@@ -64,3 +65,7 @@ Markdown, safe to hand to another company:
 - Phone numbers used by the extortioners, marked "low reliability: disposable numbers".
 
 Never include member names or numbers, plates of member buses, file paths or file contents.
+
+## 4. Integrity check result
+
+Shown after Step 12. Header: the folder checked, the manifest it used and the number of rows. Then one line per count: copies unchanged, copies changed, copies missing, files in the folder that are not in the manifest, originals unchanged, changed or not found. For every difference give the path, the recorded SHA-256 and the current SHA-256 (or "not found"). Close with: "A difference shows that a file is not what was recorded. It does not show who changed it or why." When everything matches, say so in one line and list nothing else.

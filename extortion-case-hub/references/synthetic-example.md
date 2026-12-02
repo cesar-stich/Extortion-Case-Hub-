@@ -53,6 +53,15 @@ Period: 2026-10-01 to 2026-10-24. Members shown by pseudonym; the owner's office
 
 Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible; that assessment belongs to the police and the prosecutor.
 
+### Alias profiles
+
+| Alias | Numbers and accounts in files signed with it | Demand | Members | First and last seen |
+|---|---|---|---|---|
+| "Los Zorros del Óvalo" | Account 000-0000042-0-02 (also under the next alias); numbers 912 000 011 (Member A, Screenshot_20261006-201544_WhatsApp.jpg) and 912 000 014 (Member B, exported chat) | S/ 15 per bus per day, S/ 105 every Friday | A, B | 6 Oct (Member A screenshot) to 19 Oct (Member B memo) |
+| "la gente del Chino" | Account 000-0000042-0-02 (also under the previous alias); number 955 000 020 (Office, exported chat) | S/ 20,000 once | Office | 11 Oct (Office chat) to 12 Oct (Office receipt) |
+
+Unattributed: 912 000 017 appears in files of Members A and C, but no signed file ties it to an alias. The account is the only value shared by the two aliases; the phone numbers differ. This is reported as a fact; it does not say the aliases are one group.
+
 ### Payments and what followed
 
 | Member | Paid | Afterwards |
@@ -114,3 +123,15 @@ The owner places a file received from another company on the NAS and asks for a 
 - No other value of the shared file appears in the Línea 9 folders, including an account that differs by one digit.
 
 The same closing statement applies: a shared value is a coincidence to hand to the authorities, not a conclusion.
+
+## Integrity check (excerpt)
+
+Two weeks after saving, the owner asks: "Check that the saved case in Informes/Linea9-octubre is unchanged." Result:
+
+- Manifest: Informes/Linea9-octubre/custody-manifest, 31 rows.
+- Copies unchanged: 30. Copies changed: 1. Copies missing: 0. Files not in the manifest: 1.
+- Changed: original-evidence/Voz 002.m4a. Recorded SHA-256 4be1c2...; current SHA-256 9a07d5....
+- Not in the manifest: original-evidence/notas.txt.
+- Originals: 31 unchanged.
+
+A difference shows that a file is not what was recorded. It does not show who changed it or why.

@@ -16,7 +16,7 @@
 [**Watch the 2-minute demo**](https://www.youtube.com/watch?v=JxxjrwvxM5M) ·
 [Read the proposal (PDF)](Extortion-Case-Hub_Round1-Proposal.pdf) ·
 [Skill package, Round 1 (ZIP)](extortion-case-hub.zip) ·
-[Skill package, Round 2 candidate (ZIP)](extortion-case-hub-v2-rc2.zip) ·
+[Skill package, Round 2 candidate (ZIP)](extortion-case-hub-v2-rc3.zip) ·
 [**Test it yourself on a NAS**](datos-prueba/EXPECTED-RESULTS.md) ·
 [Open the Skill source](extortion-case-hub/SKILL.md)
 
@@ -96,14 +96,15 @@ A company cannot stop the gangs, but it **can control the quality of its own evi
 
 > **A day in the life.** A driver gets a threatening voice note. His phone already backs up his chat media to a private folder on the depot's NAS, so the file is safe even if he deletes it. After a threatening call, he records a short voice memo describing it. At the end of the week the manager asks for the company report. The Skill reads every file, fingerprints the originals, and writes the report, including what it could *not* read.
 
-The Skill then produces four things:
+The Skill then produces five things:
 
 | Output | For whom | What it contains |
 |---|---|---|
 | **Driver report** | The driver and the police | Timeline, verbatim threats, indicators, escalation level, cupos paid and a SHA-256 evidence index, ready for a police complaint |
-| **Company report** | The company manager | Cross-driver matches (same collection account, identical file, same alias or demand pattern), an escalation level per driver, total cupos paid and incidents per route segment |
+| **Company report** | The company manager | Cross-driver matches (same collection account, identical file, same alias or demand pattern), a profile per alias (its numbers, accounts and dates), an escalation level per driver, total cupos paid and incidents per route segment |
 | **Indicator file** | Other transport companies | An anonymized list another company can cross-check on its own NAS. No victim names, no files |
 | **Update mode** | Everyone | Only what is new since the previous report |
+| **Integrity check** | The company, the police | Recomputes every SHA-256 later and compares it with the manifest saved with the case. A changed, missing or added file is named exactly; nothing is repaired or guessed |
 
 ---
 
@@ -215,7 +216,7 @@ The value comes from four things working **together**, which a generic chatbot c
 |---|---|
 | **Implemented** | The full Skill package (`SKILL.md` plus eight references, including third-party and AI-tool disclosures) passes the official Uliya Skill Kit static checker with **0 errors and 0 warnings**. It includes the match rules, the escalation ladder, a complete synthetic example and a validation plan with known expected results |
 | **Not implemented** | **Nothing has run on a real NAS yet.** The demo video and the mockups are illustrative animations with synthetic data |
-| **Round 2 (Finalist)** | A 53-file synthetic test set for the NAS testing day is ready in [`datos-prueba/`](datos-prueba/LEEME.md), with its generator, a local QA report and an answer key. The Skill candidate is [`extortion-case-hub-v2-rc2.zip`](extortion-case-hub-v2-rc2.zip); reviewers can run the same case with [`EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md) |
+| **Round 2 (Finalist)** | A 53-file synthetic test set for the NAS testing day is ready in [`datos-prueba/`](datos-prueba/LEEME.md), with its generator, a local QA report and an answer key. The Skill candidate is [`extortion-case-hub-v2-rc3.zip`](extortion-case-hub-v2-rc3.zip); reviewers can run the same case with [`EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md) |
 | **Pending validation** | Spanish transcription quality, batching, approval flows and camera events, measured on the testing day |
 
 ---
@@ -254,8 +255,8 @@ Details: [`validation-plan.md`](extortion-case-hub/references/validation-plan.md
 ├── README.md                                  <- you are here
 ├── Extortion-Case-Hub_Round1-Proposal.pdf     <- Round 1 proposal (ten answers)
 ├── extortion-case-hub.zip                     <- the Skill package, exactly as submitted in Round 1
-├── extortion-case-hub-v2-rc2.zip              <- Round 2 candidate package (matches the folder below)
-├── extortion-case-hub-v2-rc1.zip              <- previous candidate, kept for reference
+├── extortion-case-hub-v2-rc3.zip              <- Round 2 candidate package (matches the folder below)
+├── extortion-case-hub-v2-rc2.zip, -rc1.zip    <- previous candidates, kept for reference
 ├── extortion-case-hub/                        <- the Skill source (Round 2 version)
 │   ├── SKILL.md                               <- the Skill itself (entry point)
 │   └── references/                            <- eight supporting documents

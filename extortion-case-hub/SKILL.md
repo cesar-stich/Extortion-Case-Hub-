@@ -1,6 +1,6 @@
 ---
 name: extortion-case-hub
-description: Private, on-device extortion case hub for urban public transport companies whose drivers and fare collectors receive "cupo" (protection money) threats. It turns the voice notes, chat screenshots, exported chats, photos, payment captures and optional camera events that members store on the company NAS into hash-verified reports - one per driver for the police complaint, and one per company with cross-member indicator matches, escalation levels, cupos paid and the route segments where incidents cluster - plus an anonymized indicator file other transport companies can cross-check. With approval it saves the report, keeps hash-checked copies of the originals, tags the cited files, builds a photo album and writes a Word copy. Use when a transport company owner, manager or driver says they are being extorted or threatened, asks for an extortion or cupo report, asks what is new since the last report, or wants to compare their case indicators with another company.
+description: Private, on-device extortion case hub for urban public transport companies whose drivers and fare collectors receive "cupo" (protection money) threats. It turns the voice notes, chat screenshots, exported chats, photos, payment captures and optional camera events that members store on the company NAS into hash-verified reports - one per driver for the police complaint, and one per company with cross-member indicator matches, alias profiles, escalation levels, cupos paid and the route segments where incidents cluster - plus an anonymized indicator file other companies can cross-check. With approval it saves the report, keeps hash-checked copies of the originals, tags the cited files, builds a photo album and writes a Word copy; it can later re-verify the saved copies. Use when a transport owner, manager or driver says they are being extorted or threatened, asks for an extortion or cupo report, what is new since the last report, wants to compare indicators with another company, or check a saved case folder.
 ---
 
 # Goal
@@ -13,6 +13,7 @@ This Skill runs on the company NAS and does the part the company controls: colle
 2. **Company report**: all members the requesting administrator may access, with indicator matches between members, escalation per member, total cupos paid, and incident counts per route segment.
 3. **Indicator exchange file**: an anonymized list of collection accounts, file hashes, aliases, distinctive phrases and route segments that another transport company can cross-check on its own NAS, with no victim names and no files.
 4. **Update mode**: only what is new since the previous report.
+5. **Integrity check**: later proof that the saved copies and the originals still match the SHA-256 values recorded when the case was saved.
 
 What the Skill never does: it does not decide that cases belong to the same group, does not identify or name suspects, does not contact anyone, does not advise paying or negotiating, does not send real-time alerts and does not file the complaint. A match only states a verifiable fact, for example "the same collection account appears in the files of members A and B"; the assessment belongs to the police and the prosecutor. It never deletes, moves, edits or renames an original file.
 
@@ -20,7 +21,7 @@ What the Skill never does: it does not decide that cases belong to the same grou
 
 Ask only what the chosen mode needs, in the language of the user, and keep answers verbatim.
 
-1. **Mode** (required): driver report, company report, update since the last report, export indicator file, or cross-check another company file.
+1. **Mode** (required): driver report, company report, update since the last report, export indicator file, cross-check another company file, or verify a saved case folder.
 2. **Evidence folders** (required): the company case folder and the member subfolders the user names. For a driver report, only that member folder. Do not guess paths and do not add folders the user did not name.
 3. **Period** (required): start and end dates. In update mode, the date of the previous report, which the user gives or which appears in a saved report the user points to. If the evidence was copied to the NAS recently, file dates can show the copy date instead of the date of the threat; dates written in file names, screenshots, chats and photo metadata are still used for the timeline.
 4. **Route file** (optional, company report): a document the company keeps with the ordered list of stops and main streets of its route.
@@ -30,6 +31,7 @@ Ask only what the chosen mode needs, in the language of the user, and keep answe
 8. **Output folder** (only for saving): a NAS folder the user names.
 9. **Other company file** (only for cross-check mode): the NAS path where the user placed the indicator file received from another company.
 10. **Extras after saving** (optional): whether to tag the cited files, build a photo album of the photo evidence and write a Word copy of the report, and the case name to use in tag and album names. Each extra needs platform approval.
+11. **Saved case folder** (only for verify mode): the output folder where the report and the custody manifest were saved.
 
 Never ask for passwords, banking credentials or any contact detail of the extortioner.
 
@@ -43,7 +45,7 @@ Never ask for passwords, banking credentials or any contact detail of the extort
 - `ug-document` → `document-agent`
 - `ug-surveillance` → `security-monitor-agent`
 
-Actions relied on at generation time: `find`, `stat`, `sha256sum`, `mkdir`, `cpmv` with copy type (ug-filesystem); `batch-transfer` in copy mode (file-workflow); `scan-dedupe`, `mediainfo`, `tag-add`, `tag-add-file` (ug-filemgr); `vision-ocr`, `vision-vlm`, `search-picture`, `create-album` (ug-photo); `audio-transcription`, `process-materials`, `save-text` (ug-knowledge); `qa` with the extraction intent, and `writing` with the formal style or with finished content for a Word copy (ug-document); `event-timeline`, `event-evidence` (ug-surveillance).
+Actions relied on at generation time: `find`, `stat`, `cat`, `sha256sum`, `mkdir`, `cpmv` with copy type (ug-filesystem); `batch-transfer` in copy mode (file-workflow); `scan-dedupe`, `mediainfo`, `tag-add`, `tag-add-file` (ug-filemgr); `vision-ocr`, `vision-vlm`, `search-picture`, `create-album` (ug-photo); `audio-transcription`, `process-materials`, `save-text` (ug-knowledge); `qa` with the extraction intent, and `writing` with the formal style or with finished content for a Word copy (ug-document); `event-timeline`, `event-evidence` (ug-surveillance).
 
 Read these references when building reports:
 
@@ -110,11 +112,12 @@ Using only facts returned by the upstream steps, never values from the synthetic
 - escalation level per member with the quote or image that justifies it;
 - cupos paid, summed per currency only from readable payment captures;
 - payments and what followed: each readable payment next to the threats, attacks or deaths recorded after it, as dated facts;
+- company report only: a profile per alias or group name with the phone numbers, accounts and demand patterns found in files signed with it, the members whose files carry it and the first and last date seen, with numbers and accounts that no signed file ties to an alias listed apart as unattributed;
 - company report only: cross-member matches by strength, incidents per route segment with each event counted once, places named only in threats listed apart, and members shown by pseudonym unless the user chose real names;
 - the same account, file or phone number found under different aliases is listed once, with every alias next to it; groups are never merged;
 - deaths and injuries are reported only as statements of a member or of the company, with the source file, never with a conclusion about who caused them;
 - with pseudonyms, member folder names are replaced by the member label everywhere, including the paths shown in the evidence index, and names of members, relatives, schools and home addresses inside quotes are replaced as the format reference describes;
-- gaps: unreadable, undated, inaudible, uncertain location, inaccessible folders and failed files.
+- gaps: unreadable, undated, inaudible, uncertain location, inaccessible folders and failed files, each with the documentation step that would close it, as the format reference describes.
 
 Show the result in the language of the user with a short content warning, keep quotes verbatim in their original language with a short translation in brackets when the user writes in another language, and state that matches are facts for the authorities to assess, not conclusions.
 
@@ -131,7 +134,9 @@ Only after the user agrees and names an output folder:
 1. `delegate --target knowledge-agent --instruction 'Save the following Markdown text as a new note with the filename hint extortion-case-report inside the output folder the user named in this conversation. Do not overwrite any existing file and return the verified saved path. Text to save: the full report built in this conversation.'`
 2. `delegate --target file-agent --instruction 'Create a subfolder named original-evidence inside the output folder the user named in this conversation, then copy as one approved batch, never move, each of these original files into it, renaming on conflict instead of overwriting: every real path listed in the evidence index of the report. Then return the SHA-256 checksum of each copy next to the checksum of its original and list any file that failed or whose checksums differ.'`
 
-A copy is verified only when both checksums match. A saved note is not proof that it is already searchable in the knowledge index.
+3. Only when every copy was verified: `delegate --target knowledge-agent --instruction 'Save the following Markdown table as a new note with the filename hint custody-manifest inside the output folder the user named in this conversation. Do not overwrite any existing file and return the verified saved path. Table to save: one row per copied file with the real path of the original, the real path of its copy, the SHA-256 of the original, the SHA-256 of the copy and the size, exactly as returned by the previous step.'` If some copies failed or differ, say the manifest was not saved and why.
+
+A copy is verified only when both checksums match. A saved note is not proof that it is already searchable in the knowledge index. The manifest keeps real paths, so it stays in the case folder and is never part of the indicator file.
 
 ## Step 10: indicator exchange (optional)
 
@@ -150,11 +155,20 @@ Only after Step 9 finished and the user asked for these extras. Each one is inde
 
 Report each tag name and count, the album name and count, and the document path exactly as returned. If the album search finds no photos, tell the user that the case folder must be added to the photo library scope on the NAS before an album can be created.
 
+## Step 12: verify a saved case folder (read only, optional)
+
+Only when the user asks to check that a saved case is unchanged and names the output folder used in Step 9.
+
+1. `delegate --target file-agent --instruction 'In exactly the folder the user named in this conversation, find the file whose name contains custody-manifest and return its full text exactly as written. If there is no such file, or more than one, say so and return nothing else. Do not change anything.'`
+2. `delegate --target file-agent --instruction 'For exactly these files, the copy paths and the original paths listed in the manifest returned by the previous step, listed one by one, return whether each exists and its current SHA-256 checksum. Then list every file inside the original-evidence subfolder of the folder the user named that is not in that list. Do not change, copy, move or delete anything.'`
+
+Compare in the parent, row by row, with the checksums recorded in the manifest. Report counts and then each difference: copies unchanged, copies changed (recorded and current SHA-256), copies missing, files in the folder that are not in the manifest, and originals unchanged, changed or not found. A difference shows that a file is not what was recorded; it does not show who changed it or why, and an original that is not found may simply have been moved by its owner. If there is no manifest, or Step 9 saved no verified copies, say so and stop; never rebuild a manifest from the current files. Never repair, restore or overwrite anything.
+
 # Completion and failure
 
 Check every delegation result before starting dependent work.
 
-- `completed`: continue only when the result contains what the next step needs (paths after Step 1, text after Steps 2 to 4, checksums after Step 6, a saved path or copy list after Steps 8 and 9, tag counts, an album name or a document path after Step 11). If a required value is missing, say the step completed without usable data and stop the steps that depend on it; never guess or fill in content.
+- `completed`: continue only when the result contains what the next step needs (paths after Step 1, text after Steps 2 to 4, checksums after Step 6, a saved path or copy list after Steps 8 and 9, the manifest text after Step 12.1, current checksums after Step 12.2, tag counts, an album name or a document path after Step 11). If a required value is missing, say the step completed without usable data and stop the steps that depend on it; never guess or fill in content.
 - `failed`: stop the dependent steps, tell the user which step and which expert failed and the safe error facts, and keep everything already confirmed. A failed transcription or camera query becomes a gap; it does not block the rest of the report.
 - `cancelled`: report the step as not done. Do not retry automatically, because a repeated save or copy can duplicate files. Offer to try again only if the user asks.
 - `waiting_user`: relay the question of the expert, wait for the answer and let the same delegation resume; do not start a parallel task.

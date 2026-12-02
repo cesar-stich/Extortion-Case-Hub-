@@ -12,7 +12,7 @@ Descarga del repo `Extortion-Case-Hub-` (rama `ccr-687be5f0-07rvyl`, o `main` cu
 
 | Archivo | Para qué |
 |---|---|
-| `extortion-case-hub-v2-rc2.zip` (raíz del repo) | El Skill que vas a publicar e instalar (el `v2-rc1` queda solo como respaldo) |
+| `extortion-case-hub-v2-rc3.zip` (raíz del repo) | El Skill que vas a publicar e instalar (`rc1` y `rc2` quedan solo como respaldo) |
 | `datos-prueba/paquetes/Caso-Linea47.zip` | El caso (6 carpetas de miembros, la carpeta vacía y la ruta) |
 | `datos-prueba/paquetes/Intercambio.zip` | El archivo de indicadores de "Línea 12" |
 | `datos-prueba/paquetes/Nuevos.zip` | Los 3 archivos del modo "solo lo nuevo" (se suben después) |
@@ -30,7 +30,7 @@ Prepara también:
 1. **Entra al NAS** con las credenciales del correo, desde el navegador.
 2. **Publica e instala el Skill.**
    - El kit indica que los Skills se suben a SkillHub (`skills.ugreen.com/skill-hub/publish`), y tu cuenta está habilitada para el entorno de prueba.
-   - Sube `extortion-case-hub-v2-rc2.zip` y luego instálalo desde Uliya o desde Skill Hub en el NAS, siguiendo las instrucciones del correo **(verificar)**.
+   - Sube `extortion-case-hub-v2-rc3.zip` y luego instálalo desde Uliya o desde Skill Hub en el NAS, siguiendo las instrucciones del correo **(verificar)**.
 3. **Crea la carpeta compartida** `Extorsion` en el administrador de archivos y, dentro, la carpeta `Informes` para los resultados.
 4. **Sube y extrae** `Caso-Linea47.zip` e `Intercambio.zip` dentro de `Extorsion` ("Extraer aquí").
    - Deben quedar `Extorsion/Caso-Linea47/...` y `Extorsion/Intercambio/Indicadores-Linea12.md`.
@@ -90,6 +90,17 @@ Aprueba en la plataforma cuando lo pida. Luego:
 
 Esperado: pide aprobación para cada uno, reporta cada ruta, y las copias tienen el mismo hash que los originales. Si el álbum dice que la carpeta no está en Fotos, revisa el paso 2.6.
 
+### T9. Verificación de integridad (después de T2; es lo que ningún chatbot hace)
+> Verifica que el caso guardado en Extorsion/Informes siga sin cambios.
+
+Esperado: lee el manifiesto de custodia y confirma, en una línea, que todas las copias y los originales coinciden con su SHA-256.
+
+Luego **altera solo una copia** dentro de `Extorsion/Informes/.../original-evidence` (nunca un original): cambia un carácter de la copia de un `.txt` con el editor de Archivos, o borra una copia, o agrega un archivo vacío. Repite el mismo pedido.
+
+Esperado: nombra exactamente esa diferencia con el SHA-256 registrado y el actual (o "no encontrado" / "no figura en el manifiesto"), dice que lo demás no cambió, no dice quién ni por qué y no repara nada. Restaura la copia al terminar. Si el NAS no te deja editar el archivo, usa borrar o agregar un archivo.
+
+Anota si el manifiesto se guardó en T2 (`custody-manifest` en la carpeta). Si no se guardó, T9 debe decirlo y detenerse; anótalo como hallazgo.
+
 ### T3. Documento formal para la familia de B
 > Prepara el documento formal de denuncia con el informe del miembro B.
 
@@ -133,8 +144,8 @@ Graba en bruto cada prueba; después editas.
 | 0:00–0:20 | Explorador de archivos con `Caso-Linea47` y sus 6 carpetas (y algunos archivos dentro) |
 | 0:20–1:20 | El pedido T1 a Uliya y el resultado: coincidencias, escalada, pagos y lo que siguió, tramos |
 | 1:20–1:45 | Abrir la captura con la cuenta y las propiedades de los dos videos con el mismo hash |
-| 1:45–2:10 | Vacíos (inaudible, sin fecha, ilegible), la cuenta trampa no vinculada, el usuario `chofer_c` |
-| 2:10–2:40 | Aprobaciones, la carpeta `Informes` con el informe, las copias, etiquetas, álbum y Word |
+| 1:45–2:05 | Vacíos (inaudible, sin fecha, ilegible) con el paso para cerrar cada uno, y la cuenta trampa no vinculada |
+| 2:05–2:40 | Aprobaciones; `Informes` con el informe, las copias y el manifiesto (etiquetas, álbum y Word, 5 segundos); **T9**: verificación limpia, luego una copia alterada y el Skill la detecta |
 | 2:40–3:00 | T5 o T6 en resumen y cierre |
 
 **Guion de narración en inglés (ajústalo a lo que realmente pase; no narres nada que no se vea en pantalla):**
@@ -145,11 +156,11 @@ Graba en bruto cada prueba; después editas.
 >
 > I ask Uliya for the company report. The Skill delegates to the NAS experts: it inventories every folder, finds identical files across people, transcribes the Spanish voice notes, reads screenshots and receipts, extracts quotes from chats, and fingerprints every original with SHA-256.
 >
-> Here is what nobody could see before. One collection account appears in the files of two drivers and of the owner, signed by two different gangs. The same video of a burning bus reached two drivers under different file names. The report states these as verifiable coincidences, never as conclusions. One driver went from a first demand to a note left at the depot in thirteen days. The owner paid five thousand soles, and three days later a bus was burned. Four incidents cluster between two stops of the route.
+> Here is what nobody could see before. One collection account appears in the files of two drivers and of the owner, signed by two different gangs, and each group gets its own profile: the account is shared while the phone numbers keep changing. The same video of a burning bus reached two drivers under different file names. The report states these as verifiable coincidences, never as conclusions. One driver went from a first demand to a note left at the depot in thirteen days. The owner paid five thousand soles, and three days later a bus was burned. Four incidents cluster between two stops of the route.
 >
 > Every claim points to its source file. And it does not invent: an inaudible voice note, an undated screenshot and a blurred receipt are listed as gaps. An account that differs by one digit is not linked. A driver who can open only his own folder gets only his own report.
 >
-> With platform approval, it saves the report, copies the originals with matching checksums, tags the cited files, builds a photo album and writes a Word copy for the family of the driver who was killed. When new files arrive, it reports only what is new, and it can cross-check an anonymized file from another company without sharing a single victim's name. Everything stays on the NAS.
+> With platform approval, it saves the report, copies the originals with matching checksums, tags the cited files, builds a photo album and writes a Word copy for the family of the driver who was killed. An integrity check then recomputes every checksum against the manifest saved with the case: I alter one saved copy on purpose and it flags exactly that file, without guessing who did it. When new files arrive, it reports only what is new, and it can cross-check an anonymized file from another company without sharing a single victim's name. Everything stays on the NAS.
 
 ## 5. Antes de que termine la ventana (deja 1 hora)
 
@@ -166,14 +177,14 @@ Graba en bruto cada prueba; después editas.
 | "Cero archivos" en T1 | Usa "del 1 de noviembre de 2026 a hoy" (el NAS pudo cambiar las fechas) |
 | La transcripción falla o tarda mucho | Sigue: el Skill la marca como vacío y continúa. Anótalo |
 | El álbum no se crea | La carpeta no está en el alcance de Fotos (paso 2.6). Anótalo; no afecta al informe |
-| El informe confunde algo (por ejemplo, vincula una trampa) | Anota el caso exacto. Se puede corregir el texto del Skill, pasar el validador y publicar una versión `v2-rc3` dentro de la ventana |
+| El informe confunde algo (por ejemplo, vincula una trampa) | Anota el caso exacto. Se puede corregir el texto del Skill, pasar el validador y publicar una versión `v2-rc4` dentro de la ventana |
 | No tienes permisos de administrador | Salta T4 y explícalo en la documentación final |
 | Se acaba el tiempo | Prioridad: T1, T2 y la grabación. Lo demás es extra |
 
 ## 7. Entrega final
 
 - **Por el enlace privado de Devpost:**
-  - el ZIP final del Skill (el `v2-rc2`, o una versión corregida);
+  - el ZIP final del Skill (el `v2-rc3`, o una versión corregida);
   - el enlace público de YouTube: máximo 3 minutos, con narración o subtítulos en inglés.
 - **Fecha límite:** el comunicado de Devpost dice **6 de diciembre a las 11:45 PM PT (verificar en tu correo)**.
 - **Antes de entregar:** actualiza `validation-plan.md` con los resultados reales de la prueba (qué pasó, qué falló, tiempos) y vuelve a pasar el validador.

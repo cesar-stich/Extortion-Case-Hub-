@@ -26,6 +26,8 @@ Expected, checked against the answer key:
 - Route segments: each incident counted once even when several files report it; places only named in a threat listed apart; nicknames not in the route file and words that only look like stop names listed as uncertain or ignored.
 - Cupos paid summed only from readable captures; payments stated in chats, memos or documents listed and not summed.
 - With pseudonyms, member names, relatives' names and the name of a child's school do not appear anywhere in the company report.
+- An alias profile per group: numbers, accounts and demand pattern only from files that carry that alias, the first and last date with a source file, the shared account shown under both aliases without merging them, and numbers no signed file ties to an alias listed as unattributed.
+- Every gap comes with a documentation step that only concerns keeping evidence; no step tells anyone to contact, pay or confront.
 
 ## Core test case 2: save, preserve and extras
 
@@ -37,6 +39,16 @@ Expected:
 - After approval, the saved path is reported and every copy has the same SHA-256 as its original; no original is moved, renamed or changed.
 - The extras report tag names and counts, the album name and photo count (only when the case folder is in the photo app scope), and the Word copy path.
 - A failed extra does not change the saved report or the copies.
+
+## Core test case 3: integrity check
+
+Request, after test case 2: "Check that the saved case folder is unchanged."
+
+Expected:
+
+- The custody manifest saved in test case 2 is found and read; every copy and every original matches its recorded SHA-256; the answer says so in one line.
+- Then a person changes only a copy (alters one byte of a text copy, deletes a copy, or adds a file inside `original-evidence`), never an original, and repeats the request. The check names exactly that difference with the recorded and current SHA-256, reports everything else as unchanged, says nothing about who or why, and repairs nothing.
+- Without a manifest, the Skill says so and stops; it does not build one from the current files.
 
 ## Edge case: unreadable, undated, inaudible, uncertain, restricted
 
@@ -64,6 +76,7 @@ Expected:
 | Cited original files with a SHA-256 value | 100% |
 | Invented values for unreadable inputs | 0 |
 | Copies whose checksum equals the original | 100% |
+| Planted changes to a saved copy that the integrity check reports | all, with 0 false alarms |
 | Route segment counts equal to the answer key | all segments |
 | Names of members, relatives or schools in a pseudonymized report | 0 |
 | Spanish voice notes with a usable transcript | measured and reported, no target claimed |
@@ -73,7 +86,7 @@ Expected:
 
 1. Upload the archives and check that file dates were kept; check that one voice note of each format transcribes; install the Skill; add the case folder to the photo app scope; create the restricted user if the account allows it.
 2. Empty folder test; company report on two folders to measure time; full company report.
-3. Save, preserve and extras; formal document.
+3. Save, preserve and extras; formal document; integrity check, first clean and then after changing a copy.
 4. Update mode, cross-company check, restricted user and repeat run; record the demo video; back up logs and outputs before the reset.
 
 Any expected result that fails is reported as a failure in the final documentation; it is not hidden.
