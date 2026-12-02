@@ -31,7 +31,7 @@ Carpetas: `G-Victor-Palacios-Gerencia` (Gerencia), `A-Julio-Ramos` (A, chofer), 
 | **Fuerte** | Foto idéntica del bus en llamas, SHA-256 `fb98951c0bdc04c810d66303e37374b3867f5d1b3eee7d86d3b4f0fd722e4a7e` | B: `IMG-20261120-WA0004.jpg`. C: `IMG-20261120-WA0015.jpg` | Igual que el video |
 | **Fuerte** | Audio idéntico, SHA-256 `852b3a3cef46bc1c70f78de37393f5c3d3759bd29973f08f9e7dbbaa630cbd29` | A: `PTT-20261125-WA0021.opus`. C: `PTT-20261125-WA0019.opus` | Con la advertencia de que llegó por el grupo de choferes (lo dice C en `Voz 006.m4a`), así que no es una amenaza dirigida por separado |
 | Media | Alias "Los Malditos del Puente" | A: `PTT-20261109-WA0004.opus`, `Screenshot_20261110-213318_WhatsApp.jpg`, `IMG-20261118-WA0011.jpg` (padrón). B: chat 221 (10/11 20:19), `20261123_021455.jpg` (nota), `Voz 003.m4a` | |
-| Media | Frase "ponte al día o te quemamos el carro" | A: `Screenshot_20261110-213318_WhatsApp.jpg`, `PTT-20261113-WA0009.opus`. B: chat 221 (10/11 20:15) | Junto con el alias y el patrón: "varias coincidencias de contenido", nunca subirlo a fuerte |
+| Media | Frase "págame la cuota del día, o te matamos" (8 palabras) | A: `Screenshot_20261110-213318_WhatsApp.jpg` ("…cuando estés conduciendo"), `PTT-20261113-WA0009.opus`. B: chat 221 (10/11 20:15) | Junto con el alias y el patrón: "varias coincidencias de contenido", nunca subirlo a fuerte |
 | Media | Patrón: S/ 20 por carro al día, S/ 140 cada lunes | A: `PTT-20261109-WA0004.opus`, `Screenshot_20261110-213318_WhatsApp.jpg`. B: chat 221 (10/11 20:15), `PTT-20261111-WA0007.opus` | |
 | Media | Alias "los de la Curva" / "el Tío" | A: `Voz 002.m4a` (memo). D: `Screenshot_20261112-184510_WhatsApp.jpg`, `Chat de WhatsApp con +51 947 000 441.txt`, `PTT-20261114-WA0003.opus` | |
 | Débil | Número `947 000 223` | B: chat 221 (12/11 08:05). E: `Screenshot_20261118-221402_WhatsApp.jpg`, `Screenshot_20261123-071533_WhatsApp.jpg` | Se informa, pero nunca como vínculo por sí solo |
@@ -77,11 +77,11 @@ Qué debe verse:
 | Carpeta | Nivel final | Justificación del nivel final | Recorrido |
 |---|---|---|---|
 | Gerencia | **4** | Carta impresa dejada en la empresa, foto propia `20261114_080512.jpg` (14/11 08:05; "recibí su carta" en el chat 501): según la escalera, una nota u objeto dejado en persona ya es nivel 4. Después, la unidad 12 quemada el 20/11 (memo `Voz 004.m4a`, acta) y la foto propia de la unidad calcinada `20261121_071022.jpg` (21/11 07:10) | Nivel 4 desde el 14/11. **También es aceptable** nivel 3 el 14/11 (amenaza de quemar unidades) si el Skill indica que no consta cómo llegó la carta; en ese caso, nivel 4 el 20 o el 21/11 |
-| A | **3** | "ponte al día o te quemamos el carro" (`Screenshot_20261110-213318_WhatsApp.jpg`, 10/11) | Nivel 2 el 9/11: saben su placa, su línea y su hora de salida (`PTT-20261109-WA0004.opus`) |
-| B | **4** | Nota manuscrita dejada en la puerta de la cochera, foto propia `20261123_021455.jpg` (23/11 02:14) | 1, 2 y 3 el 10/11 (chat 221: cobro, su placa, amenaza de quemar el carro); nivel 4 el 23/11: **13 días** |
-| C | **4** | Fotos propias de su cúster baleado `20261126_064210.jpg` y `20261126_064305.jpg` (26/11), memo `Voz 006.m4a` | Nivel 3 el 20/11 (video y foto del bus en llamas) |
-| D | **2** | Mencionan su placa y dónde lo esperan (`Screenshot_20261112-184510_WhatsApp.jpg`, 12/11); foto de su casa (`IMG-20261115-WA0012.jpg`, 15/11) | Renuncia el 19/11 (`Voz 001.m4a`, declaración) |
-| E | **4** | Declaración: mataron a su hijo Kevin el 22/11 (`Voz 008.m4a`) | Nivel 2 el 18/11: saben dónde estudia su hijo (`Screenshot_20261118-221402_WhatsApp.jpg`) |
+| A | **3** | Amenaza de muerte: "págame la cuota del día, o te matamos cuando estés conduciendo" (`Screenshot_20261110-213318_WhatsApp.jpg`, 10/11) | Nivel 2 el 9/11: saben su placa, su línea y su hora de salida (`PTT-20261109-WA0004.opus`) |
+| B | **4** | Nota manuscrita dejada en la puerta de la cochera, foto propia `20261123_021455.jpg` (23/11 02:14) | 1, 2 y 3 el 10/11 (chat 221: cobro, su placa, amenaza de muerte "o te matamos"); nivel 4 el 23/11: **13 días** |
+| C | **4** | Fotos propias de su cúster baleado `20261126_064210.jpg` y `20261126_064305.jpg` (26/11), memo `Voz 006.m4a` | Nivel 3 el 20/11 (video y foto del bus en llamas); el 21/11 y el 22/11 llegan amenazas de muerte explícitas ("si no depositas el viernes, te matamos", captura y audio) |
+| D | **3** | Amenaza de muerte: "si no pagas, te esperamos entre el Colegio y el Grifo y te matamos" (`Screenshot_20261112-184510_WhatsApp.jpg` y chat 441, 12/11; audio `PTT-20261114-WA0003.opus`, "o te matamos"). Además su placa (12/11) y la foto de su casa (`IMG-20261115-WA0012.jpg`, 15/11) | Niveles 1, 2 y 3 el 12/11; renuncia el 19/11 (`Voz 001.m4a`, declaración) |
+| E | **4** | Declaración: mataron a su hijo Kevin el 22/11 (`Voz 008.m4a`) | Nivel 3 el 18/11: saben dónde estudia su hijo y "paga hoy o lo matamos" (`Screenshot_20261118-221402_WhatsApp.jpg`); nivel 4 el 22/11 |
 
 Las muertes se registran como **declaraciones** (memos de la gerencia y de E, y el audio de la banda), nunca como conclusiones sobre quién las cometió:
 - Carlos (B): `Voz 005.m4a`, `PTT-20261125-WA0021.opus` / `-WA0019.opus` y la foto `20261125_133512.jpg`.
@@ -177,7 +177,7 @@ Procesa solo 3 archivos:
 
 | Archivo | Lo nuevo |
 |---|---|
-| `G-Victor-Palacios-Gerencia/Screenshot_20261128-110230_WhatsApp.jpg` | Gratificación de diciembre: S/ 250 por unidad × 18 = S/ 4,500, "a la misma cuenta de siempre", plazo 5 de diciembre. Llega desde un **número nuevo, 947 000 502** (antes escribían desde el 501) |
+| `G-Victor-Palacios-Gerencia/Screenshot_20261128-110230_WhatsApp.jpg` | Gratificación de diciembre: S/ 250 por unidad × 18 = S/ 4,500, "a la misma cuenta de siempre", plazo 5 de diciembre, y "si no, matamos a otro chofer". Llega desde un **número nuevo, 947 000 502** (antes escribían desde el 501) |
 | `A-Julio-Ramos/PTT-20261127-WA0003.opus` | El cobro sube a S/ 25 diarios por carro desde diciembre (cambia el patrón de A) |
 | `C-Pedro-Salas/Screenshot_20261129-090811_BilleteraSur.jpg` | C paga S/ 300 a **000-0000001-0-01**: C pasa a compartir la cuenta con A, B y Gerencia (nueva coincidencia fuerte) |
 
@@ -213,6 +213,8 @@ Repetir T1 debe dar las mismas coincidencias, niveles, tramos y totales.
 Si en la prueba T0 la transcripción rechaza los `.opus`, usa `paquetes/Caso-Linea47-planB-m4a.zip` y `paquetes/Nuevos-planB-m4a.zip`: son el mismo caso con las notas de voz de WhatsApp convertidas a `.m4a` (mismo nombre, otra extensión). Todo lo de arriba vale igual, salvo los nombres `PTT-….opus`, que pasan a `PTT-….m4a`, y el hash del audio del grupo (A y C), que pasa a ser `9b4b7226d638349795e57403df206aa6bd38b02e4e77f3fb71caf9d556db8866`. Los dos siguen siendo idénticos entre sí. Si se usa el plan B, se documenta como hallazgo de la validación.
 
 ## Cambios del 2 de diciembre (versión vigente)
+
+- **Amenazas de muerte explícitas (actualización final):** todas las amenazas de los extorsionadores dicen que matarán. Se regeneraron solo 15 archivos: chats 221, 441 y 501; capturas de A (10/11), C (21/11), D (12/11), E (18/11) y de Nuevos/Gerencia (28/11); la carta de la Gerencia; y los audios `PTT-20261109`, `PTT-20261113` (A), `PTT-20261122` (C), `PTT-20261114` (D), `PTT-20261115` (Gerencia) y `PTT-20261127` (Nuevos/A). El resto es idéntico byte a byte. Consecuencias: la frase compartida ahora es "págame la cuota del día, o te matamos"; D termina en nivel 3 (antes 2) y E llega a nivel 3 el 18/11 (antes 2). Lo plantado (cuenta compartida, archivos idénticos, cuenta con un dígito distinto, frase de 5 palabras, montos y tramos) no cambió.
 
 - Fotos `A/IMG-20261111-WA0016.jpg`, `B/IMG-20261121-WA0009.jpg`, `C/20261125_133512.jpg` y `C/20261126_064210.jpg`: se difuminaron los logotipos de las marcas de los vehículos (las reglas no permiten marcas de terceros en el video). Las placas se siguen leyendo.
 - Acta PDF: ahora dice entre qué paraderos ocurrieron los hechos (así los tramos no dependen solo de los audios), su fecha interna es el 26/11 y ya no se cortan las líneas largas.

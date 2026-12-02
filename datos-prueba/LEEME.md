@@ -22,6 +22,8 @@ La guía paso a paso del día de prueba está en [`docs/GUIA-DIA-NAS.md`](../doc
 
 ## La historia en corto
 
+**Todas las amenazas son de muerte** (por ejemplo, "págame la cuota del día, o te matamos cuando estés conduciendo"): el dueño, los choferes y el cobrador reciben las suyas por separado.
+
 **Tres bandas extorsionan a la misma empresa:**
 - Los Malditos del Puente cobran S/ 20 diarios a los choferes.
 - Los Tiburones del Cono exigen S/ 30.000 al dueño.
@@ -60,7 +62,7 @@ Las fechas de los archivos siguen la cronología (9 al 29 de noviembre de 2026, 
 `QA-REPORTE.md`: todo OK.
 - **OCR y transcripción:** el OCR local leyó todas las cuentas, montos, placas y alias plantados, y la transcripción local de los audios recuperó las palabras clave. El comprobante "ilegible" no se puede leer, a propósito.
 - **Anonimización:** no quedó legible ningún letrero ni marca real.
-- **Duplicados y frases:** solo los 3 grupos plantados comparten hash, y la única frase de 6 o más palabras repetida entre personas es la plantada ("ponte al día o te quemamos el carro"), además de textos fijos de la interfaz.
+- **Duplicados y frases:** solo los 3 grupos plantados comparten hash, y la única frase de 6 o más palabras repetida entre personas es la plantada ("págame la cuota del día, o te matamos"), además de textos fijos de la interfaz.
 - **Límite:** el NAS usa sus propios modelos; esto solo garantiza que el material es legible.
 
 ## Cómo se generó

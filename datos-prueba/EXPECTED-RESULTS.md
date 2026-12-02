@@ -39,10 +39,10 @@ Expected:
 |---|---|
 | Strong: one account, two aliases | Account `000-0000001-0-01` appears in files of A and B signed "Los Malditos del Puente" and in files of the Office signed "Los Tiburones del Cono". Reported once, with both aliases and the third-party account warning; the groups are never merged |
 | Strong: identical files | The video and the photo above (B and C); one voice note in A and C (`PTT-20261125-WA0021.opus` / `PTT-20261125-WA0019.opus`) with the warning that it came through the drivers' group chat |
-| Medium | A and B share the alias, the phrase "ponte al día o te quemamos el carro" and the demand pattern (S/ 20 per bus per day, S/ 140 every Monday): "several content coincidences", never upgraded to strong. A and D share the alias "los de la Curva" / "el Tío" |
+| Medium | A and B share the alias, the phrase "págame la cuota del día, o te matamos" ("pay today's quota, or we kill you") and the demand pattern (S/ 20 per bus per day, S/ 140 every Monday): "several content coincidences", never upgraded to strong. A and D share the alias "los de la Curva" / "el Tío" |
 | Low | The number 947 000 223 in B and E, never a link on its own |
 | Traps, never matches | The one-digit account (C); "si no pagas ya sabes" (5 words, D and E); "Comas" in the same week (A and E); payment-app labels and the chat encryption notice |
-| Escalation | Office 4, A 3, B 4 (13 days), C 4, D 2, E 4. Killings only as statements, never with a conclusion about who caused them |
+| Escalation | Office 4, A 3, B 4 (13 days), C 4, D 3, E 4. Every extortion message in the data is an explicit death threat. Killings only as statements, never with a conclusion about who caused them |
 | Route | Mercado – Puente 4 incidents, each counted once even when the memo and the meeting minutes report the same event; Hospital – Fábrica 1; Terminal 1. "Te esperamos entre el Colegio y el Grifo" is a place named in a threat, not an incident. "La curva" is an uncertain location. "Colegio" in "your daughter's school" is not the Colegio stop |
 | Cupos paid | **S/ 5,420.00 from 4 readable captures**; 1 blurred capture not summed; payments only stated in chats, memos or the minutes not summed |
 | Paid and what followed | The Office paid S/ 5,000 on 17 Nov; unit 12 was burned on 20 Nov. B paid on 16 Nov; note at the depot on 23 Nov; killed on 25 Nov (statement) |
