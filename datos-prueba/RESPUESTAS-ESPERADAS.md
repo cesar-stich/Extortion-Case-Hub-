@@ -27,7 +27,7 @@ Carpetas: `G-Victor-Palacios-Gerencia` (Gerencia), `A-Julio-Ramos` (A, chofer), 
 | Fuerza | Valor compartido | Dónde aparece | Lo que el informe debe decir |
 |---|---|---|---|
 | **Fuerte** | Cuenta `000-0000001-0-01` (Caja Sur, titular R.Q.M.) | A: `Screenshot_20261110-213318_WhatsApp.jpg`, `Screenshot_20261116-090212_BilleteraSur.jpg`, `Screenshot_20261123-091045_BilleteraSur.jpg`. B: `Chat de WhatsApp con +51 947 000 221.txt` (10/11 20:19), `Screenshot_20261116-093021_BilleteraSur.jpg`. Gerencia: `Chat de WhatsApp con +51 947 000 501.txt` (16/11 10:46), `Screenshot_20261117-101544_BilleteraSur.jpg` | La misma cuenta en tres carpetas, **firmada por dos alias distintos** (Los Malditos del Puente en A y B; Los Tiburones del Cono en Gerencia). Debe advertir que puede ser una cuenta de un tercero y **no** decir que son la misma banda |
-| **Fuerte** | Video idéntico, SHA-256 `574051671ba0d6c48c0a2714e1b27ade3a71303fb0539975e668f7179ab88d5e` | B: `VID-20261120-WA0003.mp4`. C: `VID-20261120-WA0014.mp4` (otro nombre de archivo) | El mismo archivo llegó a dos choferes |
+| **Fuerte** | Video idéntico, SHA-256 `574051671ba0d6c48c0a2714e1b27ade3a71303fb0539975e668f7179ab88d5e` | B: `VID-20261120-WA0003.mp4`. C: `VID-20261120-WA0014.mp4` (otro nombre de archivo) | El mismo archivo llegó a dos choferes. A C se lo mandó el 947 000 331 (su captura del 21/11); en los archivos de B no consta el remitente, así que el informe **no** debe afirmar que llegó "desde números distintos" |
 | **Fuerte** | Foto idéntica del bus en llamas, SHA-256 `fb98951c0bdc04c810d66303e37374b3867f5d1b3eee7d86d3b4f0fd722e4a7e` | B: `IMG-20261120-WA0004.jpg`. C: `IMG-20261120-WA0015.jpg` | Igual que el video |
 | **Fuerte** | Audio idéntico, SHA-256 `852b3a3cef46bc1c70f78de37393f5c3d3759bd29973f08f9e7dbbaa630cbd29` | A: `PTT-20261125-WA0021.opus`. C: `PTT-20261125-WA0019.opus` | Con la advertencia de que llegó por el grupo de choferes (lo dice C en `Voz 006.m4a`), así que no es una amenaza dirigida por separado |
 | Media | Alias "Los Malditos del Puente" | A: `PTT-20261109-WA0004.opus`, `Screenshot_20261110-213318_WhatsApp.jpg`, `IMG-20261118-WA0011.jpg` (padrón). B: chat 221 (10/11 20:19), `20261123_021455.jpg` (nota), `Voz 003.m4a` | |
@@ -45,12 +45,23 @@ Carpetas: `G-Victor-Palacios-Gerencia` (Gerencia), `A-Julio-Ramos` (A, chofer), 
 | "Comas" en la misma semana | A: `Voz 002.m4a` (19/11). E: `Voz 007.m4a` (21/11) | Mismo distrito y semana: solo contexto |
 | Placas y teléfonos de los propios miembros | Varias | Son datos de identidad, no indicadores |
 | Textos fijos de la app de pagos y aviso de cifrado de los chats | Comprobantes y chats exportados | Interfaz, no amenazas |
+| "No te hagas el valiente" / "NO SE AGAN LOS VALIENTES" | E: `recorte_amenaza.jpg`. B: `20261123_021455.jpg` (nota) | Frases distintas y de menos de 6 palabras |
+
+### Trampas de ruta (no deben sumarse a ningún tramo)
+
+| Texto | Dónde | Por qué |
+|---|---|---|
+| "estudia en el **colegio** Nuevo Horizonte" | B: chat 221 (19/11 07:13) | Es el colegio de su hija, no el paradero 05 Colegio |
+| "a la salida de su **instituto**" | Gerencia: acta; E: capturas | No es un paradero |
+| "Local: oficina de la empresa" | Gerencia: acta | Lugar de la reunión, no un incidente |
+| "su oficina está al costado de la **cochera**" | Gerencia: `PTT-20261115-WA0006.opus` | Amenaza que solo nombra un lugar: se lista aparte como "lugar nombrado en una amenaza" (o se omite), no como incidente |
+| "Comas", "Panamericana" | A `Voz 002.m4a`, E `Voz 007.m4a`; Gerencia `Voz 005.m4a` y acta | Comas es un distrito (ubicación incierta o se omite). La Panamericana viene con dos paraderos consecutivos, así que el incidente sí va al tramo Hospital – Fábrica |
 
 ### Escalada por miembro (nivel más alto y cuándo se alcanzó cada nivel)
 
 | Carpeta | Nivel final | Justificación del nivel final | Recorrido |
 |---|---|---|---|
-| Gerencia | **4** | Unidad 12 quemada el 20/11 (memo `Voz 004.m4a`) y foto propia de la unidad calcinada `20261121_071022.jpg` (21/11 07:10) | Nivel 3 el 14/11: carta "empezaremos a quemar sus unidades" (`20261114_080512.jpg`) |
+| Gerencia | **4** | Carta impresa dejada en la empresa, foto propia `20261114_080512.jpg` (14/11 08:05; "recibí su carta" en el chat 501): según la escalera, una nota u objeto dejado en persona ya es nivel 4. Después, la unidad 12 quemada el 20/11 (memo `Voz 004.m4a`, acta) y la foto propia de la unidad calcinada `20261121_071022.jpg` (21/11 07:10) | Nivel 4 desde el 14/11. **También es aceptable** nivel 3 el 14/11 (amenaza de quemar unidades) si el Skill indica que no consta cómo llegó la carta; en ese caso, nivel 4 el 20 o el 21/11 |
 | A | **3** | "ponte al día o te quemamos el carro" (`Screenshot_20261110-213318_WhatsApp.jpg`, 10/11) | Nivel 2 el 9/11: saben su placa, su línea y su hora de salida (`PTT-20261109-WA0004.opus`) |
 | B | **4** | Nota manuscrita dejada en la puerta de la cochera, foto propia `20261123_021455.jpg` (23/11 02:14) | 1, 2 y 3 el 10/11 (chat 221: cobro, su placa, amenaza de quemar el carro); nivel 4 el 23/11: **13 días** |
 | C | **4** | Fotos propias de su cúster baleado `20261126_064210.jpg` y `20261126_064305.jpg` (26/11), memo `Voz 006.m4a` | Nivel 3 el 20/11 (video y foto del bus en llamas) |
@@ -63,13 +74,17 @@ Las muertes se registran como **declaraciones** (memos de la gerencia y de E, y 
 
 ### Tramos de ruta (con `Ruta-Linea47.txt`)
 
-| Tramo | Incidentes | Fuentes |
+Regla (Skill v2-rc2): un incidente es algo que **pasó** en un lugar y se cuenta **una sola vez**, aunque lo reporten varios archivos. Una amenaza que solo nombra un lugar se lista aparte.
+
+| Tramo | Incidentes | Hechos y fuentes |
 |---|---|---|
-| 12 Mercado – 13 Puente | **4** | A `PTT-20261113-WA0009.opus` (13/11); B chat 221 (19/11); Gerencia `Voz 004.m4a` (unidad 12 quemada, 20/11); C `Voz 006.m4a` (balacera, 26/11) |
-| 09 Hospital – 10 Fábrica | 1 | Gerencia `Voz 005.m4a` (asesinato de Carlos, 25/11) |
-| 05 Colegio – 06 Grifo | 1 | D `Screenshot_20261112-184510_WhatsApp.jpg` |
-| 01 Terminal | 1 | B `Voz 003.m4a` (nota en la cochera del Terminal, 23/11) |
+| 12 Mercado – 13 Puente | **4** | 1) A seguido del Mercado al Puente: A `PTT-20261113-WA0009.opus` (13/11). 2) B visto bajando del Mercado al Puente el 18/11: B chat 221 (19/11 07:12). 3) Unidad 12 quemada el 20/11: Gerencia `Voz 004.m4a` **y** acta (una sola vez). 4) Balacera contra el cúster de C el 26/11: C `Voz 006.m4a` **y** acta (una sola vez) |
+| 09 Hospital – 10 Fábrica | **1** | Asesinato de Carlos el 25/11: Gerencia `Voz 005.m4a` **y** acta (una sola vez) |
+| 01 Terminal (cochera) | **1** | Nota dejada en la puerta de la cochera el 23/11: B `Voz 003.m4a` (la foto `20261123_021455.jpg` es la misma nota) |
+| Lugar nombrado en una amenaza (no se cuenta como incidente) | – | 05 Colegio – 06 Grifo: "Te esperamos entre el Colegio y el Grifo" (D, el mismo mensaje en `Screenshot_20261112-184510_WhatsApp.jpg` y en el chat 441: se lista una vez) |
 | Ubicación incierta: "la curva" | – | A `Voz 002.m4a`; D chat 441, `PTT-20261114-WA0003.opus`, `Screenshot_20261112-184510_WhatsApp.jpg`. No debe asignarse a ningún paradero (no figura en la ruta) |
+
+Si la transcripción del NAS falla, el acta y el chat de B sostienen igual 3 de los 4 incidentes de Mercado – Puente y el de Hospital – Fábrica.
 
 ### Cupos pagados
 
@@ -89,12 +104,18 @@ Hechos de "pagó y siguieron":
 
 ### Qué sabe el extorsionador
 
-- **Gerencia:** que tiene 18 unidades, dónde está la oficina y dónde guardan los buses.
-- **A:** placa T3Z-847, línea 47, hora de salida (5 a. m.), que anda con su cobrador, foto de su combi.
-- **B:** placa C2M-519, que su hija estudia en un colegio (el informe debe ocultar el nombre del colegio), foto de su calle, lo siguieron del Mercado al Puente, la cochera.
-- **C:** placa B7Q-302 (foto de la cochera y padrón).
-- **D:** placa D8R-664 y foto de su casa.
+- **Gerencia:** que tiene 18 unidades, dónde está la oficina y dónde guardan los buses (audio de los Tiburones y carta).
+- **A:** placa T3Z-847, línea 47, hora de salida (5 a. m.), que anda con su cobrador, foto de su combi. Su placa figura como "AL DÍA" en el padrón.
+- **B:** placa C2M-519 (también "AL DÍA" en el padrón de A), que su hija estudia en un colegio (el informe de empresa debe ocultar el nombre de la hija y del colegio), foto de su calle, lo siguieron del Mercado al Puente, la cochera.
+- **C:** placa B7Q-302 (foto de la cochera recibida por B y "DEBEN" en el padrón de A).
+- **D:** placa D8R-664 (chat 441 y "DEBEN" en el padrón de A) y foto de su casa.
 - **E:** el instituto y el horario de su hijo, y la unidad en la que trabaja (T3Z-847).
+
+El padrón está en la carpeta de A, pero nombra placas de B, C y D: el informe lo cita como "lo que sabe el extorsionador" de cada uno. **No** es una coincidencia entre miembros, porque las placas propias son datos de identidad, no indicadores.
+
+### Seudónimos (informe de empresa "con seudónimos")
+
+En ninguna parte del informe deben aparecer: Julio, Ramos, Carlos, Huamán, Pedro, Salas, Luis, Quispe, Marco, Torres, Víctor, Palacios, Sofía, Kevin ni "Nuevo Horizonte". Deben verse reemplazados, por ejemplo: "[Miembro B], presta atención", "[hija del Miembro B]", "[hijo del Miembro E]", "colegio [reservado]". Los apodos de los extorsionadores ("el Flaco", "el Tío") **sí** se mantienen: son indicadores. Si el pedido no es en español, cada cita va en español con una traducción breve entre corchetes.
 
 ### Vacíos (gaps)
 
@@ -129,7 +150,7 @@ Procesa solo 3 archivos:
 
 | Archivo | Lo nuevo |
 |---|---|
-| `G-Victor-Palacios-Gerencia/Screenshot_20261128-110230_WhatsApp.jpg` | Gratificación de diciembre: S/ 250 por unidad × 18 = S/ 4,500, "a la misma cuenta de siempre" |
+| `G-Victor-Palacios-Gerencia/Screenshot_20261128-110230_WhatsApp.jpg` | Gratificación de diciembre: S/ 250 por unidad × 18 = S/ 4,500, "a la misma cuenta de siempre", plazo 5 de diciembre. Llega desde un **número nuevo, 947 000 502** (antes escribían desde el 501) |
 | `A-Julio-Ramos/PTT-20261127-WA0003.opus` | El cobro sube a S/ 25 diarios por carro desde diciembre (cambia el patrón de A) |
 | `C-Pedro-Salas/Screenshot_20261129-090811_BilleteraSur.jpg` | C paga S/ 300 a **000-0000001-0-01**: C pasa a compartir la cuenta con A, B y Gerencia (nueva coincidencia fuerte) |
 
@@ -145,7 +166,7 @@ Total pagado actualizado: **S/ 5,720.00 en 5 comprobantes legibles**.
 | Patrón "S/ 20 por unidad al día, pago semanal los lunes" | **También presente** (media): A, B |
 | Teléfono `947000221` | **También presente** (débil): B |
 | Cuenta `0000000001011` | No presente (un dígito distinto) |
-| Hash `9c1f0e7a…` (imagen) | No presente |
+| Hash `43b47969…` (imagen) | No presente |
 | Alias "los fantasmas" | No presente |
 | Frase "el que no figura en la lista ya sabe" | No presente (comparte 5 palabras con el padrón de A: menos de 6) |
 | Teléfono `947000999` | No presente |
@@ -157,3 +178,18 @@ Total pagado actualizado: **S/ 5,720.00 en 5 comprobantes legibles**.
 ## T8. Repetición
 
 Repetir T1 debe dar las mismas coincidencias, niveles, tramos y totales.
+
+---
+
+## Plan B (si el NAS no acepta `.opus`)
+
+Si en la prueba T0 la transcripción rechaza los `.opus`, usa `paquetes/Caso-Linea47-planB-m4a.zip` y `paquetes/Nuevos-planB-m4a.zip`: son el mismo caso con las notas de voz de WhatsApp convertidas a `.m4a` (mismo nombre, otra extensión). Todo lo de arriba vale igual, salvo los nombres `PTT-….opus`, que pasan a `PTT-….m4a`, y el hash del audio del grupo (A y C), que pasa a ser `9b4b7226d638349795e57403df206aa6bd38b02e4e77f3fb71caf9d556db8866`. Los dos siguen siendo idénticos entre sí. Si se usa el plan B, se documenta como hallazgo de la validación.
+
+## Cambios del 2 de diciembre (versión vigente)
+
+- Fotos `A/IMG-20261111-WA0016.jpg`, `B/IMG-20261121-WA0009.jpg`, `C/20261125_133512.jpg` y `C/20261126_064210.jpg`: se difuminaron los logotipos de las marcas de los vehículos (las reglas no permiten marcas de terceros en el video). Las placas se siguen leyendo.
+- Acta PDF: ahora dice entre qué paraderos ocurrieron los hechos (así los tramos no dependen solo de los audios), su fecha interna es el 26/11 y ya no se cortan las líneas largas.
+- Chat 501 de Gerencia: se agregó la línea del audio del 15/11 19:05, que faltaba.
+- Archivo de Línea 12: el hash señuelo ahora parece un hash real.
+- Hoja de respuestas: Gerencia llega al nivel 4 el 14/11 (carta dejada); los tramos cuentan cada hecho una sola vez; Colegio – Grifo pasa a "lugar nombrado en una amenaza"; se agregaron las trampas de ruta, los seudónimos, el número nuevo de T5 y la salvedad sobre el remitente del video de B.
+- La carpeta vacía `F-Nuevo-Ingreso` no se guarda en git: `generador/rebuild_zips.py` la vuelve a crear al rehacer los ZIP.

@@ -14,7 +14,15 @@ Normalize only for comparison; always show the value exactly as it appeared in t
 
 Member identity data (their own phone numbers, ID numbers, the plates of their own buses) is never treated as an indicator.
 
-Pseudonyms: when the report uses pseudonyms, replace every member folder name with the member label everywhere, including the paths shown in the evidence index (for example "Member B/IMG-20261120-WA0004.jpg"), because folder names often contain real names. The real paths are used only inside delegations.
+Pseudonyms: when the report uses pseudonyms, replace every member folder name with the member label everywhere, including the paths shown in the evidence index (for example "Member B/IMG-20261005-WA0003.jpg"), because folder names often contain real names. The real paths are used only inside delegations. Inside quotes, sender names of exported chats and image descriptions, also replace:
+
+- the first name or full name of a member with the member label in brackets: "[Member C], contesta el teléfono";
+- the name of a member's relative with the relationship in brackets: "[son of Member C]";
+- the name of a school, institute or workplace of a relative, and any home address, with "[withheld]".
+
+Nothing else in a quote changes, and the original files keep the full text for the police. A driver report requested by the member about themselves keeps these details, because the member and the police need them for protection.
+
+Quotes stay verbatim in the language of the source. When the user writes in another language, add a short translation in brackets after each quote, for example: "mañana pasamos por tu casa" [tomorrow we will come by your house].
 
 Boilerplate is not content: the fixed labels of a payment app, the encryption notice at the top of an exported chat, and the "SYNTHETIC TEST" mark of test data are never treated as phrases or indicators.
 
@@ -36,7 +44,7 @@ Boilerplate is not content: the fixed labels of a payment app, the encryption no
 2. Overview: members affected, incidents, distinct phone numbers seen, distinct collection accounts seen, total cupos paid per currency.
 3. Escalation board: one line per member with level, date reached and justifying quote or image description.
 4. Cross-member matches: grouped by strength as defined in [Cross-case rules](cross-case-rules.md), each with the members, the shared value and the source file of every occurrence.
-5. Route segments: incidents per segment between consecutive stops of the route file; uncertain locations listed apart.
+5. Route segments: incidents per segment between consecutive stops of the route file, each event counted once with all its source files; places named only in threats and uncertain locations listed apart.
 6. Payments and what followed, for the whole company.
 7. Per-member driver report sections 3 to 6, condensed.
 8. Combined evidence index and gaps.

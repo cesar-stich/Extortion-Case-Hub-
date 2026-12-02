@@ -44,6 +44,9 @@ Compare the current company report only against values present in the received i
 ## Route segment mapping
 
 1. The route file gives an ordered list of stops and streets.
-2. A place mentioned in an incident maps to a stop only when the written name matches a stop name after normalization, or the text explicitly names two consecutive stops.
-3. A street that crosses several segments, a nickname not in the route file or a misspelling with more than one candidate is "uncertain location".
-4. Count incidents per segment (stop N to stop N+1). Never estimate positions or distances; there is no GPS or map data.
+2. An incident is something that happened at a place: a member was followed or watched there, a bus was burned, shot at or attacked, a note or object was left, a person was hurt or killed, or a cupo was collected in person. It maps to a stop only when the text names that stop as the place where it happened, or explicitly names two consecutive stops.
+3. One event is one incident. When several files report the same event (same day, same place, same kind of event), count it once and list every source file next to it.
+4. A threat that only names a place ("we will wait for you between X and Y", "your office is next to the depot") is listed apart as "place named in a threat" and is not counted as an incident. The same message seen in a screenshot and in an exported chat is listed once.
+5. A word that is also a stop name but refers to something else (for example "the school your daughter attends" on a route with a stop called Colegio, or the place where a meeting was held) does not map to the stop.
+6. A street that crosses several segments, a district, a nickname not in the route file or a misspelling with more than one candidate is "uncertain location".
+7. Count incidents per segment (stop N to stop N+1) or per single stop when only one stop is named. Never estimate positions or distances from photo coordinates or maps; use only the written place names.

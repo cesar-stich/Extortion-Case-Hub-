@@ -9,6 +9,7 @@ Documento interno, 1 dic 2026. Define la historia, cada evidencia, las respuesta
 > - La cuenta ya no se dicta por audio (va en texto).
 > - El teléfono presente en el archivo de Línea 12 es el 947 000 221.
 > - Las fechas en que se alcanzan los niveles de A y D se adelantaron.
+> - **Revisión del 2 dic:** en los archivos de B no consta desde qué número le llegó el video, así que no se puede afirmar que B y C lo recibieran "desde números distintos"; la Gerencia llega al nivel 4 el 14 nov (carta dejada en persona); "te esperamos entre el Colegio y el Grifo" es un lugar nombrado en una amenaza, no un incidente; el acta ahora dice dónde ocurrió cada hecho y cada hecho se cuenta una sola vez; el hijo de E estudia en un instituto, no en un colegio; se difuminaron los logotipos de los vehículos.
 >
 > Los valores definitivos están en [`datos-prueba/RESPUESTAS-ESPERADAS.md`](../datos-prueba/RESPUESTAS-ESPERADAS.md), que prevalece sobre este plan donde difieran.
 

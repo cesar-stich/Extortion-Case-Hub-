@@ -16,8 +16,8 @@
 [**Watch the 2-minute demo**](https://www.youtube.com/watch?v=JxxjrwvxM5M) ·
 [Read the proposal (PDF)](Extortion-Case-Hub_Round1-Proposal.pdf) ·
 [Skill package, Round 1 (ZIP)](extortion-case-hub.zip) ·
-[Skill package, Round 2 candidate (ZIP)](extortion-case-hub-v2-rc1.zip) ·
-[Round 2 test data](datos-prueba/LEEME.md) ·
+[Skill package, Round 2 candidate (ZIP)](extortion-case-hub-v2-rc2.zip) ·
+[**Test it yourself on a NAS**](datos-prueba/EXPECTED-RESULTS.md) ·
 [Open the Skill source](extortion-case-hub/SKILL.md)
 
 </div>
@@ -35,6 +35,8 @@
 > **What it never does.** It never names suspects, never contacts anyone, never tells anyone to pay, and never files the complaint. It reports **facts that can be checked**, never accusations. And **nothing leaves the NAS**.
 
 New to the topic? Skip to the [glossary](#glossary).
+
+> **Judges and reviewers: test it yourself.** Download the synthetic case [`Caso-Linea47.zip`](datos-prueba/paquetes/Caso-Linea47.zip), extract it on the NAS and paste one English prompt. [`EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md) has a 19-file quick test, the full 49-file test and the result each one should give. The expected values are kept out of the Skill package on purpose, so the Skill cannot copy them.
 
 ---
 
@@ -213,7 +215,7 @@ The value comes from four things working **together**, which a generic chatbot c
 |---|---|
 | **Implemented** | The full Skill package (`SKILL.md` plus eight references, including third-party and AI-tool disclosures) passes the official Uliya Skill Kit static checker with **0 errors and 0 warnings**. It includes the match rules, the escalation ladder, a complete synthetic example and a validation plan with known expected results |
 | **Not implemented** | **Nothing has run on a real NAS yet.** The demo video and the mockups are illustrative animations with synthetic data |
-| **Round 2 (Finalist)** | A 53-file synthetic test set for the NAS testing day is ready in [`datos-prueba/`](datos-prueba/LEEME.md), with its generator, a local QA report and an answer key. The Skill candidate is [`extortion-case-hub-v2-rc1.zip`](extortion-case-hub-v2-rc1.zip) |
+| **Round 2 (Finalist)** | A 53-file synthetic test set for the NAS testing day is ready in [`datos-prueba/`](datos-prueba/LEEME.md), with its generator, a local QA report and an answer key. The Skill candidate is [`extortion-case-hub-v2-rc2.zip`](extortion-case-hub-v2-rc2.zip); reviewers can run the same case with [`EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md) |
 | **Pending validation** | Spanish transcription quality, batching, approval flows and camera events, measured on the testing day |
 
 ---
@@ -226,9 +228,9 @@ A synthetic company ("Línea 47") with six folders, three fictional groups and 5
 - **Core test 2:** the report is saved and the originals copied after approval, with every checksum matching its original; then the cited files are tagged, a photo album is created and a Word copy is written.
 - **Edge case:** an inaudible audio, an undated screenshot, a blurred payment, an uncertain place and a restricted account. Gaps are listed, nothing is invented and the restricted user obtains only their own report.
 
-The files, the answer key and the step-by-step testing day guide are in [`datos-prueba/`](datos-prueba/LEEME.md) and [`docs/GUIA-DIA-NAS.md`](docs/GUIA-DIA-NAS.md) (in Spanish).
+The files and the English quick test are in [`datos-prueba/EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md); the file-by-file answer key and the testing day guide are in [`datos-prueba/`](datos-prueba/LEEME.md) and [`docs/GUIA-DIA-NAS.md`](docs/GUIA-DIA-NAS.md) (in Spanish). All names, phone numbers, accounts and plates in the test case are fictional; any resemblance to real ones is coincidental.
 
-Details: [`validation-plan.md`](extortion-case-hub/references/validation-plan.md). A complete worked example: [`synthetic-example.md`](extortion-case-hub/references/synthetic-example.md).
+Details: [`validation-plan.md`](extortion-case-hub/references/validation-plan.md). Output format, illustrated with a different invented case: [`synthetic-example.md`](extortion-case-hub/references/synthetic-example.md).
 
 ---
 
@@ -252,15 +254,17 @@ Details: [`validation-plan.md`](extortion-case-hub/references/validation-plan.md
 ├── README.md                                  <- you are here
 ├── Extortion-Case-Hub_Round1-Proposal.pdf     <- Round 1 proposal (ten answers)
 ├── extortion-case-hub.zip                     <- the Skill package, exactly as submitted in Round 1
-├── extortion-case-hub-v2-rc1.zip              <- Round 2 candidate package (matches the folder below)
+├── extortion-case-hub-v2-rc2.zip              <- Round 2 candidate package (matches the folder below)
+├── extortion-case-hub-v2-rc1.zip              <- previous candidate, kept for reference
 ├── extortion-case-hub/                        <- the Skill source (Round 2 version)
 │   ├── SKILL.md                               <- the Skill itself (entry point)
 │   └── references/                            <- eight supporting documents
 ├── datos-prueba/                              <- Round 2 synthetic test set (not part of the Skill)
-│   ├── paquetes/                              <- the three ZIPs to upload to the NAS
+│   ├── paquetes/                              <- the ZIPs to upload to the NAS (plus a Plan B with .m4a voice notes)
 │   ├── dataset/                               <- the same 53 files, unzipped
 │   ├── generador/                             <- code that rebuilds the whole set
-│   ├── RESPUESTAS-ESPERADAS.md                <- answer key (never uploaded to the NAS)
+│   ├── EXPECTED-RESULTS.md                    <- English quick test for judges, with expected results
+│   ├── RESPUESTAS-ESPERADAS.md                <- file-by-file answer key in Spanish (never uploaded to the NAS)
 │   └── QA-REPORTE.md, manifiesto.csv, ...     <- local QA, SHA-256 list, contact sheet
 └── docs/
     ├── index.html                             <- project web page (GitHub Pages)
@@ -278,8 +282,8 @@ The Skill package contains only original Markdown files: no scripts, executables
 | [`case-report-format.md`](extortion-case-hub/references/case-report-format.md) | Layout of the three outputs and indicator normalization |
 | [`cross-case-rules.md`](extortion-case-hub/references/cross-case-rules.md) | Match strength, wording, false-positive warnings, route segments |
 | [`escalation-ladder.md`](extortion-case-hub/references/escalation-ladder.md) | The four evidence-based escalation levels |
-| [`synthetic-example.md`](extortion-case-hub/references/synthetic-example.md) | A complete synthetic company report |
-| [`validation-plan.md`](extortion-case-hub/references/validation-plan.md) | Test cases with known expected results |
+| [`synthetic-example.md`](extortion-case-hub/references/synthetic-example.md) | An invented report that only illustrates the output format; deliberately different from the test data |
+| [`validation-plan.md`](extortion-case-hub/references/validation-plan.md) | Test cases and metrics; the planted values are published separately in [`datos-prueba/`](datos-prueba/EXPECTED-RESULTS.md) so the Skill cannot copy them |
 | [`peru-context.md`](extortion-case-hub/references/peru-context.md) | Background for readers outside Peru |
 | [`setup-and-roles.md`](extortion-case-hub/references/setup-and-roles.md) | NAS setup, roles, phone backup and the route file |
 | [`disclosures.md`](extortion-case-hub/references/disclosures.md) | Third-party components, licenses and AI tools used |

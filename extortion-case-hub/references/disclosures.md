@@ -23,7 +23,7 @@ The test data is fictional and every image is marked SYNTHETIC TEST. It was gene
 | Component | Source | License |
 |---|---|---|
 | Piper text-to-speech and voices `es_MX-ald-medium`, `es_MX-claude-high` | OHF-Voice/piper1-gpl; rhasspy/piper-voices | GPL-3.0 (software); voice datasets Unlicense and Apache-2.0 |
-| Photos used as backgrounds, edited (company names, routes and plates removed or replaced) | Wikimedia Commons: Fabco09 (two buses), Juan Pablo Rueda (burning bus), Jorge Morales Piderit (burned bus) | CC0 |
+| Photos used as backgrounds, edited (company names, routes, plates and vehicle brand badges removed or replaced) | Wikimedia Commons: Fabco09 (two buses), Juan Pablo Rueda (burning bus), Jorge Morales Piderit (burned bus) | CC0 |
 | Photos used as backgrounds, edited | Wikimedia Commons: Fabiola Navarro Espinal ("Calle desolada de San Juan de Lurigancho"), Mariana Geraldine Mas Ayala ("Casa en construcción") | CC BY-SA 4.0; edited versions shared under the same license |
 | Font Permanent Marker | Google Fonts | Apache-2.0 |
 | Fonts Inter, DejaVu, Noto Color Emoji | Bundled with the build environment | SIL OFL 1.1; Bitstream Vera license; SIL OFL 1.1 |

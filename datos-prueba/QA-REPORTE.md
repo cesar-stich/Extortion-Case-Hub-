@@ -225,3 +225,24 @@ Ninguna.
 | `Caso-Linea47/G-Victor-Palacios-Gerencia/Screenshot_20261117-101544_BilleteraSur.jpg` | 10:15 | 4G .l 64% | BilleteraSur | iTransferencia exitosa! | S/ 5,000.00 | Para R***Q*** M*** | Cuenta destino | 000-0000001-0-01 | Entidad destino | Caja Sur | Fecha y hora | 17 nov.2026 :10:15 a.m. | N.°de operacion | 04861205 | Cuenta de origen | Cta. empresa | ****8806 | Mensaje | pago acordado | Compartir | Ir al inicio | Guarda esta constancia como sustento de tu operacion. | SYNTHETICTEST |
 | `Nuevos/C-Pedro-Salas/Screenshot_20261129-090811_BilleteraSur.jpg` | 09:08 | 4G .l 64% | BilleteraSur | iTransferencia exitosa! | S/ 300.00 | Para R*** Q*** M*** | Cuenta destino | 000-0000001-0-01 | Entidad destino | Caja Sur | Fecha y hora | 29 n0v.2026 ·09:08 a.m. | N.°de operacion | 05011774 | Cuenta de origen | Ahorros | ****5531 | Mensaje | pago | Compartir | Ir al inicio | Guarda esta constancia como sustento de tu operacion. | SYNTHETICTEST |
 | `Nuevos/G-Victor-Palacios-Gerencia/Screenshot_20261128-110230_WhatsApp.jpg` | 11:02 | 4G .l 5 | 57% | +51947000 502 | en linea | HOY | Senor Victor 10:48 | Gratificacion de diciembre: 250 soles | por unidad | 10:48 | 18 unidades son 4,500 soles | 10:49 | A la misma cuenta de siempre, hasta el | 5 de diciembre | 10:50 | Ya no podemos, nos quemaron un bus y | mataron a un chofer | 11:01VW | SYNTHETIC TEST | Mensaje |
+
+---
+
+## Revisión del 2 de diciembre
+
+Archivos cambiados (ver `RESPUESTAS-ESPERADAS.md`, sección "Cambios del 2 de diciembre") y comprobaciones hechas después del cambio, con RapidOCR local.
+
+| Archivo | Cambio | Comprobación |
+|---|---|---|
+| `Caso-Linea47/A-Julio-Ramos/IMG-20261111-WA0016.jpg` | Logotipo de la marca del vehículo difuminado | Placa T3Z-847 leída; marcas legibles: ninguna (además, revisión visual) |
+| `Caso-Linea47/B-Carlos-Huaman/IMG-20261121-WA0009.jpg` | Logotipo de la marca del vehículo difuminado | Placa B7Q-302 leída; marcas legibles: ninguna (además, revisión visual) |
+| `Caso-Linea47/C-Pedro-Salas/20261125_133512.jpg` | Logotipo de la marca del vehículo difuminado | Placa C2M-519 leída; marcas legibles: ninguna (además, revisión visual) |
+| `Caso-Linea47/C-Pedro-Salas/20261126_064210.jpg` | Logotipo de la marca del vehículo difuminado | Placa B7Q-302 leída; marcas legibles: ninguna (además, revisión visual) |
+| `Caso-Linea47/G-Victor-Palacios-Gerencia/Acta-reunion-choferes-2026-11-26.pdf` | Paraderos de cada hecho, fecha interna 26/11 (Lima), líneas ajustadas al ancho | Texto extraído contiene 3/3 frases de lugar; CreationDate D:20261126203000-05'00' |
+| `Caso-Linea47/G-Victor-Palacios-Gerencia/Chat de WhatsApp con +51 947 000 501.txt` | Línea del audio del 15/11 19:05 | El audio `PTT-20261115-WA0006.opus` (15/11 19:05) ya tiene su línea en el chat |
+| `Intercambio/Indicadores-Linea12.md` | Hash señuelo con aspecto real | No coincide con ningún archivo del caso |
+
+- **ZIP:** 53 archivos en los 3 paquetes; 0 diferencias de hash o de hora de Lima con `manifiesto.csv`; carpeta vacía `F-Nuevo-Ingreso/` presente.
+- **Plan B:** 49 archivos, 0 `.opus`; el audio del grupo sigue idéntico en A y C (sí, `9b4b7226d638…`).
+- **Hash idénticos del caso principal:** sin cambios (video `5740516…`, foto `fb98951c…`, audio `852b3a3c…`), porque no se tocó ninguno de esos archivos.
+- **Audios:** no se modificó ningún audio; las transcripciones de arriba siguen valiendo.

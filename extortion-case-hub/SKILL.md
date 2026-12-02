@@ -47,11 +47,14 @@ Actions relied on at generation time: `find`, `stat`, `sha256sum`, `mkdir`, `cpm
 
 Read these references when building reports:
 
-- [Case report format](references/case-report-format.md): layout of the three outputs and indicator normalization.
+- [Case report format](references/case-report-format.md): layout of the three outputs, indicator normalization, pseudonyms and quotes.
 - [Cross-case rules](references/cross-case-rules.md): match strength, wording, false-positive warnings and route segment mapping.
 - [Escalation ladder](references/escalation-ladder.md): the four evidence-based escalation levels.
-- [Synthetic example](references/synthetic-example.md): a complete, synthetic and untested company report.
-- [Validation plan](references/validation-plan.md): test cases with known expected results.
+
+For people who review, test or set up the Skill. They are never a source of facts for a report; never copy a value, name, file or finding from them:
+
+- [Synthetic example](references/synthetic-example.md): an invented report that only illustrates the output format.
+- [Validation plan](references/validation-plan.md): test cases and metrics for the testing day.
 - [Problem context](references/peru-context.md): background on cupo extortion of public transport in Peru, for readers outside the country.
 - [Setup and roles](references/setup-and-roles.md): how the company prepares member folders, phone backup and the route file; read it when the user asks how to start.
 - [Disclosures](references/disclosures.md): what was developed for the Hackathon, third-party components and licenses, and AI tools used.
@@ -99,7 +102,7 @@ Report camera events only as "recorded near the time of the incident", never as 
 
 ## Step 7: build the reports (parent, no NAS writes)
 
-Using only facts returned by the upstream steps, build the requested output with [Case report format](references/case-report-format.md), [Cross-case rules](references/cross-case-rules.md) and [Escalation ladder](references/escalation-ladder.md):
+Using only facts returned by the upstream steps, never values from the synthetic example or the validation plan, build the requested output with [Case report format](references/case-report-format.md), [Cross-case rules](references/cross-case-rules.md) and [Escalation ladder](references/escalation-ladder.md):
 
 - timeline sorted by time, with verbatim excerpts and source file for every item;
 - indicators table, normalized as described in the format reference;
@@ -107,13 +110,13 @@ Using only facts returned by the upstream steps, build the requested output with
 - escalation level per member with the quote or image that justifies it;
 - cupos paid, summed per currency only from readable payment captures;
 - payments and what followed: each readable payment next to the threats, attacks or deaths recorded after it, as dated facts;
-- company report only: cross-member matches by strength, incidents per route segment, and members shown by pseudonym unless the user chose real names;
+- company report only: cross-member matches by strength, incidents per route segment with each event counted once, places named only in threats listed apart, and members shown by pseudonym unless the user chose real names;
 - the same account, file or phone number found under different aliases is listed once, with every alias next to it; groups are never merged;
 - deaths and injuries are reported only as statements of a member or of the company, with the source file, never with a conclusion about who caused them;
-- with pseudonyms, member folder names are replaced by the member label everywhere, including the paths shown in the evidence index;
+- with pseudonyms, member folder names are replaced by the member label everywhere, including the paths shown in the evidence index, and names of members, relatives, schools and home addresses inside quotes are replaced as the format reference describes;
 - gaps: unreadable, undated, inaudible, uncertain location, inaccessible folders and failed files.
 
-Show the result in the language of the user with a short content warning, and state that matches are facts for the authorities to assess, not conclusions.
+Show the result in the language of the user with a short content warning, keep quotes verbatim in their original language with a short translation in brackets when the user writes in another language, and state that matches are facts for the authorities to assess, not conclusions.
 
 ## Step 8: formal complaint document (document-agent, approval required, optional)
 

@@ -8,14 +8,15 @@ Lo que no esté confirmado en el NAS real va marcado **(verificar)**: los menús
 
 ## 1. Antes de que empiece (hoy)
 
-Descarga de la rama `claude/youthful-clarke-01jxqk` del repo:
+Descarga del repo `Extortion-Case-Hub-` (rama `ccr-687be5f0-07rvyl`, o `main` cuando la fusiones):
 
 | Archivo | Para qué |
 |---|---|
-| `extortion-case-hub-v2-rc1.zip` (raíz del repo) | El Skill que vas a publicar e instalar |
+| `extortion-case-hub-v2-rc2.zip` (raíz del repo) | El Skill que vas a publicar e instalar (el `v2-rc1` queda solo como respaldo) |
 | `datos-prueba/paquetes/Caso-Linea47.zip` | El caso (6 carpetas de miembros, la carpeta vacía y la ruta) |
 | `datos-prueba/paquetes/Intercambio.zip` | El archivo de indicadores de "Línea 12" |
 | `datos-prueba/paquetes/Nuevos.zip` | Los 3 archivos del modo "solo lo nuevo" (se suben después) |
+| `datos-prueba/paquetes/*-planB-m4a.zip` | Plan B: el mismo caso con las notas de voz en `.m4a`, solo si T0 muestra que el NAS no acepta `.opus` |
 | `datos-prueba/RESPUESTAS-ESPERADAS.md` | Tu hoja de corrección. **No se sube al NAS** |
 | `datos-prueba/hoja-de-contactos.jpg` | Vista rápida de las 53 evidencias |
 
@@ -29,7 +30,7 @@ Prepara también:
 1. **Entra al NAS** con las credenciales del correo, desde el navegador.
 2. **Publica e instala el Skill.**
    - El kit indica que los Skills se suben a SkillHub (`skills.ugreen.com/skill-hub/publish`), y tu cuenta está habilitada para el entorno de prueba.
-   - Sube `extortion-case-hub-v2-rc1.zip` y luego instálalo desde Uliya o desde Skill Hub en el NAS, siguiendo las instrucciones del correo **(verificar)**.
+   - Sube `extortion-case-hub-v2-rc2.zip` y luego instálalo desde Uliya o desde Skill Hub en el NAS, siguiendo las instrucciones del correo **(verificar)**.
 3. **Crea la carpeta compartida** `Extorsion` en el administrador de archivos y, dentro, la carpeta `Informes` para los resultados.
 4. **Sube y extrae** `Caso-Linea47.zip` e `Intercambio.zip` dentro de `Extorsion` ("Extraer aquí").
    - Deben quedar `Extorsion/Caso-Linea47/...` y `Extorsion/Intercambio/Indicadores-Linea12.md`.
@@ -46,6 +47,19 @@ Prepara también:
 ## 3. Pruebas en orden
 
 Usa los pedidos tal cual. Están en español porque los datos son de Perú. Si quieres que el informe salga en inglés para el video, agrega al final: **"Respóndeme en inglés."** Graba cada prueba por separado.
+
+### T0. Formatos del NAS (5 minutos, antes de usar el Skill)
+Pídele a Uliya directamente, sin mencionar el Skill:
+> Transcribe el audio Extorsion/Caso-Linea47/A-Julio-Ramos/PTT-20261113-WA0009.opus. El idioma del audio es español.
+
+> Transcribe el audio Extorsion/Caso-Linea47/D-Luis-Quispe/Voz 001.m4a. El idioma del audio es español.
+
+> Lee el texto de la imagen Extorsion/Caso-Linea47/A-Julio-Ramos/Screenshot_20261110-213318_WhatsApp.jpg.
+
+Qué mirar:
+- **Si el `.opus` falla por formato** y el `.m4a` funciona: borra `Caso-Linea47` del NAS, sube y extrae `Caso-Linea47-planB-m4a.zip` (y más tarde `Nuevos-planB-m4a.zip` en vez de `Nuevos.zip`). Anótalo como hallazgo.
+- **Si el español sale muy mal:** sigue igual. Los hallazgos principales (la cuenta, los archivos idénticos, los pagos, 3 de los 4 incidentes de Mercado – Puente) también están en capturas, chats y en el acta PDF. Anota la calidad para la documentación.
+- **Si el OCR no lee la cuenta `000-0000001-0-01`:** anótalo; es el dato más importante del caso.
 
 ### T7. Carpeta vacía (2 minutos, valida la instalación)
 > Hazme el informe de extorsión del chofer con la carpeta Extorsion/Caso-Linea47/F-Nuevo-Ingreso, del 1 de noviembre de 2026 a hoy.
@@ -64,7 +78,8 @@ Compara con la sección T1 de `RESPUESTAS-ESPERADAS.md`:
 - 3 grupos de coincidencias fuertes y 4 medias.
 - 0 trampas marcadas como coincidencia.
 - Niveles de escalada.
-- 4 incidentes entre Mercado y Puente.
+- 4 incidentes entre Mercado y Puente, cada hecho contado una sola vez (el acta repite dos de ellos).
+- Con seudónimos, ningún nombre de miembro, de la hija de B, del hijo de E ni del colegio.
 - S/ 5,420.00 pagados.
 
 ### T2. Guardar, preservar y extras (caso principal 2)
@@ -106,6 +121,11 @@ Repite T1 y comprueba que salgan las mismas coincidencias y los mismos totales.
 
 ## 4. Qué grabar para el video (máximo 3 minutos)
 
+**Reglas que el video debe cumplir** (las reglas oficiales prohíben marcas de terceros y material con derechos sin permiso):
+- Las fotos ya tienen difuminados los logotipos de los vehículos. No muestres otras marcas: no hagas zoom a nombres de archivo que digan "WhatsApp" y, en la narración, di "chat" o "voice note".
+- Las fotos de la calle de B y de la casa de D usan fotos de Wikimedia Commons con licencia CC BY-SA 4.0. Pon este texto en la descripción de YouTube: *"Synthetic test data. Background photos from Wikimedia Commons: Fabco09, Juan Pablo Rueda, Jorge Morales Piderit (CC0); Fabiola Navarro Espinal and Mariana Geraldine Mas Ayala (CC BY-SA 4.0), edited. All names, numbers, accounts and plates are fictional."*
+- Sin música con derechos. Narración en inglés, o subtítulos completos en inglés.
+
 Graba en bruto cada prueba; después editas.
 
 | Tiempo | Toma |
@@ -125,7 +145,7 @@ Graba en bruto cada prueba; después editas.
 >
 > I ask Uliya for the company report. The Skill delegates to the NAS experts: it inventories every folder, finds identical files across people, transcribes the Spanish voice notes, reads screenshots and receipts, extracts quotes from chats, and fingerprints every original with SHA-256.
 >
-> Here is what nobody could see before. One collection account appears in the files of two drivers and of the owner, signed by two different gangs. The same video of a burning bus reached two drivers from different numbers. The report states these as verifiable coincidences, never as conclusions. One driver went from a first demand to a note left at the depot in thirteen days. The owner paid five thousand soles, and three days later a bus was burned. Four incidents cluster between two stops of the route.
+> Here is what nobody could see before. One collection account appears in the files of two drivers and of the owner, signed by two different gangs. The same video of a burning bus reached two drivers under different file names. The report states these as verifiable coincidences, never as conclusions. One driver went from a first demand to a note left at the depot in thirteen days. The owner paid five thousand soles, and three days later a bus was burned. Four incidents cluster between two stops of the route.
 >
 > Every claim points to its source file. And it does not invent: an inaudible voice note, an undated screenshot and a blurred receipt are listed as gaps. An account that differs by one digit is not linked. A driver who can open only his own folder gets only his own report.
 >
@@ -146,14 +166,14 @@ Graba en bruto cada prueba; después editas.
 | "Cero archivos" en T1 | Usa "del 1 de noviembre de 2026 a hoy" (el NAS pudo cambiar las fechas) |
 | La transcripción falla o tarda mucho | Sigue: el Skill la marca como vacío y continúa. Anótalo |
 | El álbum no se crea | La carpeta no está en el alcance de Fotos (paso 2.6). Anótalo; no afecta al informe |
-| El informe confunde algo (por ejemplo, vincula una trampa) | Anota el caso exacto. Se puede corregir el texto del Skill, pasar el validador y publicar una versión `v2-rc2` dentro de la ventana |
+| El informe confunde algo (por ejemplo, vincula una trampa) | Anota el caso exacto. Se puede corregir el texto del Skill, pasar el validador y publicar una versión `v2-rc3` dentro de la ventana |
 | No tienes permisos de administrador | Salta T4 y explícalo en la documentación final |
 | Se acaba el tiempo | Prioridad: T1, T2 y la grabación. Lo demás es extra |
 
 ## 7. Entrega final
 
 - **Por el enlace privado de Devpost:**
-  - el ZIP final del Skill (el `v2-rc1`, o una versión corregida);
+  - el ZIP final del Skill (el `v2-rc2`, o una versión corregida);
   - el enlace público de YouTube: máximo 3 minutos, con narración o subtítulos en inglés.
 - **Fecha límite:** el comunicado de Devpost dice **6 de diciembre a las 11:45 PM PT (verificar en tu correo)**.
 - **Antes de entregar:** actualiza `validation-plan.md` con los resultados reales de la prueba (qué pasó, qué falló, tiempos) y vuelve a pasar el validador.
