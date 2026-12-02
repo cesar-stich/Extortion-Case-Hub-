@@ -84,11 +84,12 @@ The parent Skill only delegates. It never runs CLI actions itself and must not c
 
 Label memos recorded by a member as **member statement**, separate from threats received directly. Cite audio excerpts with the segment start time when the expert returns it. If the platform pauses the transcription for approval, wait for it as described under Completion and failure.
 
-## Step 4: exported chats, documents and the route file (document-agent, read only)
+## Step 4: exported chats, documents and the route file (read only)
 
-Only when the inventory contains text exports or documents, or the user gave a route file:
+Only when the inventory contains text exports or documents, or the user gave a route file.
 
-`delegate --target document-agent --instruction 'Read exactly these files: the exported chat logs and documents returned by the inventory for this extortion case, and the route file the user named, if any. Using extraction with source citations, list every message or passage that contains a demand for money, a threat, a deadline, a phone number, a payment account or wallet number, an alias, a bus plate, a person name or a place. For each item return the date and time as written, the sender as written, the verbatim text and the file with its line or page. From the route file return the ordered list of stops and streets exactly as written. Do not summarize away exact wording and do not change any file.'`
+1. Plain-text files (exported chats, the route file, any `.txt` or `.md`): `delegate --target file-agent --instruction 'Read the complete text, exactly as written and without summarizing, of each of these plain-text files: the exported chat logs and the route file returned by the inventory or named by the user, listed one by one. Return each file path followed by its full text, keeping every line, date, time, sender, number and the order of the stops as written. Do not change any file.'` The parent then picks, from that exact text, every demand, threat, deadline, phone number, account or wallet number, alias, plate, person name and place, each with its file and line.
+2. Other documents (PDF, Word and similar): `delegate --target document-agent --instruction 'Read exactly these documents from an extortion case: the document paths returned by the inventory, listed one by one. Using extraction with source citations, list every passage that contains a demand for money, a threat, a deadline, a phone number, a payment account or wallet number, an alias, a bus plate, a person name or a place. For each item return the date and time as written, the verbatim text and the file with its page. Do not summarize away exact wording and do not change any file.'`
 
 ## Step 5: camera events (security-monitor-agent, read only, optional)
 
@@ -136,12 +137,14 @@ Only after the user agrees and names an output folder:
 
 3. Only when every copy was verified: `delegate --target knowledge-agent --instruction 'Save the following Markdown table as a new note with the filename hint custody-manifest inside the output folder the user named in this conversation. Do not overwrite any existing file and return the verified saved path. Table to save: one row per copied file with the real path of the original, the real path of its copy, the SHA-256 of the original, the SHA-256 of the copy and the size, exactly as returned by the previous step.'` If some copies failed or differ, say the manifest was not saved and why.
 
+If the expert says the report is too long to save as one note, save it in numbered parts named extortion-case-report-part-1, part-2 and so on, report every saved path and tell the user the report is in parts.
+
 A copy is verified only when both checksums match. A saved note is not proof that it is already searchable in the knowledge index. The manifest keeps real paths, so it stays in the case folder and is never part of the indicator file.
 
 ## Step 10: indicator exchange (optional)
 
 - **Export**: build the anonymized indicator file defined in [Case report format](references/case-report-format.md) from a finished company report, show it to the user, and save it only with Step 9.1 after approval. It must contain no member names, no phone numbers of members, no file contents and no file paths.
-- **Cross-check**: `delegate --target knowledge-agent --instruction 'Read only the indicator file the user placed at the NAS path given in this conversation, which was received from another transport company, and return its full text exactly as written. Do not save, index or change anything.'` Then compare it with the current company report using [Cross-case rules](references/cross-case-rules.md) and report each match as "also present in the file shared by another company".
+- **Cross-check**: `delegate --target file-agent --instruction 'Read only the indicator file the user placed at the NAS path given in this conversation, which was received from another transport company, and return its full text exactly as written. Do not change anything.'` Then compare it with the current company report using [Cross-case rules](references/cross-case-rules.md) and report each match as "also present in the file shared by another company".
 
 The Skill never sends the indicator file anywhere. People decide whether and how to hand it over.
 

@@ -12,7 +12,7 @@ Descarga del repo `Extortion-Case-Hub-` (rama `ccr-687be5f0-07rvyl`, o `main` cu
 
 | Archivo | Para qué |
 |---|---|
-| `extortion-case-hub-v2-rc3.zip` (raíz del repo) | El Skill que vas a publicar e instalar (`rc1` y `rc2` quedan solo como respaldo) |
+| `extortion-case-hub-v2-rc4.zip` (raíz del repo) | El Skill que vas a publicar e instalar (`rc1`, `rc2` y `rc3` quedan solo como respaldo) |
 | `datos-prueba/paquetes/Caso-Linea47.zip` | El caso (6 carpetas de miembros, la carpeta vacía y la ruta) |
 | `datos-prueba/paquetes/Intercambio.zip` | El archivo de indicadores de "Línea 12" |
 | `datos-prueba/paquetes/Nuevos.zip` | Los 3 archivos del modo "solo lo nuevo" (se suben después) |
@@ -30,7 +30,7 @@ Prepara también:
 1. **Entra al NAS** con las credenciales del correo, desde el navegador.
 2. **Publica e instala el Skill.**
    - El kit indica que los Skills se suben a SkillHub (`skills.ugreen.com/skill-hub/publish`), y tu cuenta está habilitada para el entorno de prueba.
-   - Sube `extortion-case-hub-v2-rc3.zip` y luego instálalo desde Uliya o desde Skill Hub en el NAS, siguiendo las instrucciones del correo **(verificar)**.
+   - Sube `extortion-case-hub-v2-rc4.zip` y luego instálalo desde Uliya o desde Skill Hub en el NAS, siguiendo las instrucciones del correo **(verificar)**.
 3. **Crea la carpeta compartida** `Extorsion` en el administrador de archivos y, dentro, la carpeta `Informes` para los resultados.
 4. **Sube y extrae** `Caso-Linea47.zip` e `Intercambio.zip` dentro de `Extorsion` ("Extraer aquí").
    - Deben quedar `Extorsion/Caso-Linea47/...` y `Extorsion/Intercambio/Indicadores-Linea12.md`.
@@ -177,14 +177,14 @@ Graba en bruto cada prueba; después editas.
 | "Cero archivos" en T1 | Usa "del 1 de noviembre de 2026 a hoy" (el NAS pudo cambiar las fechas) |
 | La transcripción falla o tarda mucho | Sigue: el Skill la marca como vacío y continúa. Anótalo |
 | El álbum no se crea | La carpeta no está en el alcance de Fotos (paso 2.6). Anótalo; no afecta al informe |
-| El informe confunde algo (por ejemplo, vincula una trampa) | Anota el caso exacto. Se puede corregir el texto del Skill, pasar el validador y publicar una versión `v2-rc4` dentro de la ventana |
+| El informe confunde algo (por ejemplo, vincula una trampa) | Anota el caso exacto. Se puede corregir el texto del Skill, pasar el validador y publicar una versión `v2-rc5` dentro de la ventana |
 | No tienes permisos de administrador | Salta T4 y explícalo en la documentación final |
 | Se acaba el tiempo | Prioridad: T1, T2 y la grabación. Lo demás es extra |
 
 ## 7. Entrega final
 
 - **Por el enlace privado de Devpost:**
-  - el ZIP final del Skill (el `v2-rc3`, o una versión corregida);
+  - el ZIP final del Skill (el `v2-rc4`, o una versión corregida);
   - el enlace público de YouTube: máximo 3 minutos, con narración o subtítulos en inglés.
 - **Fecha límite:** el comunicado de Devpost dice **6 de diciembre a las 11:45 PM PT (verificar en tu correo)**.
 - **Antes de entregar:** actualiza `validation-plan.md` con los resultados reales de la prueba (qué pasó, qué falló, tiempos) y vuelve a pasar el validador.

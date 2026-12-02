@@ -16,7 +16,7 @@
 [**Watch the 2-minute demo**](https://www.youtube.com/watch?v=JxxjrwvxM5M) ·
 [Read the proposal (PDF)](Extortion-Case-Hub_Round1-Proposal.pdf) ·
 [Skill package, Round 1 (ZIP)](extortion-case-hub.zip) ·
-[Skill package, Round 2 candidate (ZIP)](extortion-case-hub-v2-rc3.zip) ·
+[Skill package, Round 2 candidate (ZIP)](extortion-case-hub-v2-rc4.zip) ·
 [**Test it yourself on a NAS**](datos-prueba/EXPECTED-RESULTS.md) ·
 [Open the Skill source](extortion-case-hub/SKILL.md)
 
@@ -216,7 +216,7 @@ The value comes from four things working **together**, which a generic chatbot c
 |---|---|
 | **Implemented** | The full Skill package (`SKILL.md` plus eight references, including third-party and AI-tool disclosures) passes the official Uliya Skill Kit static checker with **0 errors and 0 warnings**. It includes the match rules, the escalation ladder, a complete synthetic example and a validation plan with known expected results |
 | **Not implemented** | **Nothing has run on a real NAS yet.** The demo video and the mockups are illustrative animations with synthetic data |
-| **Round 2 (Finalist)** | A 53-file synthetic test set for the NAS testing day is ready in [`datos-prueba/`](datos-prueba/LEEME.md), with its generator, a local QA report and an answer key. The Skill candidate is [`extortion-case-hub-v2-rc3.zip`](extortion-case-hub-v2-rc3.zip); reviewers can run the same case with [`EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md) |
+| **Round 2 (Finalist)** | A 53-file synthetic test set for the NAS testing day is ready in [`datos-prueba/`](datos-prueba/LEEME.md), with its generator, a local QA report and an answer key. The Skill candidate is [`extortion-case-hub-v2-rc4.zip`](extortion-case-hub-v2-rc4.zip); reviewers can run the same case with [`EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md) |
 | **Pending validation** | Spanish transcription quality, batching, approval flows and camera events, measured on the testing day |
 
 ---
@@ -255,8 +255,8 @@ Details: [`validation-plan.md`](extortion-case-hub/references/validation-plan.md
 ├── README.md                                  <- you are here
 ├── Extortion-Case-Hub_Round1-Proposal.pdf     <- Round 1 proposal (ten answers)
 ├── extortion-case-hub.zip                     <- the Skill package, exactly as submitted in Round 1
-├── extortion-case-hub-v2-rc3.zip              <- Round 2 candidate package (matches the folder below)
-├── extortion-case-hub-v2-rc2.zip, -rc1.zip    <- previous candidates, kept for reference
+├── extortion-case-hub-v2-rc4.zip              <- Round 2 candidate package (matches the folder below)
+├── extortion-case-hub-v2-rc3.zip, -rc2.zip, -rc1.zip <- previous candidates, kept for reference
 ├── extortion-case-hub/                        <- the Skill source (Round 2 version)
 │   ├── SKILL.md                               <- the Skill itself (entry point)
 │   └── references/                            <- eight supporting documents
