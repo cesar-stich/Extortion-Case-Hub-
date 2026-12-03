@@ -151,35 +151,14 @@ Repite T1 y comprueba que salgan las mismas coincidencias y los mismos totales.
 
 ## 4. Qué grabar para el video (máximo 3 minutos)
 
+El guion vigente y la lista de tomas están en [`GUION-VIDEO-V10.md`](GUION-VIDEO-V10.md). El guion en inglés y la tabla de tomas que había aquí antes quedaron desactualizados.
+
 **Reglas que el video debe cumplir** (las reglas oficiales prohíben marcas de terceros y material con derechos sin permiso):
-- Las fotos ya tienen difuminados los logotipos de los vehículos. No muestres otras marcas: no hagas zoom a nombres de archivo que digan "WhatsApp" y, en la narración, di "chat" o "voice note".
+- Las fotos ya tienen difuminados los logotipos de los vehículos. No muestres otras marcas: no hagas zoom a nombres de archivo que digan "WhatsApp" y, en la narración, di "chat" o "nota de voz".
 - Las fotos de la calle de B y de la casa de D usan fotos de Wikimedia Commons con licencia CC BY-SA 4.0. Pon este texto en la descripción de YouTube: *"Synthetic test data. Background photos from Wikimedia Commons: Fabco09, Juan Pablo Rueda, Jorge Morales Piderit (CC0); Fabiola Navarro Espinal and Mariana Geraldine Mas Ayala (CC BY-SA 4.0), edited. All names, numbers, accounts and plates are fictional."*
 - Sin música con derechos. Narración en inglés, o subtítulos completos en inglés.
 
-Graba en bruto cada prueba; después editas.
-
-| Tiempo | Toma |
-|---|---|
-| 0:00–0:20 | Explorador de archivos con `Caso-Linea47` y sus 6 carpetas (y algunos archivos dentro) |
-| 0:20–1:20 | El pedido T1 a Uliya y el resultado: coincidencias, escalada, pagos y lo que siguió, tramos |
-| 1:20–1:45 | Abrir la captura con la cuenta y las propiedades de los dos videos con el mismo hash |
-| 1:45–2:05 | Vacíos (inaudible, sin fecha, ilegible) con el paso para cerrar cada uno, y la cuenta trampa no vinculada |
-| 2:05–2:40 | Aprobaciones; `Informes` con el informe, las copias y el manifiesto (etiquetas, álbum y Word, 5 segundos); **T9**: verificación limpia, luego una copia alterada y el Skill la detecta |
-| 2:40–3:00 | T5 o T6 en resumen y cierre |
-
-**Guion de narración en inglés (ajústalo a lo que realmente pase; no narres nada que no se vea en pantalla):**
-
-> In Lima, bus drivers pay protection money to criminal gangs every day, and those who refuse get shot. The evidence is scattered across phones, deleted out of fear, and every complaint looks isolated. Extortion Case Hub runs on the company's UGREEN AI NAS and turns that evidence into verified, connected reports, without anything leaving the NAS.
->
-> This is a synthetic test case: one bus company, six people, about fifty files. Voice notes, screenshots, receipts, photos, a video and exported chats, all fictional and marked as test data.
->
-> I ask Uliya for the company report. The Skill delegates to the NAS experts: it inventories every folder, finds identical files across people, transcribes the Spanish voice notes, reads screenshots and receipts, extracts quotes from chats, and fingerprints every original with SHA-256.
->
-> Here is what nobody could see before. One collection account appears in the files of two drivers and of the owner, signed by two different gangs, and each group gets its own profile: the account is shared while the phone numbers keep changing. The same video of a burning bus reached two drivers under different file names. The report states these as verifiable coincidences, never as conclusions. One driver went from a first demand to a note left at the depot in thirteen days. The owner paid five thousand soles, and three days later a bus was burned. Four incidents cluster between two stops of the route.
->
-> Every claim points to its source file. And it does not invent: an inaudible voice note, an undated screenshot and a blurred receipt are listed as gaps. An account that differs by one digit is not linked. A driver who can open only his own folder gets only his own report.
->
-> With platform approval, it saves the report, copies the originals with matching checksums, tags the cited files, builds a photo album and writes a Word copy for the family of the driver who was killed. An integrity check then recomputes every checksum against the manifest saved with the case: I alter one saved copy on purpose and it flags exactly that file, without guessing who did it. When new files arrive, it reports only what is new, and it can cross-check an anonymized file from another company without sharing a single victim's name. Everything stays on the NAS.
+Graba en bruto cada prueba; después se edita.
 
 ## 5. Antes de que termine la ventana (deja 1 hora)
 
