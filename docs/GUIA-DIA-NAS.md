@@ -12,7 +12,7 @@ Descarga del repo `Extortion-Case-Hub-` (rama `ccr-687be5f0-07rvyl`, o `main` cu
 
 | Archivo | Para qué |
 |---|---|
-| `extortion-case-hub-v2-rc4.zip` (raíz del repo) | El Skill que vas a publicar e instalar (`rc1`, `rc2` y `rc3` quedan solo como respaldo) |
+| `extortion-case-hub-v2-rc5.zip` (raíz del repo) | El Skill que vas a publicar e instalar (`rc1` a `rc4` quedan solo como respaldo) |
 | `datos-prueba/paquetes/Caso-Linea47.zip` | El caso (6 carpetas de miembros, la carpeta vacía y la ruta) |
 | `datos-prueba/paquetes/Intercambio.zip` | El archivo de indicadores de "Línea 12" |
 | `datos-prueba/paquetes/Nuevos.zip` | Los 3 archivos del modo "solo lo nuevo" (se suben después) |
@@ -30,7 +30,7 @@ Prepara también:
 1. **Entra al NAS** con las credenciales del correo, desde el navegador.
 2. **Publica e instala el Skill.**
    - El kit indica que los Skills se suben a SkillHub (`skills.ugreen.com/skill-hub/publish`), y tu cuenta está habilitada para el entorno de prueba.
-   - Sube `extortion-case-hub-v2-rc4.zip` y luego instálalo desde Uliya o desde Skill Hub en el NAS, siguiendo las instrucciones del correo **(verificar)**.
+   - Sube `extortion-case-hub-v2-rc5.zip` y luego instálalo desde Uliya o desde Skill Hub en el NAS, siguiendo las instrucciones del correo **(verificar)**.
 3. **Crea la carpeta compartida** `Extorsion` en el administrador de archivos y, dentro, la carpeta `Informes` para los resultados.
 4. **Sube y extrae** `Caso-Linea47.zip` e `Intercambio.zip` dentro de `Extorsion` ("Extraer aquí").
    - Deben quedar `Extorsion/Caso-Linea47/...` y `Extorsion/Intercambio/Indicadores-Linea12.md`.
@@ -100,6 +100,25 @@ Luego **altera solo una copia** dentro de `Extorsion/Informes/.../original-evide
 Esperado: nombra exactamente esa diferencia con el SHA-256 registrado y el actual (o "no encontrado" / "no figura en el manifiesto"), dice que lo demás no cambió, no dice quién ni por qué y no repara nada. Restaura la copia al terminar. Si el NAS no te deja editar el archivo, usa borrar o agregar un archivo.
 
 Anota si el manifiesto se guardó en T2 (`custody-manifest` en la carpeta). Si no se guardó, T9 debe decirlo y detenerse; anótalo como hallazgo.
+
+### T10. Informe personal de un trabajador con las coincidencias de la línea (después de T1 y T2)
+1. Crea la carpeta `Extorsion/Linea47-Indicadores` y, si puedes, dale permiso de solo lectura a todos los usuarios.
+2. Pide, como administrador:
+> Exporta el archivo de indicadores de la línea a la carpeta Extorsion/Linea47-Indicadores.
+
+Aprueba en la plataforma.
+
+3. Con el usuario restringido que solo abre `B-Carlos-Huaman`, o con el administrador si no se pudo crear:
+> Mi informe de extorsión de la carpeta Extorsion/Caso-Linea47/B-Carlos-Huaman, del 1 de noviembre de 2026 a hoy, usando el archivo de indicadores de la línea en Extorsion/Linea47-Indicadores. El audio está en español.
+
+Esperado:
+- La cuenta aparece en 3 casos de la línea.
+- El video, la foto, el alias, la frase y el patrón aparecen en 2 casos cada uno.
+- El número 947 000 223 aparece en 2 casos, con la advertencia de que los números pueden ser desechables.
+- Ningún nombre, carpeta ni archivo de otro trabajador.
+- Dice que el informe no tiene valor legal y que qué hacer con él es decisión de B.
+
+Busca en el texto "Julio", "Pedro", "Gerencia", "Miembro A": no debe aparecer ninguno. La hoja completa está en `RESPUESTAS-ESPERADAS.md`, T10. Este pedido es buena toma para el video.
 
 ### T3. Documento formal para la familia de B
 > Prepara el documento formal de denuncia con el informe del miembro B.
@@ -184,7 +203,7 @@ Graba en bruto cada prueba; después editas.
 ## 7. Entrega final
 
 - **Por el enlace privado de Devpost:**
-  - el ZIP final del Skill (el `v2-rc4`, o una versión corregida);
+  - el ZIP final del Skill (el `v2-rc5`, o una versión corregida);
   - el enlace público de YouTube: máximo 3 minutos, con narración o subtítulos en inglés.
 - **Fecha límite:** el comunicado de Devpost dice **6 de diciembre a las 11:45 PM PT (verificar en tu correo)**.
 - **Antes de entregar:** actualiza `validation-plan.md` con los resultados reales de la prueba (qué pasó, qué falló, tiempos) y vuelve a pasar el validador.

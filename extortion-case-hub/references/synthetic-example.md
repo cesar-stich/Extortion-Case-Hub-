@@ -38,20 +38,20 @@ Period: 2026-10-01 to 2026-10-24. Members shown by pseudonym; the owner's office
 
 **Strong**
 
-1. Same collection account under two aliases. 000-0000042-0-02 appears in files signed "Los Zorros del Óvalo" (Member A: two receipts and Screenshot_20261006-201544_WhatsApp.jpg; Member B: exported chat, 7 Oct 21:02) and in files signed "la gente del Chino" (Office: exported chat, 11 Oct 10:15, and the S/ 3,000 receipt). Accounts are often third-party accounts: this suggests a connection, it does not prove one, and the aliases are not merged into one group.
-2. Identical file. Member B/PTT-20261021-WA0011.opus and Member C/PTT-20261021-WA0004.opus are the same voice note (SHA-256 beginning 1f9c27...). Member C states it was posted in the drivers' group chat, so it does not show that each member was targeted separately.
+1. L-01 · Same collection account under two aliases. 000-0000042-0-02 appears in files signed "Los Zorros del Óvalo" (Member A: two receipts and Screenshot_20261006-201544_WhatsApp.jpg; Member B: exported chat, 7 Oct 21:02) and in files signed "la gente del Chino" (Office: exported chat, 11 Oct 10:15, and the S/ 3,000 receipt). Accounts are often third-party accounts: this suggests a connection, it does not prove one, and the aliases are not merged into one group.
+2. L-02 · Identical file. Member B/PTT-20261021-WA0011.opus and Member C/PTT-20261021-WA0004.opus are the same voice note (SHA-256 beginning 1f9c27...). Member C states it was posted in the drivers' group chat, so it does not show that each member was targeted separately.
 
 **Medium**
 
-3. Several content coincidences between Member A and Member B: the alias "Los Zorros del Óvalo", the phrase "si no apareces el viernes te quemamos la combi" and the same demand pattern (S/ 15 per bus per day, S/ 105 every Friday).
+3. L-03 · Several content coincidences between Member A and Member B: the alias "Los Zorros del Óvalo", the phrase "si no apareces el viernes te quemamos la combi" and the same demand pattern (S/ 15 per bus per day, S/ 105 every Friday).
 
 **Low**
 
-4. The number 912 000 017 appears in files of Member A and Member C. Numbers are disposable; this is not a link on its own.
+4. L-04 · The number 912 000 017 appears in files of Member A and Member C. Numbers are disposable; this is not a link on its own.
 
 **Not matches:** the account 000-0000042-0-07 (Member C) differs by one digit; "ya sabes lo que pasa" (Members A and C) has only 5 words; Members B and C mention the same district in the same week, which is context only.
 
-Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible; that assessment belongs to the police and the prosecutor.
+Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible. This report is an automatic analysis with no legal value; it contains other members' information and is kept by the administrator.
 
 ### Alias profiles
 
@@ -101,18 +101,41 @@ Uncertain location: "el puente amarillo" (Member A), a nickname that is not in t
 - "el puente amarillo": uncertain location.
 - Member D folder: not accessible to the requesting NAS user; not processed.
 
-## Indicator exchange file (excerpt)
+## Indicator file (excerpt)
 
-Anonymized extortion indicator file. Issuer: "Urban bus company 1 (synthetic)". Period 2026-10-01 to 2026-10-24.
+Anonymized extortion indicator file. Issuer: "Urban bus company 1 (synthetic)". Period 2026-10-01 to 2026-10-24. Cases covered: 4. The owner saved it in a folder every member can read.
 
-- Collection accounts (digits only): 0000000042002; 0000000042007.
-- Threat file hashes: 1f9c27... (voice note).
-- Aliases: "los zorros del ovalo"; "la gente del chino".
-- Demand patterns: S/ 15 per bus per day, paid on Fridays; S/ 20,000 single demand.
-- Route segments: Óvalo - Mercado Central, 3 incidents.
-- Extortioner phone numbers (low reliability, disposable): 4 values.
+| Code | Type | Value | Strength | Cases of the line |
+|---|---|---|---|---|
+| L-01 | Collection account | 0000000042002 | Strong | 3 |
+| L-02 | Threat file hash | 1f9c27... (voice note) | Strong | 2 |
+| L-03 | Alias | los zorros del ovalo | Medium | 2 |
+| L-03 | Phrase | si no apareces el viernes te quemamos la combi | Medium | 2 |
+| L-03 | Demand pattern | S/ 15 per bus per day, paid on Fridays | Medium | 2 |
+| L-04 | Extortioner number (low reliability, disposable) | 912000017 | Low | 2 |
+| L-05 | Collection account | 0000000042007 | | 1 |
+| L-06 | Alias | la gente del chino | | 1 |
 
-No member names, member numbers, plates of member buses, file paths or file contents are included.
+Route segments: Óvalo - Mercado Central, 3 incidents.
+
+Counts of cases, not of people or of crimes. No names, no files. Not a police or official record; no legal value.
+
+## A worker's own report: line matches (excerpt)
+
+Member A can open only their own folder and asks: "My extortion report for October, using the line's indicator file in Linea9/Indicadores." The report covers only Member A's files. Its header says: "Automatic analysis of files stored on the NAS. Not a police or official record; it has no legal value. What to do with it is your decision."
+
+**Matches with other cases of the line** (indicator file of 2026-10-24; the counts include your own case)
+
+| Your value | Code | Strength | Appears in |
+|---|---|---|---|
+| Account 000-0000042-0-02 (your receipts of 9 and 16 Oct) | L-01 | Strong | 3 cases of the line |
+| Alias "Los Zorros del Óvalo" | L-03 | Medium | 2 cases of the line |
+| Phrase "si no apareces el viernes te quemamos la combi" | L-03 | Medium | 2 cases of the line |
+| Number 912 000 017 | L-04 | Low | 2 cases of the line. Numbers can be disposable or spoofed |
+
+These are coincidences between files of the line, not proof of who is behind them. The administrator of the line keeps the details of each match code; if you decide to report, you can mention the code.
+
+The report does not say which members share these values, and it does not show L-02, L-05 or L-06, because those values are not in Member A's files.
 
 ## Cross-company check (excerpt)
 
@@ -122,7 +145,7 @@ The owner places a file received from another company on the NAS and asks for a 
 - Medium: the alias "los zorros del ovalo" is also present.
 - No other value of the shared file appears in the Línea 9 folders, including an account that differs by one digit.
 
-The same closing statement applies: a shared value is a coincidence to hand to the authorities, not a conclusion.
+The same closing statement applies: a shared value is a coincidence, not a conclusion.
 
 ## Integrity check (excerpt)
 

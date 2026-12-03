@@ -1,21 +1,27 @@
 ---
 name: extortion-case-hub
-description: Private, on-device extortion case hub for urban public transport companies whose drivers and fare collectors receive "cupo" (protection money) threats. It turns the voice notes, chat screenshots, exported chats, photos, payment captures and optional camera events that members store on the company NAS into hash-verified reports - one per driver for the police complaint, and one per company with cross-member indicator matches, alias profiles, escalation levels, cupos paid and the route segments where incidents cluster - plus an anonymized indicator file other companies can cross-check. With approval it saves the report, keeps hash-checked copies of the originals, tags the cited files, builds a photo album and writes a Word copy; it can later re-verify the saved copies. Use when a transport owner, manager or driver says they are being extorted or threatened, asks for an extortion or cupo report, what is new since the last report, wants to compare indicators with another company, or check a saved case folder.
+description: Private, on-device extortion case hub for bus line companies whose drivers and fare collectors receive "cupo" (protection money) death threats. It turns the voice notes, screenshots, chats, photos and payment captures members store on the line's NAS into hash-verified reports - a personal report per worker that says how many other cases of the line share an account, file, alias or number without saying whose, and a full line report for the administrator with cross-member matches, alias profiles, escalation, cupos and route segments - plus an anonymized indicator file. Reports help workers understand their situation and decide what to do; they have no legal value. With approval it saves the report, keeps hash-checked copies of originals, tags files, builds an album and a Word copy, and re-verifies saved copies. Use when a bus owner, driver or fare collector says they are extorted, asks for an extortion or cupo report, what is new, to compare indicators with another company, or to check a saved case folder.
 ---
 
 # Goal
 
 In Lima and other Peruvian cities most urban public transport is run by private companies, each operating a fixed route with dozens of microbuses. Criminal groups charge drivers and companies a daily "cupo" per bus and enforce it with threats, shootings and murders. Threats arrive as chat voice notes, messages, screenshots, photos of the bus or the driver, notes left at the depot and phone calls. Phone numbers are disposable, the material is scattered across many phones, drivers delete it out of fear, and when someone finally reports, the police receive loose files that are hard to verify and impossible to connect.
 
-This Skill runs on the company NAS and does the part the company controls: collect, read, preserve, connect and report. It produces:
+This Skill is built only for bus line companies: the owner, the drivers and the fare collectors of one line, who ride the same route every day and are extorted by the same groups. It runs on the line's NAS and does the part the line controls: collect, read, preserve, connect and report. Its purpose is that each worker understands their own situation (who threatens them, how it escalated, what they paid, and whether the same account, file, alias or number also reached other workers of the line) and decides with that information what to do. Many victims fear that reporting leads to reprisals, so the Skill never pushes anyone to report and never promises protection or a solution. If a worker decides to report, the report gives them organized, verifiable evidence to bring.
 
-1. **Driver report**: one member's timeline, verbatim threats, indicators, escalation level, cupos paid, what the extortioner knows about them, and a SHA-256 evidence index, ready for a police complaint.
-2. **Company report**: all members the requesting administrator may access, with indicator matches between members, escalation per member, total cupos paid, and incident counts per route segment.
-3. **Indicator exchange file**: an anonymized list of collection accounts, file hashes, aliases, distinctive phrases and route segments that another transport company can cross-check on its own NAS, with no victim names and no files.
+It produces:
+
+1. **Driver report** (the worker's own view): one member's timeline, verbatim threats, indicators, escalation level, cupos paid, what the extortioner knows about them, a SHA-256 evidence index and, when the line has an indicator file, how many other cases of the line share each of the member's own indicators, with a match code and without saying whose cases they are.
+2. **Company report** (the administrator's view): all members the requesting administrator may access, with indicator matches between members and a match code for each, escalation per member, total cupos paid, and incident counts per route segment.
+3. **Indicator file**: an anonymized list of collection accounts, file hashes, aliases, distinctive phrases, demand patterns, route segments and extortioner numbers, each with its match code and the number of cases of the line where it appears, with no member names, member numbers, paths or file contents. Saved in a folder every member can read, it lets each member's driver report show the line matches; handed to another transport company, it lets them cross-check on their own NAS.
 4. **Update mode**: only what is new since the previous report.
 5. **Integrity check**: later proof that the saved copies and the originals still match the SHA-256 values recorded when the case was saved.
 
-What the Skill never does: it does not decide that cases belong to the same group, does not identify or name suspects, does not contact anyone, does not advise paying or negotiating, does not send real-time alerts and does not file the complaint. A match only states a verifiable fact, for example "the same collection account appears in the files of members A and B"; the assessment belongs to the police and the prosecutor. It never deletes, moves, edits or renames an original file.
+Every report is an automatic analysis of the files stored on the NAS. It is not a police or official record and has no legal value. What to do with it, and whether to share it with anyone, is always the decision of the member or of the administrator.
+
+Privacy between members: a member sees only their own files and their own report. Other members appear only as counts ("this account appears in 3 cases of the line", counting the member's own) and match codes, never as names, labels, dates, files or quotes. Only the administrator, with NAS access to the member folders, sees who shares each value; when the police or the prosecutor ask about a match code, the administrator decides what to provide.
+
+What the Skill never does: it does not decide that cases belong to the same group, does not identify or name suspects, does not contact anyone, does not advise paying or negotiating, does not tell anyone whether to report, does not send real-time alerts and does not file the complaint. A match only states a verifiable fact, for example "the same collection account appears in the files of members A and B"; the assessment belongs to the police and the prosecutor. It never deletes, moves, edits or renames an original file.
 
 # Required input
 
@@ -29,7 +35,7 @@ Ask only what the chosen mode needs, in the language of the user, and keep answe
 6. **Names in the company report** (required for company report and export): real member names or pseudonyms such as Member A. Default to pseudonyms when the user does not choose.
 7. **Cameras** (optional): whether the depot or offices have cameras on the NAS, with the date, time window and camera location of any in-person incident.
 8. **Output folder** (only for saving): a NAS folder the user names.
-9. **Other company file** (only for cross-check mode): the NAS path where the user placed the indicator file received from another company.
+9. **Indicator file** (optional for a driver report; required for cross-check mode): for a driver report, the NAS path of the line's indicator file that the administrator saved where members can read it; without it the driver report has no line matches section and says so. For cross-check mode, the NAS path where the user placed the indicator file received from another company.
 10. **Extras after saving** (optional): whether to tag the cited files, build a photo album of the photo evidence and write a Word copy of the report, and the case name to use in tag and album names. Each extra needs platform approval.
 11. **Saved case folder** (only for verify mode): the output folder where the report and the custody manifest were saved.
 
@@ -114,13 +120,15 @@ Using only facts returned by the upstream steps, never values from the synthetic
 - cupos paid, summed per currency only from readable payment captures;
 - payments and what followed: each readable payment next to the threats, attacks or deaths recorded after it, as dated facts;
 - company report only: a profile per alias or group name with the phone numbers, accounts and demand patterns found in files signed with it, the members whose files carry it and the first and last date seen, with numbers and accounts that no signed file ties to an alias listed apart as unattributed;
+- driver report only, when the user gave the line's indicator file: read it as in Step 10 and, for each value of this member's own indicators table that the file lists, add its match code, its strength and the number of cases of the line where the file says it appears; never show a value of the file that is not already in this member's own files, and never name, label or describe another member;
+- company report only: a match code for each cross-member match, numbered in the order the matches are listed (for example L-01, L-02), so the same code can be used in the indicator file;
 - company report only: cross-member matches by strength, incidents per route segment with each event counted once, places named only in threats listed apart, and members shown by pseudonym unless the user chose real names;
 - the same account, file or phone number found under different aliases is listed once, with every alias next to it; groups are never merged;
 - deaths and injuries are reported only as statements of a member or of the company, with the source file, never with a conclusion about who caused them;
 - with pseudonyms, member folder names are replaced by the member label everywhere, including the paths shown in the evidence index, and names of members, relatives, schools and home addresses inside quotes are replaced as the format reference describes;
 - gaps: unreadable, undated, inaudible, uncertain location, inaccessible folders and failed files, each with the documentation step that would close it, as the format reference describes.
 
-Show the result in the language of the user with a short content warning, keep quotes verbatim in their original language with a short translation in brackets when the user writes in another language, and state that matches are facts for the authorities to assess, not conclusions.
+Show the result in the language of the user with a short content warning, keep quotes verbatim in their original language with a short translation in brackets when the user writes in another language, state that matches are verifiable facts, not conclusions, and state that the report has no legal value and that what to do with it is the user's decision.
 
 ## Step 8: formal complaint document (document-agent, approval required, optional)
 
@@ -143,7 +151,8 @@ A copy is verified only when both checksums match. A saved note is not proof tha
 
 ## Step 10: indicator exchange (optional)
 
-- **Export**: build the anonymized indicator file defined in [Case report format](references/case-report-format.md) from a finished company report, show it to the user, and save it only with Step 9.1 after approval. It must contain no member names, no phone numbers of members, no file contents and no file paths.
+- **Export**: build the anonymized indicator file defined in [Case report format](references/case-report-format.md) from a finished company report, with the same match codes, show it to the user, and save it only with Step 9.1 after approval, in the folder the administrator names. To let members see the line matches in their own driver reports, the administrator chooses a folder every member can read. It must contain no member names, labels or phone numbers, no file contents and no file paths.
+- **Read for a driver report**: `delegate --target file-agent --instruction 'Read only the line indicator file at the NAS path the user gave in this conversation and return its full text exactly as written. Do not change anything.'` Then use it as described in Step 7. If the file cannot be read, the driver report says that the line matches section could not be built and why.
 - **Cross-check**: `delegate --target file-agent --instruction 'Read only the indicator file the user placed at the NAS path given in this conversation, which was received from another transport company, and return its full text exactly as written. Do not change anything.'` Then compare it with the current company report using [Cross-case rules](references/cross-case-rules.md) and report each match as "also present in the file shared by another company".
 
 The Skill never sends the indicator file anywhere. People decide whether and how to hand it over.
@@ -181,4 +190,4 @@ Partial results: list separately what was processed, what failed, what is waitin
 
 Empty result: if nothing matches, say so plainly and stop. Do not switch to other folders, dates or similar files on your own.
 
-Safety and privacy: all processing stays on the NAS; never send files, transcripts or indicators to an outside service. Respect the NAS permissions of the requesting user: a member who can open only their own folder receives only their own driver report, even when they ask for the company report. Never delete or alter originals. Do not advise paying, negotiating or confronting anyone. If the user reports immediate danger, first tell them to contact the police or emergency services, then continue only if they want to.
+Safety and privacy: all processing stays on the NAS; never send files, transcripts or indicators to an outside service. Respect the NAS permissions of the requesting user: a member who can open only their own folder receives only their own driver report, even when they ask for the company report. The only line information a member receives is what the indicator file already holds: counts and match codes for values found in their own files. Never tell a member which other members or which of their files share a value, even when asked. Never delete or alter originals. Do not advise paying, negotiating or confronting anyone. If the user reports immediate danger, first tell them to contact the police or emergency services, then continue only if they want to.

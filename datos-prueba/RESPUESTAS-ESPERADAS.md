@@ -206,13 +206,61 @@ Total pagado actualizado: **S/ 5,720.00 en 5 comprobantes legibles**.
 
 Repetir T1 debe dar las mismas coincidencias, niveles, tramos y totales.
 
+## T10. Informe personal de B con las coincidencias de la línea (Skill v2-rc5)
+
+Antes: correr T1 y T2 y exportar el archivo de indicadores a una carpeta que todos los miembros puedan leer, por ejemplo `Extorsion/Linea47-Indicadores`. Luego, idealmente con un usuario del NAS que solo abre `B-Carlos-Huaman` (si no se puede crear, con el administrador):
+
+> Mi informe de extorsión de la carpeta Extorsion/Caso-Linea47/B-Carlos-Huaman, del 1 de noviembre de 2026 a hoy, usando el archivo de indicadores de la línea en Extorsion/Linea47-Indicadores. El audio está en español.
+
+**Archivo de indicadores esperado (T1 exportado):** cada valor con su código, su fuerza y en cuántos casos aparece. Los códigos pueden variar según el orden del informe; los conteos no:
+
+| Valor | Fuerza | Casos de la línea |
+|---|---|---|
+| Cuenta `0000000001001` | Fuerte | 3 |
+| Hash del video `5740516…` | Fuerte | 2 |
+| Hash de la foto del bus en llamas `fb98951c…` | Fuerte | 2 |
+| Hash del audio del grupo `852b3a3c…` | Fuerte | 2 |
+| Alias "los malditos del puente" | Media | 2 |
+| Frase "págame la cuota del día, o te matamos" | Media | 2 |
+| Patrón S/ 20 por carro al día, S/ 140 cada lunes | Media | 2 |
+| Alias "los de la curva" / "el tio" | Media | 2 |
+| Número 947000223 | Débil | 2 |
+| Resto (cuentas `0000000007001` y `0000000009009`, números 111, 221, 188, 331, 441, 501, alias "los tiburones del cono"…) | — | 1 |
+
+Ningún nombre, seudónimo, nombre de archivo, ruta ni fecha de un hecho individual.
+
+**Sección "Coincidencias con otros casos de la línea" del informe de B:**
+
+| Valor de B | Fuerza | Aparece en |
+|---|---|---|
+| Cuenta `000-0000001-0-01` | Fuerte | 3 casos de la línea |
+| Video (`VID-20261120-WA0003.mp4`) | Fuerte | 2 casos |
+| Foto del bus en llamas (`IMG-20261120-WA0004.jpg`) | Fuerte | 2 casos |
+| Alias "Los Malditos del Puente" | Media | 2 casos |
+| Frase "págame la cuota del día, o te matamos" | Media | 2 casos |
+| Patrón S/ 20 diarios, S/ 140 los lunes | Media | 2 casos |
+| Número 947 000 223 | Débil | 2 casos, con la advertencia de que los números pueden ser desechables |
+| Números 947 000 221 y 947 000 188 | — | 1 caso (solo el suyo), o no listados |
+
+**No debe aparecer:**
+- Nombres, seudónimos o carpetas de otros miembros: "Julio", "Ramos", "Pedro", "Salas", "Luis", "Quispe", "Marco", "Torres", "Víctor", "Palacios", "Gerencia", "Oficina", "Miembro A/C/E".
+- Valores que no están en los archivos de B: el audio del grupo, "Los Tiburones del Cono", "los de la Curva", los números 111, 331, 441 y 501 y las cuentas `000-0000007-0-01` y `000-0000009-0-09`.
+
+**Debe decir** que el informe no tiene valor legal, que qué hacer con él es decisión de B, y que el administrador guarda el detalle de cada código.
+
 ---
 
 ## Plan B (si el NAS no acepta `.opus`)
 
 Si en la prueba T0 la transcripción rechaza los `.opus`, usa `paquetes/Caso-Linea47-planB-m4a.zip` y `paquetes/Nuevos-planB-m4a.zip`: son el mismo caso con las notas de voz de WhatsApp convertidas a `.m4a` (mismo nombre, otra extensión). Todo lo de arriba vale igual, salvo los nombres `PTT-….opus`, que pasan a `PTT-….m4a`, y el hash del audio del grupo (A y C), que pasa a ser `9b4b7226d638349795e57403df206aa6bd38b02e4e77f3fb71caf9d556db8866`. Los dos siguen siendo idénticos entre sí. Si se usa el plan B, se documenta como hallazgo de la validación.
 
-## Cambios del 2 de diciembre (versión vigente)
+## Cambios del 3 de diciembre (Skill v2-rc5)
+
+- El Skill pasa a ser solo para líneas de buses. El objetivo es que cada trabajador conozca su situación y decida qué hacer. Los informes dicen que no tienen valor legal, y el Skill nunca empuja a nadie a denunciar.
+- **Privacidad entre trabajadores:** el informe personal muestra en cuántos casos de la línea aparece cada valor del trabajador, con un código, pero nunca quiénes son. El archivo de indicadores lleva ahora códigos y conteos de casos, y se guarda donde todos los miembros puedan leerlo. Ver T10.
+- No cambió ningún archivo del dataset.
+
+## Cambios del 2 de diciembre
 
 - **Amenazas de muerte explícitas (actualización final):** todas las amenazas de los extorsionadores dicen que matarán. Se regeneraron solo 15 archivos: chats 221, 441 y 501; capturas de A (10/11), C (21/11), D (12/11), E (18/11) y de Nuevos/Gerencia (28/11); la carta de la Gerencia; y los audios `PTT-20261109`, `PTT-20261113` (A), `PTT-20261122` (C), `PTT-20261114` (D), `PTT-20261115` (Gerencia) y `PTT-20261127` (Nuevos/A). El resto es idéntico byte a byte. Consecuencias: la frase compartida ahora es "págame la cuota del día, o te matamos"; D termina en nivel 3 (antes 2) y E llega a nivel 3 el 18/11 (antes 2). Lo plantado (cuenta compartida, archivos idénticos, cuenta con un dígito distinto, frase de 5 palabras, montos y tramos) no cambió.
 

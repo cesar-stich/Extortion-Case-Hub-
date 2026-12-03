@@ -6,7 +6,7 @@
 
 ### Evidence in. Verifiable facts out.
 
-**A private AI Skill for the UGREEN AI NAS that helps bus companies turn extortion threats into reports the police can actually use.**
+**A private AI Skill for the UGREEN AI NAS that helps the workers of a bus line understand the extortion against them: who threatens them, how it escalates, and whether the same account, file or number also reached their coworkers.**
 
 ![UGREEN Hackathon 2026](https://img.shields.io/badge/UGREEN%20Hackathon-2026%20on%20AI%20NAS-E5322D?style=for-the-badge)
 ![Track](https://img.shields.io/badge/Track-Automate%20Your%20Workflow-1F7AE0?style=for-the-badge)
@@ -16,7 +16,7 @@
 [**Watch the 2-minute demo**](https://www.youtube.com/watch?v=JxxjrwvxM5M) ·
 [Read the proposal (PDF)](Extortion-Case-Hub_Round1-Proposal.pdf) ·
 [Skill package, Round 1 (ZIP)](extortion-case-hub.zip) ·
-[Skill package, Round 2 candidate (ZIP)](extortion-case-hub-v2-rc4.zip) ·
+[Skill package, Round 2 candidate (ZIP)](extortion-case-hub-v2-rc5.zip) ·
 [**Test it yourself on a NAS**](datos-prueba/EXPECTED-RESULTS.md) ·
 [Open the Skill source](extortion-case-hub/SKILL.md)
 
@@ -26,13 +26,15 @@
 
 ## In 30 seconds
 
-> **Who it is for.** The roughly 400 private bus companies of Lima and Callao (Peru). Most of them are forced to pay a daily "protection fee" (a *cupo*) to criminal gangs.
+> **Who it is for.** Only bus lines: the owners, drivers and fare collectors of the roughly 400 private bus companies of Lima and Callao (Peru). Most of them are forced to pay a daily "protection fee" (a *cupo*) to criminal gangs.
 >
 > **The problem.** The threats arrive as voice notes and messages on drivers' personal phones, from numbers that are thrown away. Drivers delete them out of fear. When someone finally reports, the police receive loose files they cannot verify or connect.
 >
-> **What this project does.** The company keeps a small server at its depot (a **UGREEN AI NAS**). Drivers' phones back up their threats there. On request, our **AI Skill** reads everything and writes clear reports with a tamper-proof fingerprint for every file, and it shows which drivers received *the same* threat, account or file.
+> **What this project does.** The company keeps a small server at its depot (a **UGREEN AI NAS**). Drivers' phones back up their threats there. On request, our **AI Skill** reads everything and writes clear reports with a tamper-proof fingerprint for every file. Each worker gets their own report, which says how many other cases of the line share the same account, file, alias or number, **without saying whose**. Only the line's administrator sees who shares what.
 >
-> **What it never does.** It never names suspects, never contacts anyone, never tells anyone to pay, and never files the complaint. It reports **facts that can be checked**, never accusations. And **nothing leaves the NAS**.
+> **What it is for.** Knowing your situation and deciding with that information. Many victims fear reprisals if they report, so the Skill never pushes anyone to report and promises no solution. If a worker decides to report, they bring organized, verifiable evidence. Reports have no legal value.
+>
+> **What it never does.** It never names suspects, never shows a worker another worker's data, never contacts anyone, never tells anyone to pay or to report, and never files the complaint. It reports **facts that can be checked**, never accusations. And **nothing leaves the NAS**.
 
 New to the topic? Skip to the [glossary](#glossary).
 
@@ -189,7 +191,8 @@ More detail: [`escalation-ladder.md`](extortion-case-hub/references/escalation-l
 
 - **A match is a verifiable fact, never a conclusion.** It does not establish that incidents are connected or who is responsible; that belongs to the police and the prosecutor.
 - It never names or identifies suspects, never contacts anyone and never advises paying, negotiating or confronting.
-- It never files the complaint.
+- It never files the complaint and never tells anyone whether to report. Reports have no legal value; what to do with them is the worker's decision.
+- A worker never sees another worker's name, files or quotes: only counts of cases and match codes for values found in their own files. The line's administrator keeps the details behind each code.
 - It never deletes, moves, edits or renames an original file; it only copies.
 - Pseudonyms by default; it respects NAS folder permissions (a driver can only obtain their own report).
 - Unreadable or inaudible material is marked as such. **Nothing is invented.**
@@ -216,7 +219,7 @@ The value comes from four things working **together**, which a generic chatbot c
 |---|---|
 | **Implemented** | The full Skill package (`SKILL.md` plus eight references, including third-party and AI-tool disclosures) passes the official Uliya Skill Kit static checker with **0 errors and 0 warnings**. It includes the match rules, the escalation ladder, a complete synthetic example and a validation plan with known expected results |
 | **Not implemented** | **Nothing has run on a real NAS yet.** The demo video and the mockups are illustrative animations with synthetic data |
-| **Round 2 (Finalist)** | A 53-file synthetic test set for the NAS testing day is ready in [`datos-prueba/`](datos-prueba/LEEME.md), with its generator, a local QA report and an answer key. The Skill candidate is [`extortion-case-hub-v2-rc4.zip`](extortion-case-hub-v2-rc4.zip); reviewers can run the same case with [`EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md) |
+| **Round 2 (Finalist)** | A 53-file synthetic test set for the NAS testing day is ready in [`datos-prueba/`](datos-prueba/LEEME.md), with its generator, a local QA report and an answer key. The Skill candidate is [`extortion-case-hub-v2-rc5.zip`](extortion-case-hub-v2-rc5.zip); reviewers can run the same case with [`EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md) |
 | **Pending validation** | Spanish transcription quality, batching, approval flows and camera events, measured on the testing day |
 
 ---
@@ -243,6 +246,8 @@ Details: [`validation-plan.md`](extortion-case-hub/references/validation-plan.md
 - Phone calls and view-once messages are not captured; a call is only documented through the driver's own voice memo.
 - File hashes support, but do not replace, official forensic examination.
 - Drivers must choose to upload their files.
+- In a small line, a count such as "2 cases" can let a worker guess who the other case is. The report gives no names, dates or files, but it cannot prevent guesses.
+- Privacy between workers relies on NAS folder permissions (each worker opens only their own folder) and on the Skill's instructions for what a report shows; it is not a separate access-control system.
 - Assumes the company or its association keeps a UGREEN AI NAS at the depot. This is an adoption assumption, not an observed fact.
 - No external dependencies, and no data flows outside the NAS.
 
@@ -255,7 +260,7 @@ Details: [`validation-plan.md`](extortion-case-hub/references/validation-plan.md
 ├── README.md                                  <- you are here
 ├── Extortion-Case-Hub_Round1-Proposal.pdf     <- Round 1 proposal (ten answers)
 ├── extortion-case-hub.zip                     <- the Skill package, exactly as submitted in Round 1
-├── extortion-case-hub-v2-rc4.zip              <- Round 2 candidate package (matches the folder below)
+├── extortion-case-hub-v2-rc5.zip              <- Round 2 candidate package (matches the folder below)
 ├── extortion-case-hub-v2-rc3.zip, -rc2.zip, -rc1.zip <- previous candidates, kept for reference
 ├── extortion-case-hub/                        <- the Skill source (Round 2 version)
 │   ├── SKILL.md                               <- the Skill itself (entry point)

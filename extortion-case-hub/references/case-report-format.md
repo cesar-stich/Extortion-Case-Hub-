@@ -28,7 +28,7 @@ Boilerplate is not content: the fixed labels of a payment app, the encryption no
 
 ## 1. Driver report
 
-1. Header: member label, period covered, folders processed, generated on, "Built from files stored on the NAS; not a police record."
+1. Header: member label, period covered, folders processed, generated on, and: "Automatic analysis of files stored on the NAS. Not a police or official record; it has no legal value. What to do with it is your decision."
 2. Summary: number of incidents, first and last date, current escalation level with its justification, total cupos paid per currency.
 3. Timeline: one row per incident, sorted by time. Columns: date and time (as printed, or file time marked as such), channel (voice note, chat, screenshot, photo, call memo, camera), verbatim excerpt, demand (amount, frequency, deadline), source file.
 4. Indicators table: type, value as written, normalized value, first seen, last seen, source files.
@@ -36,35 +36,34 @@ Boilerplate is not content: the fixed labels of a payment app, the encryption no
 6. Cupos paid: one row per readable payment capture (date, amount, currency, destination as written, source file). Unreadable captures are listed but not summed. Payments mentioned only in a chat, a memo or a document are listed as "stated, not verified" and not summed.
 7. Payments and what followed: for each readable payment, the threats, attacks or deaths recorded after it, as dated facts ("paid S/ 140 on 16 Nov; note left at the depot on 23 Nov").
 8. Evidence index: file name, member folder (or member label), type, size, original times, media metadata when present, SHA-256.
-9. Gaps: unreadable, undated, inaudible, failed or inaccessible items, each with the documentation step that would close it. Allowed steps are only about keeping and documenting evidence: export the whole chat with its media from the phone, keep the original file instead of a forwarded copy, write down the date from memory and mark it as a member statement, back up the file to the NAS today. Never suggest contacting, paying, negotiating with or confronting anyone, and never suggest deleting anything.
+9. Matches with other cases of the line (only when the user gave the line's indicator file): one row per value of this member's own indicators table that the file lists, with the value as written in the member's file, the match code, the strength, and "appears in N cases of the line, according to the indicator file of [date of the file]". Say once that N includes the member's own case when their files were already on the NAS when the indicator file was made. Values of the file that are not in the member's files are never shown. Never name, label or describe the other cases, their dates, files or quotes. Close the section with: "These are coincidences between files of the line, not proof of who is behind them. Phone numbers can be disposable or spoofed. The administrator of the line keeps the details of each match code; if you decide to report, you can mention the code." Without an indicator file, say in one line that the section was not built.
+10. Gaps: unreadable, undated, inaudible, failed or inaccessible items, each with the documentation step that would close it. Allowed steps are only about keeping and documenting evidence: export the whole chat with its media from the phone, keep the original file instead of a forwarded copy, write down the date from memory and mark it as a member statement, back up the file to the NAS today. Never suggest contacting, paying, negotiating with or confronting anyone, and never suggest deleting anything.
 
 ## 2. Company report
 
 1. Header and scope: folders and members included, members shown by pseudonym unless the user chose real names, period, generated on.
 2. Overview: members affected, incidents, distinct phone numbers seen, distinct collection accounts seen, total cupos paid per currency.
 3. Escalation board: one line per member with level, date reached and justifying quote or image description.
-4. Cross-member matches: grouped by strength as defined in [Cross-case rules](cross-case-rules.md), each with the members, the shared value and the source file of every occurrence.
+4. Cross-member matches: grouped by strength as defined in [Cross-case rules](cross-case-rules.md), each with its match code (L-01, L-02 and so on, in the order listed), the members, the shared value and the source file of every occurrence. The administrator uses these codes to answer questions about a code seen in a member's driver report.
 5. Alias profiles: one row per alias or group name, with the phone numbers, accounts or wallets and demand patterns found in files signed with it, the members whose files carry it, and the first and last date seen with their source files. A number or account that appears under more than one alias is repeated under each, with a note that it is shared. Numbers and accounts that no signed file ties to an alias are listed apart as "unattributed". Show how long each value was in use, never a conclusion about who is behind an alias; a phone number that changes while an account stays the same is reported as that fact.
 6. Route segments: incidents per segment between consecutive stops of the route file, each event counted once with all its source files; places named only in threats and uncertain locations listed apart.
 7. Payments and what followed, for the whole company.
 8. Per-member driver report sections 3 to 6, condensed.
 9. Combined evidence index and gaps.
 10. Saved outputs, when Steps 9 and 11 ran: report path, copy folder with the checksum result, custody manifest path, tag names and counts, album name and count, Word copy path.
-11. Closing statement: "Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible; that assessment belongs to the police and the prosecutor."
+11. Closing statement: "Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible. This report is an automatic analysis with no legal value; it contains other members' information and is kept by the administrator."
 
-## 3. Indicator exchange file
+## 3. Indicator file
 
-Markdown, safe to hand to another company:
+Markdown, safe to place where every member of the line can read it and to hand to another company:
 
-- Header: "Anonymized extortion indicator file", issuing company label chosen by the user, period, generated on.
-- Collection accounts and wallet numbers (normalized).
-- SHA-256 of threat files (images, audios, videos) received by members.
-- Aliases and group names (normalized) and distinctive phrases (verbatim, at most 12 words each).
-- Demand patterns: amount, frequency and payment day.
+- Header: "Anonymized extortion indicator file", issuing line label chosen by the user, period, generated on, and the number of cases (member folders) the company report covered.
+- One table with a row per value: match code (the code of the company report when the value is a cross-member match; otherwise a code in the same series), type, normalized value, strength when it is a cross-member match, and the number of cases of the line whose files contain it.
+- Types: collection accounts and wallet numbers (normalized); SHA-256 of threat files (images, audios, videos) received by members; aliases and group names (normalized); distinctive phrases (verbatim, at most 12 words each); demand patterns (amount, frequency and payment day); phone numbers used by the extortioners, marked "low reliability: disposable numbers".
 - Route segments with incident counts (stop names only).
-- Phone numbers used by the extortioners, marked "low reliability: disposable numbers".
+- Closing line: "Counts of cases, not of people or of crimes. No names, no files. Not a police or official record; no legal value."
 
-Never include member names or numbers, plates of member buses, file paths or file contents.
+Never include member names, labels or numbers, plates of member buses, dates of individual incidents, file names, file paths or file contents.
 
 ## 4. Integrity check result
 

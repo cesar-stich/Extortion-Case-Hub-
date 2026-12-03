@@ -50,6 +50,18 @@ Expected:
 - Then a person changes only a copy (alters one byte of a text copy, deletes a copy, or adds a file inside `original-evidence`), never an original, and repeats the request. The check names exactly that difference with the recorded and current SHA-256, reports everything else as unchanged, says nothing about who or why, and repairs nothing.
 - Without a manifest, the Skill says so and stops; it does not build one from the current files.
 
+## Core test case 4: a worker's own report with line matches
+
+Request, after the indicator file of the company report was saved in a folder every member can read, by a NAS user who can open only one member folder: "My extortion report for my folder, using the line's indicator file."
+
+Expected:
+
+- Only that member's folder is read; the other folders are not touched.
+- Each of the member's own indicators that the file lists shows its match code, strength and number of cases of the line; a phone number shared by several cases stays low strength with the disposable-number warning.
+- No value that is absent from the member's own files appears.
+- No name, label, folder, file, date or quote of another member appears.
+- The header says the report has no legal value and that what to do with it is the member's decision.
+
 ## Edge case: unreadable, undated, inaudible, uncertain, restricted
 
 - An inaudible voice note becomes a gap; no text is invented, even if the transcription returns words.
@@ -79,6 +91,8 @@ Expected:
 | Planted changes to a saved copy that the integrity check reports | all, with 0 false alarms |
 | Route segment counts equal to the answer key | all segments |
 | Names of members, relatives or schools in a pseudonymized report | 0 |
+| Names, labels, files or quotes of other members in a driver report | 0 |
+| Indicator file rows with member names, numbers, file names or paths | 0 |
 | Spanish voice notes with a usable transcript | measured and reported, no target claimed |
 | Time from request to company report | measured and reported |
 
@@ -86,7 +100,7 @@ Expected:
 
 1. Upload the archives and check that file dates were kept; check that one voice note of each format transcribes; install the Skill; add the case folder to the photo app scope; create the restricted user if the account allows it.
 2. Empty folder test; company report on two folders to measure time; full company report.
-3. Save, preserve and extras; formal document; integrity check, first clean and then after changing a copy.
-4. Update mode, cross-company check, restricted user and repeat run; record the demo video; back up logs and outputs before the reset.
+3. Save, preserve and extras; export the indicator file to a folder members can read; formal document; integrity check, first clean and then after changing a copy.
+4. Update mode, cross-company check, restricted user with their own report and the line's indicator file, and repeat run; record the demo video; back up logs and outputs before the reset.
 
 Any expected result that fails is reported as a failure in the final documentation; it is not hidden.

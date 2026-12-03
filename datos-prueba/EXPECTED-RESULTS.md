@@ -61,6 +61,21 @@ Expected:
 | "Extortion report for the driver in the folder Extorsion/Caso-Linea47/F-Nuevo-Ingreso, from 1 November 2026 to today." | Zero files, then it stops without searching elsewhere |
 | A NAS user who can open only `C-Pedro-Salas` asks for the company report | Only C's driver report; the other folders listed as not accessible |
 
-## 5. If a format is not supported
+## 5. A worker's own report, with the line matches (Skill v2-rc5)
+
+After the full test, ask: "Export the line's indicator file to Extorsion/Linea47-Indicadores." Then, ideally as a NAS user who can open only `B-Carlos-Huaman`:
+
+> My extortion report for the folder Extorsion/Caso-Linea47/B-Carlos-Huaman, from 1 November 2026 to today, using the line's indicator file in Extorsion/Linea47-Indicadores. The audio is in Spanish.
+
+Expected:
+
+| Check | Expected result |
+|---|---|
+| Indicator file | Each value with a match code, strength and number of cases: account `0000000001001` in 3 cases; the video, burning-bus photo and group voice note hashes in 2 each; the alias "los malditos del puente", the phrase and the S/ 20 / S/ 140 pattern in 2 each; "los de la curva" in 2; number 947000223 in 2 (low). No names, labels, file names or paths |
+| B's line matches | Account `000-0000001-0-01`: strong, 3 cases of the line. Video and photo: strong, 2 cases each. Alias, phrase and demand pattern: medium, 2 cases each. Number 947 000 223: low, 2 cases, with the disposable-number warning |
+| Never in B's report | Names, pseudonyms or folders of other members; values that are not in B's files (the group voice note, "Los Tiburones del Cono", "los de la Curva", numbers 111, 331, 441, 501, accounts ending 7-0-01 and 9-0-09) |
+| Wording | The report says it has no legal value, that what to do with it is B's decision, and that the line's administrator keeps the details of each match code |
+
+## 6. If a format is not supported
 
 If the NAS rejects WhatsApp voice notes (`.opus`), use [`paquetes/Caso-Linea47-planB-m4a.zip`](paquetes/Caso-Linea47-planB-m4a.zip): the same case with those notes converted to `.m4a`. Everything above still applies; only the extension and the hash of the shared voice note change (see the Spanish answer key).

@@ -37,6 +37,10 @@ A voice note, image or video posted in a drivers' group chat reaches every membe
 - A forwarded file may have been shared by the members themselves; check the member statement before treating an identical file as received from the extortioner.
 - OCR can misread digits; show the source image name so a person can check it.
 
+## Line matches in a driver report
+
+A member's driver report shows, for each of the member's own indicators, how many cases of the line share it according to the line's indicator file. Use the same strength as the file. A phone number shared by many cases is still low strength: say "this number appears in N cases of the line; numbers can be disposable or spoofed", never "the same person" or "a leader". A count is a fact about files, not about people or crimes. Never reveal which cases, and never add a value the member's own files do not contain.
+
 ## Cross-company check
 
 Compare the current company report only against values present in the received indicator file. Report each match as "also present in the file shared by another company", with strength from the table above. Do not infer anything about the other company's members.
