@@ -151,7 +151,7 @@ Repite T1 y comprueba que salgan las mismas coincidencias y los mismos totales.
 
 ## 4. Qué grabar para el video (máximo 3 minutos)
 
-El guion vigente y la lista de tomas están en [`GUION-VIDEO-V10.md`](GUION-VIDEO-V10.md). El guion en inglés y la tabla de tomas que había aquí antes quedaron desactualizados.
+El guion vigente y la lista de tomas están en [`GUION-VIDEO-V11.md`](GUION-VIDEO-V11.md). [`GUION-VIDEO-V10.md`](GUION-VIDEO-V10.md) queda como versión anterior.
 
 **Reglas que el video debe cumplir** (las reglas oficiales prohíben marcas de terceros y material con derechos sin permiso):
 - Las fotos ya tienen difuminados los logotipos de los vehículos. No muestres otras marcas: no hagas zoom a nombres de archivo que digan "WhatsApp" y, en la narración, di "chat" o "nota de voz".
