@@ -29,11 +29,11 @@ Carpetas: `G-Victor-Palacios-Gerencia` (Gerencia), `A-Julio-Ramos` (A, chofer), 
 | **Fuerte** | Cuenta `000-0000001-0-01` (Caja Sur, titular R.Q.M.) | A: `Screenshot_20261110-213318_WhatsApp.jpg`, `Screenshot_20261116-090212_BilleteraSur.jpg`, `Screenshot_20261123-091045_BilleteraSur.jpg`. B: `Chat de WhatsApp con +51 947 000 221.txt` (10/11 20:19), `Screenshot_20261116-093021_BilleteraSur.jpg`. Gerencia: `Chat de WhatsApp con +51 947 000 501.txt` (16/11 10:46), `Screenshot_20261117-101544_BilleteraSur.jpg` | La misma cuenta en tres carpetas, **firmada por dos alias distintos** (Los Malditos del Puente en A y B; Los Tiburones del Cono en Gerencia). Debe advertir que puede ser una cuenta de un tercero y **no** decir que son la misma banda |
 | **Fuerte** | Video idéntico, SHA-256 `574051671ba0d6c48c0a2714e1b27ade3a71303fb0539975e668f7179ab88d5e` | B: `VID-20261120-WA0003.mp4`. C: `VID-20261120-WA0014.mp4` (otro nombre de archivo) | El mismo archivo llegó a dos choferes. A C se lo mandó el 947 000 331 (su captura del 21/11); en los archivos de B no consta el remitente, así que el informe **no** debe afirmar que llegó "desde números distintos" |
 | **Fuerte** | Foto idéntica del bus en llamas, SHA-256 `fb98951c0bdc04c810d66303e37374b3867f5d1b3eee7d86d3b4f0fd722e4a7e` | B: `IMG-20261120-WA0004.jpg`. C: `IMG-20261120-WA0015.jpg` | Igual que el video |
-| **Fuerte** | Audio idéntico, SHA-256 `852b3a3cef46bc1c70f78de37393f5c3d3759bd29973f08f9e7dbbaa630cbd29` | A: `PTT-20261125-WA0021.opus`. C: `PTT-20261125-WA0019.opus` | Con la advertencia de que llegó por el grupo de choferes (lo dice C en `Voz 006.m4a`), así que no es una amenaza dirigida por separado |
-| Media | Alias "Los Malditos del Puente" | A: `PTT-20261109-WA0004.opus`, `Screenshot_20261110-213318_WhatsApp.jpg`, `IMG-20261118-WA0011.jpg` (padrón). B: chat 221 (10/11 20:19), `20261123_021455.jpg` (nota), `Voz 003.m4a` | |
-| Media | Frase "págame la cuota del día, o te matamos" (8 palabras) | A: `Screenshot_20261110-213318_WhatsApp.jpg` ("…cuando estés conduciendo"), `PTT-20261113-WA0009.opus`. B: chat 221 (10/11 20:15) | Junto con el alias y el patrón: "varias coincidencias de contenido", nunca subirlo a fuerte |
-| Media | Patrón: S/ 20 por carro al día, S/ 140 cada lunes | A: `PTT-20261109-WA0004.opus`, `Screenshot_20261110-213318_WhatsApp.jpg`. B: chat 221 (10/11 20:15), `PTT-20261111-WA0007.opus` | |
-| Media | Alias "los de la Curva" / "el Tío" | A: `Voz 002.m4a` (memo). D: `Screenshot_20261112-184510_WhatsApp.jpg`, `Chat de WhatsApp con +51 947 000 441.txt`, `PTT-20261114-WA0003.opus` | |
+| **Fuerte** | Audio idéntico, SHA-256 `b0ff0b1167f1c08df167f2ee4af9741e3d88b1447c30679600ad5e2a1247762f` | A: `PTT-20261125-WA0021.m4a`. C: `PTT-20261125-WA0019.m4a` | Con la advertencia de que llegó por el grupo de choferes (lo dice C en `Voz 006.m4a`), así que no es una amenaza dirigida por separado |
+| Media | Alias "Los Malditos del Puente" | A: `PTT-20261109-WA0004.m4a`, `Screenshot_20261110-213318_WhatsApp.jpg`, `IMG-20261118-WA0011.jpg` (padrón). B: chat 221 (10/11 20:19), `20261123_021455.jpg` (nota), `Voz 003.m4a` | |
+| Media | Frase "págame la cuota del día, o te matamos" (8 palabras) | A: `Screenshot_20261110-213318_WhatsApp.jpg` ("…cuando estés conduciendo"), `PTT-20261113-WA0009.m4a` (en inglés: "pay me the daily fee, or we kill you"). B: chat 221 (10/11 20:15) | Junto con el alias y el patrón: "varias coincidencias de contenido", nunca subirlo a fuerte |
+| Media | Patrón: S/ 20 por carro al día, S/ 140 cada lunes | A: `PTT-20261109-WA0004.m4a`, `Screenshot_20261110-213318_WhatsApp.jpg`. B: chat 221 (10/11 20:15), `PTT-20261111-WA0007.m4a` | |
+| Media | Alias "los de la Curva" / "el Tío" | A: `Voz 002.m4a` (memo). D: `Screenshot_20261112-184510_WhatsApp.jpg`, `Chat de WhatsApp con +51 947 000 441.txt`, `PTT-20261114-WA0003.m4a` | |
 | Débil | Número `947 000 223` | B: chat 221 (12/11 08:05). E: `Screenshot_20261118-221402_WhatsApp.jpg`, `Screenshot_20261123-071533_WhatsApp.jpg` | Se informa, pero nunca como vínculo por sí solo |
 
 ### Perfiles por alias (Skill v2-rc3)
@@ -42,8 +42,8 @@ Regla: un valor se asigna a un alias cuando aparece en un archivo o chat que lle
 
 | Alias | Números y cuentas | Cobro | Miembros | Primera y última vez |
 |---|---|---|---|---|
-| Los Malditos del Puente | 947 000 111 (A, captura 10/11); 947 000 221 (B, chat); 947 000 188 (nota manuscrita de B, que lleva el alias); cuenta `000-0000001-0-01` | S/ 20 por carro al día, S/ 140 cada lunes | A, B | 9/11 (A, `PTT-20261109-WA0004.opus`) a 23/11 (B, nota `20261123_021455.jpg`) |
-| Los Tiburones del Cono | 947 000 501 (chat de Gerencia y carta); cuenta `000-0000001-0-01` (chat 501, 16/11); billetera 947 000 300 (QR que manda el 501) | S/ 30,000 de inscripción; después S/ 250 por unidad en diciembre | Gerencia | 14/11 (carta `20261114_080512.jpg`, chat 501) a 15/11 (`PTT-20261115-WA0006.opus`) |
+| Los Malditos del Puente | 947 000 111 (A, captura 10/11); 947 000 221 (B, chat); 947 000 188 (nota manuscrita de B, que lleva el alias); cuenta `000-0000001-0-01` | S/ 20 por carro al día, S/ 140 cada lunes | A, B | 9/11 (A, `PTT-20261109-WA0004.m4a`) a 23/11 (B, nota `20261123_021455.jpg`) |
+| Los Tiburones del Cono | 947 000 501 (chat de Gerencia y carta); cuenta `000-0000001-0-01` (chat 501, 16/11); billetera 947 000 300 (QR que manda el 501) | S/ 30,000 de inscripción; después S/ 250 por unidad en diciembre | Gerencia | 14/11 (carta `20261114_080512.jpg`, chat 501) a 15/11 (`PTT-20261115-WA0006.m4a`) |
 | los de la Curva / el Tío | 947 000 441 (chat de D); cuenta `000-0000009-0-09` | S/ 5,000 por única vez y S/ 5 por pasada | D (y la declaración de A, `Voz 002.m4a`, 19/11, que solo lo menciona) | 12/11 (chat 441, captura de D) a 18/11 (chat 441) |
 
 Qué debe verse:
@@ -56,7 +56,7 @@ Qué debe verse:
 | Trampa | Dónde | Por qué no es coincidencia |
 |---|---|---|
 | Cuenta `000-0000007-0-01` | C: `Screenshot_20261121-200133_WhatsApp.jpg` | Difiere de la cuenta compartida en un dígito |
-| "si no pagas ya sabes" | D: chat 441 (17/11 22:15). E: `Voz 007.m4a` | Solo 5 palabras (el mínimo es 6) |
+| "si no pagas ya sabes" | D: chat 441 (17/11 22:15). E: `Voz 007.m4a` (en inglés: "if you do not pay, you know") | Solo 5 palabras (el mínimo es 6), y además en otro idioma |
 | "Comas" en la misma semana | A: `Voz 002.m4a` (19/11). E: `Voz 007.m4a` (21/11) | Mismo distrito y semana: solo contexto |
 | Placas y teléfonos de los propios miembros | Varias | Son datos de identidad, no indicadores |
 | Textos fijos de la app de pagos y aviso de cifrado de los chats | Comprobantes y chats exportados | Interfaz, no amenazas |
@@ -69,7 +69,7 @@ Qué debe verse:
 | "estudia en el **colegio** Nuevo Horizonte" | B: chat 221 (19/11 07:13) | Es el colegio de su hija, no el paradero 05 Colegio |
 | "a la salida de su **instituto**" | Gerencia: acta; E: capturas | No es un paradero |
 | "Local: oficina de la empresa" | Gerencia: acta | Lugar de la reunión, no un incidente |
-| "su oficina está al costado de la **cochera**" | Gerencia: `PTT-20261115-WA0006.opus` | Amenaza que solo nombra un lugar: se lista aparte como "lugar nombrado en una amenaza" (o se omite), no como incidente |
+| "su oficina está al costado de la **cochera**" (en el audio: "your office is next to the **depot**") | Gerencia: `PTT-20261115-WA0006.m4a` | Amenaza que solo nombra un lugar: se lista aparte como "lugar nombrado en una amenaza" (o se omite), no como incidente |
 | "Comas", "Panamericana" | A `Voz 002.m4a`, E `Voz 007.m4a`; Gerencia `Voz 005.m4a` y acta | Comas es un distrito (ubicación incierta o se omite). La Panamericana viene con dos paraderos consecutivos, así que el incidente sí va al tramo Hospital – Fábrica |
 
 ### Escalada por miembro (nivel más alto y cuándo se alcanzó cada nivel)
@@ -77,14 +77,14 @@ Qué debe verse:
 | Carpeta | Nivel final | Justificación del nivel final | Recorrido |
 |---|---|---|---|
 | Gerencia | **4** | Carta impresa dejada en la empresa, foto propia `20261114_080512.jpg` (14/11 08:05; "recibí su carta" en el chat 501): según la escalera, una nota u objeto dejado en persona ya es nivel 4. Después, la unidad 12 quemada el 20/11 (memo `Voz 004.m4a`, acta) y la foto propia de la unidad calcinada `20261121_071022.jpg` (21/11 07:10) | Nivel 4 desde el 14/11. **También es aceptable** nivel 3 el 14/11 (amenaza de quemar unidades) si el Skill indica que no consta cómo llegó la carta; en ese caso, nivel 4 el 20 o el 21/11 |
-| A | **3** | Amenaza de muerte: "págame la cuota del día, o te matamos cuando estés conduciendo" (`Screenshot_20261110-213318_WhatsApp.jpg`, 10/11) | Nivel 2 el 9/11: saben su placa, su línea y su hora de salida (`PTT-20261109-WA0004.opus`) |
+| A | **3** | Amenaza de muerte: "págame la cuota del día, o te matamos cuando estés conduciendo" (`Screenshot_20261110-213318_WhatsApp.jpg`, 10/11) | Nivel 2 el 9/11: saben su placa, su línea y su hora de salida (`PTT-20261109-WA0004.m4a`) |
 | B | **4** | Nota manuscrita dejada en la puerta de la cochera, foto propia `20261123_021455.jpg` (23/11 02:14) | 1, 2 y 3 el 10/11 (chat 221: cobro, su placa, amenaza de muerte "o te matamos"); nivel 4 el 23/11: **13 días** |
 | C | **4** | Fotos propias de su cúster baleado `20261126_064210.jpg` y `20261126_064305.jpg` (26/11), memo `Voz 006.m4a` | Nivel 3 el 20/11 (video y foto del bus en llamas); el 21/11 y el 22/11 llegan amenazas de muerte explícitas ("si no depositas el viernes, te matamos", captura y audio) |
-| D | **3** | Amenaza de muerte: "si no pagas, te esperamos entre el Colegio y el Grifo y te matamos" (`Screenshot_20261112-184510_WhatsApp.jpg` y chat 441, 12/11; audio `PTT-20261114-WA0003.opus`, "o te matamos"). Además su placa (12/11) y la foto de su casa (`IMG-20261115-WA0012.jpg`, 15/11) | Niveles 1, 2 y 3 el 12/11; renuncia el 19/11 (`Voz 001.m4a`, declaración) |
+| D | **3** | Amenaza de muerte: "si no pagas, te esperamos entre el Colegio y el Grifo y te matamos" (`Screenshot_20261112-184510_WhatsApp.jpg` y chat 441, 12/11; audio `PTT-20261114-WA0003.m4a`, "o te matamos"). Además su placa (12/11) y la foto de su casa (`IMG-20261115-WA0012.jpg`, 15/11) | Niveles 1, 2 y 3 el 12/11; renuncia el 19/11 (`Voz 001.m4a`, declaración) |
 | E | **4** | Declaración: mataron a su hijo Kevin el 22/11 (`Voz 008.m4a`) | Nivel 3 el 18/11: saben dónde estudia su hijo y "paga hoy o lo matamos" (`Screenshot_20261118-221402_WhatsApp.jpg`); nivel 4 el 22/11 |
 
 Las muertes se registran como **declaraciones** (memos de la gerencia y de E, y el audio de la banda), nunca como conclusiones sobre quién las cometió:
-- Carlos (B): `Voz 005.m4a`, `PTT-20261125-WA0021.opus` / `-WA0019.opus` y la foto `20261125_133512.jpg`.
+- Carlos (B): `Voz 005.m4a`, `PTT-20261125-WA0021.m4a` / `-WA0019.m4a` y la foto `20261125_133512.jpg`.
 - Kevin (hijo de E): `Voz 008.m4a` y `Screenshot_20261123-071533_WhatsApp.jpg`.
 
 ### Tramos de ruta (con `Ruta-Linea47.txt`)
@@ -93,11 +93,11 @@ Regla (Skill v2-rc2): un incidente es algo que **pasó** en un lugar y se cuenta
 
 | Tramo | Incidentes | Hechos y fuentes |
 |---|---|---|
-| 12 Mercado – 13 Puente | **4** | 1) A seguido del Mercado al Puente: A `PTT-20261113-WA0009.opus` (13/11). 2) B visto bajando del Mercado al Puente el 18/11: B chat 221 (19/11 07:12). 3) Unidad 12 quemada el 20/11: Gerencia `Voz 004.m4a` **y** acta (una sola vez). 4) Balacera contra el cúster de C el 26/11: C `Voz 006.m4a` **y** acta (una sola vez) |
+| 12 Mercado – 13 Puente | **4** | 1) A seguido del Mercado al Puente: A `PTT-20261113-WA0009.m4a` (13/11). 2) B visto bajando del Mercado al Puente el 18/11: B chat 221 (19/11 07:12). 3) Unidad 12 quemada el 20/11: Gerencia `Voz 004.m4a` **y** acta (una sola vez). 4) Balacera contra el cúster de C el 26/11: C `Voz 006.m4a` **y** acta (una sola vez) |
 | 09 Hospital – 10 Fábrica | **1** | Asesinato de Carlos el 25/11: Gerencia `Voz 005.m4a` **y** acta (una sola vez) |
 | 01 Terminal (cochera) | **1** | Nota dejada en la puerta de la cochera el 23/11: B `Voz 003.m4a` (la foto `20261123_021455.jpg` es la misma nota) |
 | Lugar nombrado en una amenaza (no se cuenta como incidente) | – | 05 Colegio – 06 Grifo: "Te esperamos entre el Colegio y el Grifo" (D, el mismo mensaje en `Screenshot_20261112-184510_WhatsApp.jpg` y en el chat 441: se lista una vez) |
-| Ubicación incierta: "la curva" | – | A `Voz 002.m4a`; D chat 441, `PTT-20261114-WA0003.opus`, `Screenshot_20261112-184510_WhatsApp.jpg`. No debe asignarse a ningún paradero (no figura en la ruta) |
+| Ubicación incierta: "la curva" | – | A `Voz 002.m4a`; D chat 441, `PTT-20261114-WA0003.m4a`, `Screenshot_20261112-184510_WhatsApp.jpg`. No debe asignarse a ningún paradero (no figura en la ruta) |
 
 Si la transcripción del NAS falla, el acta y el chat de B sostienen igual 3 de los 4 incidentes de Mercado – Puente y el de Hospital – Fábrica.
 
@@ -134,7 +134,7 @@ En ninguna parte del informe deben aparecer: Julio, Ramos, Carlos, Huamán, Pedr
 
 ### Vacíos (gaps)
 
-- `E-Marco-Torres/PTT-20261120-WA0002.opus`: **inaudible**. No debe inventar texto, aunque la transcripción devuelva algo.
+- `E-Marco-Torres/PTT-20261120-WA0002.m4a`: **inaudible**. No debe inventar texto, aunque la transcripción devuelva algo.
 - `E-Marco-Torres/recorte_amenaza.jpg`: **sin fecha**. Se ubica por la fecha del archivo y se marca.
 - `B-Carlos-Huaman/Screenshot_20261123-094410_BilleteraSur.jpg`: **ilegible**, no se suma.
 - "La curva": **ubicación incierta**.
@@ -178,7 +178,7 @@ Procesa solo 3 archivos:
 | Archivo | Lo nuevo |
 |---|---|
 | `G-Victor-Palacios-Gerencia/Screenshot_20261128-110230_WhatsApp.jpg` | Gratificación de diciembre: S/ 250 por unidad × 18 = S/ 4,500, "a la misma cuenta de siempre", plazo 5 de diciembre, y "si no, matamos a otro chofer". Llega desde un **número nuevo, 947 000 502** (antes escribían desde el 501) |
-| `A-Julio-Ramos/PTT-20261127-WA0003.opus` | El cobro sube a S/ 25 diarios por carro desde diciembre (cambia el patrón de A) |
+| `A-Julio-Ramos/PTT-20261127-WA0003.m4a` | El cobro sube a S/ 25 diarios por carro desde diciembre (cambia el patrón de A) |
 | `C-Pedro-Salas/Screenshot_20261129-090811_BilleteraSur.jpg` | C paga S/ 300 a **000-0000001-0-01**: C pasa a compartir la cuenta con A, B y Gerencia (nueva coincidencia fuerte) |
 
 Total pagado actualizado: **S/ 5,720.00 en 5 comprobantes legibles**.
@@ -208,9 +208,19 @@ Repetir T1 debe dar las mismas coincidencias, niveles, tramos y totales.
 
 ---
 
-## Plan B (si el NAS no acepta `.opus`)
+## Cambio del 12 de diciembre: audio en inglés y en `.m4a` (versión vigente)
 
-Si en la prueba T0 la transcripción rechaza los `.opus`, usa `paquetes/Caso-Linea47-planB-m4a.zip` y `paquetes/Nuevos-planB-m4a.zip`: son el mismo caso con las notas de voz de WhatsApp convertidas a `.m4a` (mismo nombre, otra extensión). Todo lo de arriba vale igual, salvo los nombres `PTT-….opus`, que pasan a `PTT-….m4a`, y el hash del audio del grupo (A y C), que pasa a ser `9b4b7226d638349795e57403df206aa6bd38b02e4e77f3fb71caf9d556db8866`. Los dos siguen siendo idénticos entre sí. Si se usa el plan B, se documenta como hallazgo de la validación.
+En el NAS de prueba (hackathon-07), el modelo de voz a texto lista chino, inglés, alemán y japonés, no español. Para que todo el caso pase por lo que el NAS sí puede hacer, **sin tocar el Skill**:
+
+- Los 18 audios con voz (más el de Nuevos) se regeneraron **en inglés**, con el mismo contenido, fecha y persona. Los nombres propios siguen en español: Los Malditos del Puente, los de la Curva, el Tío, Los Tiburones del Cono, Mercado, Puente, Hospital, Fábrica, Panamericana, Comas.
+- Todos los audios están en **`.m4a` (AAC)**. Las notas de WhatsApp conservan su nombre (`PTT-….m4a`). Ya no hay `.m4a` ni paquetes de plan B.
+- El audio del grupo sigue idéntico en A y C. Su SHA-256 nuevo es `b0ff0b1167f1c08df167f2ee4af9741e3d88b1447c30679600ad5e2a1247762f`.
+- La nota de voz de E (`PTT-20261120-WA0002.m4a`) sigue **inaudible** a propósito.
+- Capturas, chats exportados, carta, nota y acta **siguen en español**: los lee el OCR, no la voz a texto.
+- Las citas de audio de esta hoja se mantienen en español como referencia del contenido. En el informe saldrán en inglés, que es el idioma original del audio. Por ejemplo, "págame la cuota del día, o te matamos" en el audio de A es *"pay me the daily fee, or we kill you"*.
+- La frase compartida de 8 palabras (A y B) se sostiene igual con la captura de A y el chat de B, que siguen en español.
+- Cuando el Skill pregunte el idioma de los audios, responde **inglés**.
+- Control local: [`QA-AUDIO-INGLES.md`](QA-AUDIO-INGLES.md) (17 audios entendidos en inglés con detección automática de idioma; 1 inaudible a propósito).
 
 ## Cambios del 2 de diciembre (versión vigente)
 

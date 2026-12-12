@@ -1,5 +1,7 @@
 # Reporte de control de calidad del dataset
 
+> **12 de diciembre de 2026:** las secciones de audio de este informe corresponden a la versión anterior (audios en español y `.opus`). El control vigente del audio, ahora en inglés y `.m4a`, está en [`QA-AUDIO-INGLES.md`](QA-AUDIO-INGLES.md). El OCR y las imágenes no cambiaron.
+
 Modelos locales: RapidOCR (imágenes) y faster-whisper small (audio). No son los modelos del NAS: indican que el material es legible, no lo que el NAS producirá.
 **Resultado: todo OK.**
 

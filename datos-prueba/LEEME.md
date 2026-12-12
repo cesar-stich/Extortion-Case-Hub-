@@ -9,11 +9,11 @@ Todo en esta carpeta es **sintético**: la empresa "Línea 47", las bandas "Los 
 | `paquetes/Caso-Linea47.zip` | El caso: 6 carpetas de miembros (48 evidencias), la carpeta vacía `F-Nuevo-Ingreso` y `Ruta-Linea47.txt` | Sí |
 | `paquetes/Intercambio.zip` | `Indicadores-Linea12.md`, el archivo que "envía" otra empresa | Sí |
 | `paquetes/Nuevos.zip` | 3 archivos para el modo "solo lo nuevo" (se copian después del primer informe) | Sí, en la prueba T5 |
-| `paquetes/*-planB-m4a.zip` | Plan B: el mismo caso y los mismos nuevos, con las notas de voz de WhatsApp en `.m4a` | Solo si el NAS no acepta `.opus` (prueba T0) |
 | `dataset/` | Los mismos archivos sin comprimir, para revisarlos | No (usa los ZIP) |
 | `RESPUESTAS-ESPERADAS.md` | Hoja de corrección: coincidencias, trampas, niveles, tramos, pagos, vacíos | **Nunca** |
 | `EXPECTED-RESULTS.md` | Resumen en inglés para los jueces: cómo montar el caso, pedidos en inglés y resultados esperados | **Nunca** |
 | `manifiesto.csv` | Lista de los 53 archivos con fecha, tamaño y SHA-256 | No |
+| `QA-AUDIO-INGLES.md` | Control local de los audios en inglés (12 dic) | No |
 | `QA-REPORTE.md` | Control de calidad local: OCR, transcripción, duplicados y frases repetidas | No |
 | `hoja-de-contactos.jpg` | Vista rápida de las 53 evidencias | No |
 | `generador/` | El código que genera todo (se puede volver a generar) | No |
@@ -43,11 +43,15 @@ La guía paso a paso del día de prueba está en [`docs/GUIA-DIA-NAS.md`](../doc
 - Un alias compartido entre A y D.
 - Un número que amenazó a B y a E.
 
+## Idioma del audio (cambio del 12 de diciembre)
+
+Todos los audios (notas de voz y memos) están **en inglés** y en **`.m4a`**, porque el modelo de voz a texto del NAS de prueba lista chino, inglés, alemán y japonés, no español. Los nombres propios siguen en español (bandas, alias, paraderos, distrito). Capturas, chats, carta, nota y acta siguen en español: los lee el OCR. Cuando el Skill pregunte el idioma de los audios, responde **inglés**. El Skill no cambió.
+
 ## Formatos (como los produce un celular Android)
 
 | Formato | Ejemplo | Cantidad |
 |---|---|---|
-| Notas de voz de WhatsApp | `PTT-20261109-WA0004.opus` (Opus 16 kHz, mono) | 9 (+1 en Nuevos) |
+| Notas de voz de WhatsApp | `PTT-20261109-WA0004.m4a` (AAC 48 kHz, mono; en el celular serían `.opus`) | 9 (+1 en Nuevos) |
 | Memos de grabadora | `Voz 004.m4a` (AAC, con fecha interna) | 8 |
 | Capturas de chat y comprobantes | `Screenshot_20261110-213318_WhatsApp.jpg` (1082×2402) | 11, incluido un recorte (+2 en Nuevos) |
 | Fotos y videos recibidos por chat | `IMG-20261111-WA0016.jpg`, `VID-20261120-WA0003.mp4` (recomprimidos, sin EXIF) | 10 |
@@ -72,7 +76,7 @@ Las fechas de los archivos siguen la cronología (9 al 29 de noviembre de 2026, 
 1. `post_debadge.py dataset`: difumina los logotipos de marcas de vehículos en 4 fotos y conserva el EXIF.
 2. `post_acta.py <ruta del acta>`: rehace el acta con los paraderos de cada hecho, fecha interna del 26/11 y líneas que ya no se cortan.
 3. `rebuild_zips.py datos-prueba`: restaura la hora de Lima de cada archivo desde `manifiesto.csv`, actualiza tamaños y SHA-256, vuelve a crear la carpeta vacía `F-Nuevo-Ingreso` (git no guarda carpetas vacías) y rehace los ZIP.
-4. `planb_m4a.py datos-prueba <carpeta temporal>`: arma los ZIP del plan B.
+4. `audio_ingles_nas.py` (12 de diciembre): rehace todos los audios en inglés y en `.m4a` con voces Piper en_US, verifica cada uno con transcripción local sin indicar idioma y actualiza `manifiesto.csv`. Después se corre otra vez `rebuild_zips.py`. (`planb_m4a.py` quedó obsoleto.)
 
 | Parte | Cómo se hizo |
 |---|---|

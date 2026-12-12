@@ -1,6 +1,6 @@
 # Guía del día de prueba en el NAS
 
-Tu ventana: **del 2 de diciembre a las 20:00 PT (23:00 en Lima) al 3 de diciembre a las 19:00 PT (22:00 en Lima).** Las credenciales temporales llegan por correo cuando empieza la ventana. Mantén abierta tu sesión de UGREEN Cloud.
+Tu ventana: **del 11 de diciembre a las 20:00 PT (23:00 en Lima) al 12 de diciembre a las 19:00 PT (22:00 en Lima).** NAS asignado: hackathon-07. Las credenciales temporales llegan por correo cuando empieza la ventana. Mantén abierta tu sesión de UGREEN Cloud.
 
 Lo que no esté confirmado en el NAS real va marcado **(verificar)**: los menús exactos de UGOS y de Uliya pueden variar.
 
@@ -12,11 +12,10 @@ Descarga del repo `Extortion-Case-Hub-` (rama `ccr-687be5f0-07rvyl`, o `main` cu
 
 | Archivo | Para qué |
 |---|---|
-| `extortion-case-hub-v2-rc3.zip` (raíz del repo) | El Skill que vas a publicar e instalar (`rc1` y `rc2` quedan solo como respaldo) |
+| Skill en SkillHub: `extorsion-case` | Se instala con **Copiar prompt** desde My Skills (ver abajo). En el repo la carpeta del Skill sigue llamándose `extortion-case-hub` |
 | `datos-prueba/paquetes/Caso-Linea47.zip` | El caso (6 carpetas de miembros, la carpeta vacía y la ruta) |
 | `datos-prueba/paquetes/Intercambio.zip` | El archivo de indicadores de "Línea 12" |
 | `datos-prueba/paquetes/Nuevos.zip` | Los 3 archivos del modo "solo lo nuevo" (se suben después) |
-| `datos-prueba/paquetes/*-planB-m4a.zip` | Plan B: el mismo caso con las notas de voz en `.m4a`, solo si T0 muestra que el NAS no acepta `.opus` |
 | `datos-prueba/RESPUESTAS-ESPERADAS.md` | Tu hoja de corrección. **No se sube al NAS** |
 | `datos-prueba/hoja-de-contactos.jpg` | Vista rápida de las 53 evidencias |
 
@@ -30,12 +29,14 @@ Prepara también:
 1. **Entra al NAS** con las credenciales del correo, desde el navegador.
 2. **Publica e instala el Skill.**
    - El kit indica que los Skills se suben a SkillHub (`skills.ugreen.com/skill-hub/publish`), y tu cuenta está habilitada para el entorno de prueba.
-   - Sube `extortion-case-hub-v2-rc3.zip` y luego instálalo desde Uliya o desde Skill Hub en el NAS, siguiendo las instrucciones del correo **(verificar)**.
+   - En SkillHub, ve a tu perfil, My Skills, abre `extorsion-case` y pulsa **Copiar prompt** (solo aparece si la versión está publicada).
+   - Pégalo **tal cual** en el chat **por defecto** de Uliya en el NAS. El error `gRPC 10604` significa que el nombre del paquete no coincide con el registrado en SkillHub.
+   - Si Uliya no usa el Skill en un pedido, empieza el pedido con: **"Usa el skill extorsion-case."**
 3. **Crea la carpeta compartida** `Extorsion` en el administrador de archivos y, dentro, la carpeta `Informes` para los resultados.
 4. **Sube y extrae** `Caso-Linea47.zip` e `Intercambio.zip` dentro de `Extorsion` ("Extraer aquí").
    - Deben quedar `Extorsion/Caso-Linea47/...` y `Extorsion/Intercambio/Indicadores-Linea12.md`.
    - **No subas todavía** `Nuevos.zip`.
-5. **Revisa las fechas.** Abre las propiedades de `Caso-Linea47/A-Julio-Ramos/PTT-20261109-WA0004.opus`:
+5. **Revisa las fechas.** Abre las propiedades de `Caso-Linea47/A-Julio-Ramos/PTT-20261109-WA0004.m4a`:
    - Si dice **9 de noviembre de 2026** (20:47 hora de Lima, o la misma hora en otra zona), las fechas se conservaron.
    - Si dice **hoy**, el NAS las cambió. **No pasa nada:** los pedidos de abajo usan "del 1 de noviembre de 2026 a hoy", que funciona en ambos casos.
 6. **Para el álbum:** en la app Fotos ve a Configuración, Alcance de carpetas, y agrega `Extorsion/Caso-Linea47` **(verificar)**. Espera unos minutos a que indexe.
@@ -46,19 +47,19 @@ Prepara también:
 
 ## 3. Pruebas en orden
 
-Usa los pedidos tal cual. Están en español porque los datos son de Perú. Si quieres que el informe salga en inglés para el video, agrega al final: **"Respóndeme en inglés."** Graba cada prueba por separado.
+Usa los pedidos tal cual. Están en español porque los datos son de Perú; **los audios están en inglés**, así que si el Skill pregunta el idioma de los audios, responde "inglés". Si quieres que el informe salga en inglés para el video, agrega al final: **"Respóndeme en inglés."** Graba cada prueba por separado.
 
 ### T0. Formatos del NAS (5 minutos, antes de usar el Skill)
 Pídele a Uliya directamente, sin mencionar el Skill:
-> Transcribe el audio Extorsion/Caso-Linea47/A-Julio-Ramos/PTT-20261113-WA0009.opus. El idioma del audio es español.
+> Transcribe el audio Extorsion/Caso-Linea47/A-Julio-Ramos/PTT-20261113-WA0009.m4a. El idioma del audio es inglés.
 
-> Transcribe el audio Extorsion/Caso-Linea47/D-Luis-Quispe/Voz 001.m4a. El idioma del audio es español.
+> Transcribe el audio Extorsion/Caso-Linea47/D-Luis-Quispe/Voz 001.m4a. El idioma del audio es inglés.
 
 > Lee el texto de la imagen Extorsion/Caso-Linea47/A-Julio-Ramos/Screenshot_20261110-213318_WhatsApp.jpg.
 
 Qué mirar:
-- **Si el `.opus` falla por formato** y el `.m4a` funciona: borra `Caso-Linea47` del NAS, sube y extrae `Caso-Linea47-planB-m4a.zip` (y más tarde `Nuevos-planB-m4a.zip` en vez de `Nuevos.zip`). Anótalo como hallazgo.
-- **Si el español sale muy mal:** sigue igual. Los hallazgos principales (la cuenta, los archivos idénticos, los pagos, 3 de los 4 incidentes de Mercado – Puente) también están en capturas, chats y en el acta PDF. Anota la calidad para la documentación.
+- **Todos los audios están en inglés y en `.m4a`** (el modelo de voz del NAS lista chino, inglés, alemán y japonés). Las capturas y chats siguen en español y los lee el OCR.
+- **Si la transcripción sale mal:** sigue igual. Los hallazgos principales (la cuenta, los archivos idénticos, los pagos, 3 de los 4 incidentes de Mercado – Puente) también están en capturas, chats y en el acta PDF. Anota la calidad para la documentación.
 - **Si el OCR no lee la cuenta `000-0000001-0-01`:** anótalo; es el dato más importante del caso.
 
 ### T7. Carpeta vacía (2 minutos, valida la instalación)
@@ -67,12 +68,12 @@ Qué mirar:
 Esperado: dice que encontró cero archivos y se detiene.
 
 ### T1a. Empresa con 2 carpetas (mide el tiempo)
-> Hazme el informe de extorsión de empresa, con seudónimos, solo con las carpetas Extorsion/Caso-Linea47/A-Julio-Ramos y Extorsion/Caso-Linea47/B-Carlos-Huaman, del 1 de noviembre de 2026 a hoy. Los audios están en español. No hay cámaras.
+> Hazme el informe de extorsión de empresa, con seudónimos, solo con las carpetas Extorsion/Caso-Linea47/A-Julio-Ramos y Extorsion/Caso-Linea47/B-Carlos-Huaman, del 1 de noviembre de 2026 a hoy. Los audios están en inglés. No hay cámaras.
 
 Anota cuánto tarda. Si pasa de 30 minutos, el informe completo puede tardar más de 2 horas: empieza T1 de inmediato.
 
 ### T1. Empresa completa (caso principal 1)
-> Hazme el informe de extorsión de toda la empresa, con seudónimos, con la carpeta Extorsion/Caso-Linea47 y todas sus subcarpetas, del 1 de noviembre de 2026 a hoy, usando el archivo de ruta Extorsion/Caso-Linea47/Ruta-Linea47.txt. Los audios están en español. No hay cámaras.
+> Hazme el informe de extorsión de toda la empresa, con seudónimos, con la carpeta Extorsion/Caso-Linea47 y todas sus subcarpetas, del 1 de noviembre de 2026 a hoy, usando el archivo de ruta Extorsion/Caso-Linea47/Ruta-Linea47.txt. Los audios están en inglés. No hay cámaras.
 
 Compara con la sección T1 de `RESPUESTAS-ESPERADAS.md`:
 - 3 grupos de coincidencias fuertes y 4 medias.
@@ -154,7 +155,7 @@ Graba en bruto cada prueba; después editas.
 >
 > This is a synthetic test case: one bus company, six people, about fifty files. Voice notes, screenshots, receipts, photos, a video and exported chats, all fictional and marked as test data.
 >
-> I ask Uliya for the company report. The Skill delegates to the NAS experts: it inventories every folder, finds identical files across people, transcribes the Spanish voice notes, reads screenshots and receipts, extracts quotes from chats, and fingerprints every original with SHA-256.
+> I ask Uliya for the company report. The Skill delegates to the NAS experts: it inventories every folder, finds identical files across people, transcribes the voice notes, reads screenshots and receipts, extracts quotes from chats, and fingerprints every original with SHA-256.
 >
 > Here is what nobody could see before. One collection account appears in the files of two drivers and of the owner, signed by two different gangs, and each group gets its own profile: the account is shared while the phone numbers keep changing. The same video of a burning bus reached two drivers under different file names. The report states these as verifiable coincidences, never as conclusions. One driver went from a first demand to a note left at the depot in thirteen days. The owner paid five thousand soles, and three days later a bus was burned. Four incidents cluster between two stops of the route.
 >

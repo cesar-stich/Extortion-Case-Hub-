@@ -1,5 +1,7 @@
 # Plan maestro de datos de prueba (Ronda 2)
 
+> **Nota del 12 de diciembre de 2026:** este es el diseño original. En la versión vigente todos los audios están en inglés y en `.m4a` (ver `datos-prueba/LEEME.md`, sección "Idioma del audio").
+
 Documento interno, 1 dic 2026. Define la historia, cada evidencia, las respuestas correctas y cómo se prueba en el NAS. Todo es sintético y marcado como tal.
 
 > **Actualización (2 dic):** el dataset ya está generado en [`datos-prueba/`](../datos-prueba/LEEME.md). Durante la generación cambiaron algunos detalles para que la transcripción y el OCR fueran confiables:
