@@ -7,7 +7,7 @@
 ![Tested on](https://img.shields.io/badge/Tested%20on-UGREEN%20AI%20NAS%20(UGOS%20Pro)-E5322D?style=for-the-badge)
 ![Skill](https://img.shields.io/badge/Skill-extorsion--case%201.0.8-1F7AE0?style=for-the-badge)
 ![Assistant](https://img.shields.io/badge/Uliya-Smart%20Task%20Agent%20·%20on--device-555?style=for-the-badge)
-![Fingerprints](https://img.shields.io/badge/SHA--256-48%2F48%20exact-2EA043?style=for-the-badge)
+![Fingerprints](https://img.shields.io/badge/SHA--256-48%2F48%20correct-2EA043?style=for-the-badge)
 ![Date](https://img.shields.io/badge/Run-12%20Dec%202026-777?style=for-the-badge)
 
 **Everything on this page was captured on the hackathon NAS (`hackathon-07`) on 12 December 2026.**
@@ -25,6 +25,8 @@ All screenshots are real. All people, plates, phones and accounts are **syntheti
 </div>
 
 ---
+
+> **The files themselves.** The nine files that the NAS saved in `Informes` are stored unedited in [`outputs/`](outputs/README.md) and analysed in [`docs/15-the-saved-cards.md`](../docs/15-the-saved-cards.md).
 
 ## Why this matters, in one paragraph
 
@@ -126,7 +128,7 @@ We then checked every SHA-256 the NAS printed against `sha256sum` run on an inde
 | **B** driver | 10 | **10/10** ✅ | **4** (4) ✅ | **S/ 140** (140) ✅ | Alias *Los Malditos del Puente*; same account as A | Shows a relative's name and school; an unreadable receipt was not listed as a gap |
 | **C** driver | 9 | **9/9** ✅ | 3 (**4**) ❌ | **S/ 0** (0) ✅ | Video and photo hashes identical to B's (verified locally) | Threat screenshot failed to read; card first titled *Member A* and only saved correctly after we asked for the right title |
 | **D** driver | 5 | **5/5** ✅ | **3** (3) ✅ | **S/ 0** (0) ✅ | Different account (`…0009…`) correctly **not** matched to the others | One voice memo not transcribed; Uliya asked us to pick a file it already had the path to |
-| **E** collector | 6 | **6/6** ✅ | **4** (4) ✅ | **S/ 0** (0) ✅ | Threat timeline and level correct | **The deliberately inaudible voice note got an invented transcript** and was not flagged as a gap |
+| **E** collector | 6 | **6/6** ✅ | **4** (4) ✅ | **S/ 0** (0) ✅ | Threat timeline and level correct | **The deliberately inaudible voice note was counted as read and not flagged as a gap** (no text from it appears in the card) |
 | **G** management | 9 | **9/9** ✅ | **4** (4) ✅ | **S/ 5,000** (5,000) ✅ | Receipt to the same account `000-0000001-0-01`; alias *Los Tiburones del Cono* | 2 of 3 audio files not transcribed; card titled *Member X* |
 | **Total** | **48** | **48/48** ✅ | **5/6** | **6/6** | | |
 
@@ -181,7 +183,7 @@ The answer key was written **before** the run, while building the dataset, and w
 
 | Check | Result |
 |---|---|
-| SHA-256 fingerprints identical to an independent `sha256sum` | **48 / 48** |
+| SHA-256 fingerprints equal to an independent `sha256sum` | **48 / 48** (one printed with a capital letter, see the saved cards) |
 | Total paid per person | **6 / 6** |
 | Risk level per person | **5 / 6** (C: 3 instead of 4) |
 | Correct "newest card" selection for the company report | **6 / 6** |
@@ -205,7 +207,7 @@ We are publishing these because a tool for police evidence has to be trusted, an
 | # | What happened | Why it matters | Fix planned for the next version |
 |---|---|---|---|
 | 1 | **The company report could not be saved as a file.** The trace shows Uliya's order to the saving expert cut off right after its colon: *"Save this text as a note named company-report-line47 in the reports folder. The folder and the whole card text are:"*. The report never arrived, and the expert answered that it had not received the text. The order also said *reports folder*, not the `Informes` path we had given. Later attempts showed the Skill's catalog text in the approval dialog instead of the report (twice aimed at `/Extorsion/reports`). We **denied all three**. A Word copy then asked for a source file twice. The six driver cards (about 1,800–3,000 characters) were saved without trouble; the report is longer and has tables and quotation marks. | The report is complete on screen, but the owner must copy it out by hand. The approval gate caught the bad writes; nothing wrong was saved. | Make the saving step self-contained: write the destination `/volume1/Extorsion/Informes` literally, send the text in parts under about 3,000 characters, and check that the expert echoes the text back before asking for approval. |
-| 2 | **The inaudible voice note was transcribed with invented words** (driver E). | A transcript that does not exist could mislead an investigation. | Treat empty or low-confidence transcriptions as a gap: "audio present, content not understood". |
+| 2 | **The inaudible voice note was counted as read, with no gap** (driver E). | A reader would think the audio was understood and had nothing in it. | Treat empty or low-confidence transcriptions as a gap: "audio present, content not understood". |
 | 3 | **The identical video (B, C) was not reported**, although both cards printed the same hash. | The strongest proof that two "unrelated" victims face the same group was left out. | Compare every hash across cards, whatever the file type, before writing matches. |
 | 4 | Alias *los de la Curva* attached to A and B instead of A and D. | A wrong link is worse than a missing one. | Require a file citation for every medium match. |
 | 5 | Driver cards sometimes printed plates or relatives' names, and cards were titled by the wrong letter until we asked. | Privacy and traceability. | Apply pseudonyms to the card itself, not only to the company report; take the letter from the folder name. |

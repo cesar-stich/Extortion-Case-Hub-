@@ -2,7 +2,7 @@
 
 # Guided tour
 
-### From the problem to the proof, in fourteen short pages
+### From the problem to the proof, in fifteen short pages
 
 [← Back to the project page](../README.md)
 
@@ -39,6 +39,7 @@ flowchart LR
     L --> F["11 · Safety and privacy"]
     F --> I["12 · Install, test, remove"]
     I --> K["13 · Credits · 14 · FAQ"]
+    X --> Q["15 · The saved cards"]
 ```
 
 | | Page | Read it to learn | Time |
@@ -57,6 +58,7 @@ flowchart LR
 | 12 | [Install, test, remove](12-install-test-remove.md) | Reproduce it on your own NAS, and take it away again | 6 min |
 | 13 | [Credits and licences](13-credits-and-licenses.md) | Every third-party material with source and licence | 3 min |
 | 14 | [FAQ and glossary](14-faq-and-glossary.md) | Short answers and the local terms | 3 min |
+| 15 | [The saved cards](15-the-saved-cards.md) | The nine files the NAS saved, audited byte by byte against the real evidence and the answer sheet | 8 min |
 
 ---
 
@@ -65,7 +67,7 @@ flowchart LR
 | If you want to... | Go to |
 |---|---|
 | See the evidence and the screens quickly | [4](04-evidence-gallery.md) → [6](06-the-run-on-the-nas.md) |
-| Judge whether it works | [7](07-results-expected-vs-obtained.md) → [8](08-what-people-share.md) → [10](10-limits-failures-and-fixes.md) |
+| Judge whether it works | [7](07-results-expected-vs-obtained.md) → [8](08-what-people-share.md) → [15](15-the-saved-cards.md) → [10](10-limits-failures-and-fixes.md) |
 | Know which parts of the NAS it relies on | [5](05-how-it-uses-the-nas.md) |
 | Check that the claims match the proof | [9](09-promised-vs-delivered.md) |
 | Try it yourself | [12](12-install-test-remove.md) |
@@ -78,7 +80,7 @@ flowchart LR
 | Location | What it holds |
 |---|---|
 | [`../release/`](../release/README.md) | The delivered Skill, `extorsion-case` 1.0.8: ZIP, unpacked files, checksum and check result |
-| [`../nas-validation/`](../nas-validation/README.md) | The run report and the [file-by-file results](../nas-validation/PER-FILE-RESULTS.md) |
+| [`../nas-validation/`](../nas-validation/README.md) | The run report, the [file-by-file results](../nas-validation/PER-FILE-RESULTS.md) and the [nine saved files](../nas-validation/outputs/README.md) |
 | [`../datos-prueba/nas-day-english/`](../datos-prueba/nas-day-english/README.md) | The exact synthetic case that was run on the NAS, with its answer sheets (never upload those to a NAS) |
 | [`../extortion-case-hub/`](../extortion-case-hub/SKILL.md) | The fuller v2 design of the Skill |
 | [`PANORAMA-EXTORSION.md`](PANORAMA-EXTORSION.md) | Longer background on extortion in Peru, in Spanish |

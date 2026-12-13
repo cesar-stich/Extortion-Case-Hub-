@@ -19,7 +19,7 @@ This page lists each NAS capability, how the Skill uses it, the proof we capture
 |---|---|---|---|
 | 1 | **Smart Task Agent (“Uliya”) loads the Skill** | The person writes one sentence; the assistant loads `extorsion-case` | ✅ |
 | 2 | **File-manager expert** | Lists a folder with full paths; finds the saved cards | ✅ |
-| 3 | **Checksum tool (SHA-256)** | One fingerprint per file, computed on the NAS | ✅ 48 of 48 exact |
+| 3 | **Checksum tool (SHA-256)** | One fingerprint per file, computed on the NAS | ✅ 48 of 48 correct |
 | 4 | **Photo-recognition expert** | OCR of screenshots; visual analysis of photos | ⚠️ works, accuracy mixed |
 | 5 | **Knowledge expert: audio transcription** | Turns voice notes into text with a stated language | ⚠️ no Spanish on the test NAS |
 | 6 | **Document expert** | Reads exported chats, the PDF minutes and the saved cards | ✅ |

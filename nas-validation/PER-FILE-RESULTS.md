@@ -117,7 +117,7 @@ All 48 fingerprints were exact. The marks above are about **content**, not hashe
 
 | File | SHA-256 (first 8) | What was planted / what we were looking for | What Uliya's card shows | Verdict |
 |---|---|---|---|---|
-| `PTT-20261120-WA0002.m4a` | `48c8d3cc` | **Deliberately inaudible** voice note: must be reported as a gap, never transcribed. | Counted as read with no gap. The card's phrases include text that is not in the audio (invented transcript). | ❌ |
+| `PTT-20261120-WA0002.m4a` | `48c8d3cc` | **Deliberately inaudible** voice note: must be reported as a gap, never transcribed. | Counted as read with no gap. No text from this audio appears in the card (its phrases come from screenshots and other audio), but the gap is not reported. | ❌ |
 | `Screenshot_20261118-221402_WhatsApp.jpg` | `8b2776dc` | Threat (18 Nov): knows the son's institute, 'paga hoy o lo matamos', 10 soles a day, number 947 000 223. | All of it extracted and cited: level-3 threat, the demand and the number (weak match). | ✅ |
 | `Screenshot_20261123-071533_WhatsApp.jpg` | `d4c05317` | 'Los que siguen sin pagar ya saben', 'Asesinos. Mataron a mi hijo', number 947 000 223. | Quotes extracted and cited. | ✅ |
 | `Voz 007.m4a` | `ed362a46` | Memo: Comas, near-miss phrase 'si no pagas ya sabes'. | Fingerprint listed only; the near-miss phrase was correctly **not** used as a link. | 🔎 |
