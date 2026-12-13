@@ -6,7 +6,7 @@
 
 ![Tested on](https://img.shields.io/badge/Tested%20on-UGREEN%20AI%20NAS%20(UGOS%20Pro)-E5322D?style=for-the-badge)
 ![Skill](https://img.shields.io/badge/Skill-extorsion--case%201.0.8-1F7AE0?style=for-the-badge)
-![Model](https://img.shields.io/badge/Uliya-Qwen%203.5%2035B%20·%20on--device-555?style=for-the-badge)
+![Assistant](https://img.shields.io/badge/Uliya-Smart%20Task%20Agent%20·%20on--device-555?style=for-the-badge)
 ![Fingerprints](https://img.shields.io/badge/SHA--256-48%2F48%20exact-2EA043?style=for-the-badge)
 ![Date](https://img.shields.io/badge/Run-12%20Dec%202026-777?style=for-the-badge)
 
@@ -39,7 +39,7 @@ This page is the evidence that it works on real hardware, including the parts th
 | | |
 |---|---|
 | **Hardware** | UGREEN AI NAS, UGOS Pro web desktop (hackathon unit `hackathon-07`) |
-| **AI** | Uliya *Smart Task Agent*, model **Qwen 3.5 35B**, approval mode **"Ask every time"** |
+| **AI** | Uliya *Smart Task Agent* (the NAS's own on-device model), approval mode **"Ask every time"** |
 | **Skill** | `extorsion-case` **1.0.8**, installed from SkillHub, used exactly as published (validator: 0 errors, 0 warnings) |
 | **NAS experts used** | `file-agent` (inventory, SHA-256), `photo-agent` (OCR, image description), `knowledge-agent` (audio transcription, save note), `document-agent` (read files with citations) |
 | **Test case** | `/volume1/Extorsion/Caso-Linea47` — 6 people, **48 files**: WhatsApp chats (`.txt`), voice notes (`.m4a`), screenshots, wallet receipts, photos, 2 videos, a PDF meeting record, a route file |
@@ -116,7 +116,7 @@ Each person's folder was processed with one request:
 Use the skill extorsion-case. Driver report for the folder /volume1/Extorsion/Caso-Linea47/<folder>, 1 November 2026 to today. The audio is in English. There are no cameras.
 ```
 
-> The audio in the case is Spanish. Telling the NAS it was English is the likeliest reason several quotes came back translated or garbled; the official test prompt says Spanish. Details in [Every file, one by one](PER-FILE-RESULTS.md).
+> The voice notes on the NAS are in English: the NAS transcriber lists no Spanish, so the case was regenerated with English voices for this test (see [`datos-prueba/nas-day-english/`](../datos-prueba/nas-day-english/README.md)). Spanish proper names (*los de la Curva*, *el Tío*) were sometimes garbled; an independent local transcription shows the same garbling. Details in [Every file, one by one](PER-FILE-RESULTS.md).
 
 We then checked every SHA-256 the NAS printed against `sha256sum` run on an independent copy of the dataset.
 
@@ -229,10 +229,10 @@ Integrity re-check against the original copies, cross-company comparison, "what 
 ## 8. Reproduce it yourself
 
 1. Install the Skill **`extorsion-case`** from SkillHub on a UGREEN AI NAS.
-2. Extract [`datos-prueba/paquetes/Caso-Linea47.zip`](../datos-prueba/paquetes/Caso-Linea47.zip) into a shared folder `/volume1/Extorsion/` and create `/volume1/Extorsion/Informes`.
+2. Extract [`datos-prueba/nas-day-english/Caso-Linea47.zip`](../datos-prueba/nas-day-english/Caso-Linea47.zip) (the English-audio build that was run on the NAS) into a shared folder `/volume1/Extorsion/` and create `/volume1/Extorsion/Informes`.
 3. For each folder `A-…`, `B-…`, `C-…`, `D-…`, `E-…`, `G-…`:
    ```text
-   Use the skill extorsion-case. Driver report for the folder /volume1/Extorsion/Caso-Linea47/<folder>, 1 November 2026 to today. The audio is in Spanish. There are no cameras.
+   Use the skill extorsion-case. Driver report for the folder /volume1/Extorsion/Caso-Linea47/<folder>, 1 November 2026 to today. The audio is in English. There are no cameras.
    ```
    When asked, allow the driver card to be saved in `/volume1/Extorsion/Informes`.
 4. Then:
