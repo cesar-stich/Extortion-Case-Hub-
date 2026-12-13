@@ -36,6 +36,8 @@
 
 New to the topic? Skip to the [glossary](#glossary).
 
+> **🔴 Live on a real UGREEN AI NAS (12 Dec 2026):** six victims, 48 files, 48/48 fingerprints exact, the line-wide report with total paid S/ 5,420 — and an honest list of what still fails. **[See the NAS validation run →](nas-validation/README.md)**
+
 > **Judges and reviewers: test it yourself.** Download the synthetic case [`Caso-Linea47.zip`](datos-prueba/paquetes/Caso-Linea47.zip), extract it on the NAS and paste one English prompt. [`EXPECTED-RESULTS.md`](datos-prueba/EXPECTED-RESULTS.md) has a 19-file quick test, the full 49-file test and the result each one should give. The expected values are kept out of the Skill package on purpose, so the Skill cannot copy them.
 
 ---
