@@ -165,7 +165,7 @@ What Uliya did, step by step:
 | Medium | Alias *Los Malditos del Puente* | A, B | ✅ |
 | Medium | Same demand pattern: S/ 140 every Monday | A, B | ✅ |
 | Weak | Shared phone number `947 000 223` | B, E | ✅ kept as weak: a phone alone is never a link |
-| Medium | Alias *los de la Curva* | A, B | ❌ belongs to D |
+| Medium | Alias *los de la Curva* / *el Tío* | A, B | ⚠️ expected A and D: B is wrong, D was missed |
 | — | **Total paid by the line: S/ 280 + 140 + 0 + 0 + 0 + 5,000 = S/ 5,420** | all | ✅ |
 
 The report closes with the Skill's fixed safety line: *it stays on the NAS, it is for documentation, and in immediate danger contact the police first.* It names **no suspects**.
@@ -184,7 +184,7 @@ The answer key was written **before** the run, while building the dataset, and w
 | Correct "newest card" selection for the company report | **6 / 6** |
 | Strong matches found (account A-B-G, photo B-C, audio A-C, **video B-C**) | **3 / 4** — the identical video was missed: the report says *"video files not analyzed (checksum only)"* |
 | False strong matches | **0** — D's different account (`000-0000009-0-09`) was correctly left out |
-| Medium matches with a wrong person attached | **1** (*los de la Curva*) |
+| Medium matches with a wrong person attached | **1** (*los de la Curva*: B attached, D missed; expected A and D) |
 | Warning that one account used by two different gang names may belong to a third party | **Missing** |
 | Real names replaced by pseudonyms in the company report | ✅ (members appear as A–E and X) |
 | Inaudible audio reported as a gap instead of transcribed | ❌ (driver E) |
@@ -204,7 +204,7 @@ We are publishing these because a tool for police evidence has to be trusted, an
 | 1 | **The company report could not be saved as a file.** In 3 save attempts the NAS tried to save the Skill's catalog text instead of the report (twice to an unrequested `/Extorsion/reports` folder). We **denied all three**. A Word copy then asked for a source file. | The report is complete on screen, but the owner must copy it out by hand. The approval gate caught the bad writes; nothing wrong was saved. | Save the report in the same turn it is written, through `save-text` directly, with the destination fixed to `/Extorsion/Informes`. |
 | 2 | **The inaudible voice note was transcribed with invented words** (driver E). | A transcript that does not exist could mislead an investigation. | Treat empty or low-confidence transcriptions as a gap: "audio present, content not understood". |
 | 3 | **The identical video (B, C) was not reported**, although both cards printed the same hash. | The strongest proof that two "unrelated" victims face the same group was left out. | Compare every hash across cards, whatever the file type, before writing matches. |
-| 4 | Alias *los de la Curva* attached to A and B instead of D. | A wrong link is worse than a missing one. | Require a file citation for every medium match. |
+| 4 | Alias *los de la Curva* attached to A and B instead of A and D. | A wrong link is worse than a missing one. | Require a file citation for every medium match. |
 | 5 | Driver cards sometimes printed plates or relatives' names, and cards were titled by the wrong letter until we asked. | Privacy and traceability. | Apply pseudonyms to the card itself, not only to the company report; take the letter from the folder name. |
 | 6 | Some voice notes and screenshots could not be read ("file path issues", one OCR failure), and twice Uliya asked us to pick a file it already had the path to. | Lower coverage on some cases. | Pass full paths to every expert call; retry once, then list the file as a gap. |
 
