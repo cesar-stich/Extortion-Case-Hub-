@@ -16,6 +16,7 @@ All screenshots are real. All people, plates, phones and accounts are **syntheti
 [What we ran](#1-what-we-ran) ·
 [Watch it run](#2-watch-it-run) ·
 [Results, driver by driver](#3-results-driver-by-driver) ·
+[**Every file, one by one**](PER-FILE-RESULTS.md) ·
 [The line-wide report](#4-the-line-wide-report) ·
 [Scored against the answer key](#5-scored-against-the-answer-key) ·
 [Known limitations](#6-known-limitations-and-what-we-learned) ·
@@ -112,8 +113,10 @@ Every save stops at *"¿Guardar en el NAS?"* until a person clicks. Here we **de
 Each person's folder was processed with one request:
 
 ```text
-Use the skill extorsion-case. Driver report for the folder /volume1/Extorsion/Caso-Linea47/<folder>, in English, with pseudonyms.
+Use the skill extorsion-case. Driver report for the folder /volume1/Extorsion/Caso-Linea47/<folder>, 1 November 2026 to today. The audio is in English. There are no cameras.
 ```
+
+> The audio in the case is Spanish. Telling the NAS it was English is the likeliest reason several quotes came back translated or garbled; the official test prompt says Spanish. Details in [Every file, one by one](PER-FILE-RESULTS.md).
 
 We then checked every SHA-256 the NAS printed against `sha256sum` run on an independent copy of the dataset.
 
@@ -201,7 +204,7 @@ We are publishing these because a tool for police evidence has to be trusted, an
 
 | # | What happened | Why it matters | Fix planned for the next version |
 |---|---|---|---|
-| 1 | **The company report could not be saved as a file.** In 3 save attempts the NAS tried to save the Skill's catalog text instead of the report (twice to an unrequested `/Extorsion/reports` folder). We **denied all three**. A Word copy then asked for a source file. | The report is complete on screen, but the owner must copy it out by hand. The approval gate caught the bad writes; nothing wrong was saved. | Save the report in the same turn it is written, through `save-text` directly, with the destination fixed to `/Extorsion/Informes`. |
+| 1 | **The company report could not be saved as a file.** The trace shows Uliya's order to the saving expert cut off right after its colon: *"Save this text as a note named company-report-line47 in the reports folder. The folder and the whole card text are:"*. The report never arrived, and the expert answered that it had not received the text. The order also said *reports folder*, not the `Informes` path we had given. Later attempts showed the Skill's catalog text in the approval dialog instead of the report (twice aimed at `/Extorsion/reports`). We **denied all three**. A Word copy then asked for a source file twice. The six driver cards (about 1,800–3,000 characters) were saved without trouble; the report is longer and has tables and quotation marks. | The report is complete on screen, but the owner must copy it out by hand. The approval gate caught the bad writes; nothing wrong was saved. | Make the saving step self-contained: write the destination `/volume1/Extorsion/Informes` literally, send the text in parts under about 3,000 characters, and check that the expert echoes the text back before asking for approval. |
 | 2 | **The inaudible voice note was transcribed with invented words** (driver E). | A transcript that does not exist could mislead an investigation. | Treat empty or low-confidence transcriptions as a gap: "audio present, content not understood". |
 | 3 | **The identical video (B, C) was not reported**, although both cards printed the same hash. | The strongest proof that two "unrelated" victims face the same group was left out. | Compare every hash across cards, whatever the file type, before writing matches. |
 | 4 | Alias *los de la Curva* attached to A and B instead of A and D. | A wrong link is worse than a missing one. | Require a file citation for every medium match. |
@@ -218,7 +221,7 @@ Integrity re-check against the original copies, cross-company comparison, "what 
 
 - **All processing happened on the NAS.** Transcription, OCR, fingerprints and the report used the NAS's own experts and on-device model.
 - **No original was touched.** The case folders kept every file; new files appeared only in `/Extorsion/Informes`.
-- **Every write needed a human click**, and the human could say no — we did, four times.
+- **Every write needed a human click**, and the human could say no — we did, five times (three saves denied, two file-picker requests closed).
 - **The report names no suspects** and gives no advice to pay. Matches are facts with their source file.
 
 ---
@@ -229,7 +232,7 @@ Integrity re-check against the original copies, cross-company comparison, "what 
 2. Extract [`datos-prueba/paquetes/Caso-Linea47.zip`](../datos-prueba/paquetes/Caso-Linea47.zip) into a shared folder `/volume1/Extorsion/` and create `/volume1/Extorsion/Informes`.
 3. For each folder `A-…`, `B-…`, `C-…`, `D-…`, `E-…`, `G-…`:
    ```text
-   Use the skill extorsion-case. Driver report for the folder /volume1/Extorsion/Caso-Linea47/<folder>, in English, with pseudonyms.
+   Use the skill extorsion-case. Driver report for the folder /volume1/Extorsion/Caso-Linea47/<folder>, 1 November 2026 to today. The audio is in Spanish. There are no cameras.
    ```
    When asked, allow the driver card to be saved in `/volume1/Extorsion/Informes`.
 4. Then:
