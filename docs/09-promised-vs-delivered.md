@@ -22,7 +22,7 @@ The promises are from the project’s own [validation plan](../extortion-case-hu
 
 | Promised | On the real NAS | Verdict |
 |---|---|---|
-| Every file gets a **SHA-256**, and every statement cites a file | 48 of 48 fingerprints exact; evidence tables cite files (one citation named a file that does not exist) | ✅ |
+| Every file gets a **SHA-256**, and every statement cites a file | 48 of 48 fingerprints correct; evidence tables cite files (one citation named a file that does not exist) | ✅ |
 | Strong match: one account signed by **two aliases**, reported once with both aliases and a **third-party warning** | The shared account was found in three folders; the second alias and the warning were not written | ⚠️ |
 | Strong match: **identical files** received by two people | The identical photo was found; the identical **video was missed** (videos are not read) | ⚠️ |
 | Strong match: an identical voice note with the **group-chat warning** | Found; the warning was not written | ⚠️ |
@@ -35,7 +35,7 @@ The promises are from the project’s own [validation plan](../extortion-case-hu
 | **Pseudonyms**: no names, relatives or schools in the company report | None in the company report; **two driver cards** printed a child’s first name (and a school) | ⚠️ |
 | An **alias profile** per group | Not produced | ❌ |
 | Every **gap** with a documentation step | Gaps listed as unread files; no closing steps | ❌ |
-| An inaudible audio becomes a **gap; nothing invented** | One card **invented text** for it | ❌ |
+| An inaudible audio becomes a **gap; nothing invented** | E’s card counted it as read and listed **no gap** (no text from it was invented) | ❌ |
 | **Each write waits for approval** | Every write asked; denied writes saved nothing | ✅ |
 | The report is **saved** and the originals copied with matching hashes | Cards saved; the **company report was not**; copies not tested | ❌ / ➖ |
 | Tags, a Photos album and a Word copy | Not achieved; the Word copy opened a file picker | ❌ |

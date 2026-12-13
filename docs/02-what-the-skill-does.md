@@ -58,7 +58,7 @@ The level is read from the evidence, not guessed: a photo of the person’s stre
 * It **never investigates, accuses, contacts anyone or pays**. It writes a report, and a person decides what to do with it.
 * It **never writes a person’s name, a school or a bus plate** in a company report: people are “Member A, B, C…”, the office is another member, and the plates are masked.
 * It **never says “the same gang”** or “confirmed link”: a match is a shared fact, not proof of who did it.
-* It **never invents**: if a file cannot be read, it is listed under “gaps”. (In the real-NAS run it did invent a transcript for an inaudible audio; see [limits](10-limits-failures-and-fixes.md).)
+* It **never invents**: if a file cannot be read, it is listed under “gaps”. (In the real-NAS run it counted an inaudible audio as read without listing a gap; see [the saved cards](15-the-saved-cards.md).)
 * It **never writes anything without approval**: the NAS shows an approval dialog and the person may deny it.
 * It **never sends files, transcripts or indicators outside the NAS**, and it never asks for a password.
 * It **never calls the security-camera expert** when the person says there are no cameras.

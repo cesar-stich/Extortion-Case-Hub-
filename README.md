@@ -41,7 +41,7 @@ We ran the delivered Skill, **`extorsion-case` 1.0.8**, on a real UGREEN AI NAS 
 
 | What we measured | Result |
 |---|---|
-| File fingerprints (SHA-256) | **48 of 48 exact** |
+| File fingerprints (SHA-256) | **48 of 48 correct** |
 | Total paid by the line | **S/ 5,420 exact** |
 | Time for the company report | about **15 to 17 minutes**, from one sentence |
 | Strong matches that only exist across folders | **3 of 4 found**: the same account for three people, the same photo for two, the same audio for two |
@@ -76,6 +76,7 @@ We ran the delivered Skill, **`extorsion-case` 1.0.8**, on a real UGREEN AI NAS 
 | 12 | [Install, test, remove](docs/12-install-test-remove.md) | Reproduce it on your own NAS and take it away again |
 | 13 | [Credits and licences](docs/13-credits-and-licenses.md) | Every third-party material, its source and licence |
 | 14 | [FAQ and glossary](docs/14-faq-and-glossary.md) | Short answers and local terms (*cupo*, *cobrador*, *paradero*) |
+| 15 | [**The saved cards**](docs/15-the-saved-cards.md) | The nine files the NAS saved, downloaded and audited against the real evidence |
 
 ---
 
@@ -193,7 +194,7 @@ flowchart LR
 
 | NAS expert | What the Skill asks of it | Seen working on the real NAS? |
 |---|---|---|
-| `file-agent` | List a folder with full paths, find the saved cards, SHA-256 of every file | ✅ 48 of 48 exact |
+| `file-agent` | List a folder with full paths, find the saved cards, SHA-256 of every file | ✅ 48 of 48 correct |
 | `photo-agent` | OCR of screenshots and payment captures, description of photos | ✅ with mixed accuracy |
 | `knowledge-agent` | Transcription of one voice note at a time, saving a note | ⚠️ no Spanish on the test NAS; saving was unreliable |
 | `document-agent` | Chats, the PDF minutes, the saved cards | ✅ |
@@ -244,7 +245,7 @@ More detail: [`escalation-ladder.md`](extortion-case-hub/references/escalation-l
 - It never files the complaint.
 - It never deletes, moves, edits or renames an original file.
 - Pseudonyms in the company report; it respects NAS folder permissions (a person can only obtain their own report).
-- Unreadable or inaudible material is marked as such. (On the real NAS one card did invent words for an inaudible audio: that is listed as a failure in [limits](docs/10-limits-failures-and-fixes.md).)
+- Unreadable or inaudible material is marked as such. (On the real NAS the card of person E counted a deliberately inaudible voice note as read and listed no gap: that is a failure, see [the saved cards](docs/15-the-saved-cards.md).)
 - In case of immediate danger, it first tells the user to call the police or emergency services.
 
 ---
@@ -266,8 +267,8 @@ More detail: [`escalation-ladder.md`](extortion-case-hub/references/escalation-l
 | | |
 |---|---|
 | **Delivered** | `extorsion-case` 1.0.8 on SkillHub; ZIP and unpacked files in [`release/`](release/README.md). Passes the official static checker with 0 errors and 0 warnings |
-| **Tested on a real NAS** | 11 and 12 December 2026, with a synthetic six-person bus line. 48 of 48 fingerprints exact; S/ 5,420 exact; 3 of 4 strong matches; 5 of 6 levels; no write without approval. [Results](docs/07-results-expected-vs-obtained.md) |
-| **Failed or incomplete** | No video analysis; one wrong escalation level; one alias attached to the wrong people; **the company report could not be saved**; one card invented words for an inaudible audio; some cards printed a child's first name. [Limits and fixes](docs/10-limits-failures-and-fixes.md) |
+| **Tested on a real NAS** | 11 and 12 December 2026, with a synthetic six-person bus line. 48 of 48 fingerprints correct; S/ 5,420 exact; 3 of 4 strong matches; 5 of 6 levels; no write without approval. [Results](docs/07-results-expected-vs-obtained.md) |
+| **Failed or incomplete** | No video analysis; one wrong escalation level; one alias attached to the wrong people; **the company report could not be saved**; an inaudible voice note was counted as read, with no gap; five of six cards printed a name or a plate; two of the nine saved files were not cards. [The saved cards](docs/15-the-saved-cards.md) · [Limits and fixes](docs/10-limits-failures-and-fixes.md) |
 | **Not tested** | Update mode, indicator export, comparison with another company, integrity re-check, sealed copies, tags, album and Word copy, cameras, and the permission split between a member and the administrator (one account was used) |
 | **Not available on the test NAS** | Spanish transcription. The voice notes were regenerated in English for the test |
 | **Next** | Fix the saving step; compare fingerprints of every file type across cards; treat low-confidence transcriptions as gaps; test with two real accounts; a pilot with a real company, with consent and legal guidance |
@@ -305,11 +306,12 @@ All names, phone numbers, accounts and plates in the test case are fictional; an
 ```text
 .
 ├── README.md                                  <- you are here
-├── docs/                                      <- the guided tour: 14 pages, start at docs/README.md
+├── docs/                                      <- the guided tour: 15 pages, start at docs/README.md
 │   ├── assets/                                <- evidence tiles, NAS screenshots, diagrams, charts
 │   └── index.html, pitch-script.md, ...       <- project web page, concept-video script, Spanish notes
 ├── release/                                   <- the delivered Skill, extorsion-case 1.0.8 (ZIP + unpacked)
 ├── nas-validation/                            <- the real-NAS run: report, per-file results, animations
+│   └── outputs/                               <- the nine files the NAS saved in Informes, unedited
 ├── extortion-case-hub/                        <- the v2 design of the Skill (source)
 │   ├── SKILL.md
 │   └── references/                            <- eight supporting documents

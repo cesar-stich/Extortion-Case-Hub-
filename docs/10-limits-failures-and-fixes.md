@@ -9,7 +9,7 @@ A tool that handles evidence has to be trusted, and trust starts with saying wha
 | # | What happened | Why it matters | Fix for the next version |
 |---|---|---|---|
 | 1 | **The company report could not be saved as a file.** The trace shows the assistant’s order to the saving expert **cut off right after its colon** (*“Save this text as a note named company-report-line47 in the reports folder. The folder and the whole card text are:”*), so the text never arrived. The order also said “reports folder”, not the `Informes` path we had given. Later attempts put the Skill’s catalogue text in the approval dialog instead of the report. We denied all three. A Word copy then opened a file picker twice. The six driver cards (about 1,800 to 3,000 characters) saved without trouble; the report is longer and has tables and quotation marks | The report was complete on screen but the owner would have to copy it out by hand. The approval dialog **caught the bad writes**: nothing wrong was saved | Make the saving step self-contained: write the destination `/volume1/Extorsion/Informes` literally; send the text in parts under about 3,000 characters; check that the expert echoes the text back before approving |
-| 2 | **An inaudible voice note got invented words** in one card (fare collector E) | A transcript that does not exist could mislead an investigation | Treat an empty or low-confidence transcription as a gap: “audio present, content not understood” |
+| 2 | **An inaudible voice note was counted as read, with no gap** in one card (fare collector E) | A reader would think the audio was understood and had nothing in it | Treat an empty or low-confidence transcription as a gap: “audio present, content not understood” |
 | 3 | **The identical video of B and C was not reported**, although both cards printed the same fingerprint | It was the strongest proof that two victims received the same file | Compare every fingerprint across cards, whatever the file type, before writing matches |
 | 4 | The alias *los de la Curva* was attached to **A and B instead of A and D** | A wrong link is worse than a missing one | Require a file citation for every medium match |
 | 5 | **C’s level was 3, not 4.** His card read his own memo about the shot minibus but did not use it, or the photos of the bus, to set the level | Under-reports the seriousness of one person’s case | Require the level to cite the file that sets it, and list every file that supports a higher level |
@@ -50,3 +50,5 @@ Earlier in the day two cards were saved with the wrong content. When we then ask
 6. A pilot with a real company, with consent and legal guidance, once the above is solid.
 
 <p align="right"><a href="11-safety-privacy-and-misuse.md">Next: safety, privacy and misuse →</a></p>
+
+> **See also:** [The saved cards](15-the-saved-cards.md) checks the real saved files against the evidence and the answer sheet, and lists the seven changes we would make first.

@@ -8,7 +8,7 @@ The answer sheet was written **before** the test and was **never given to the NA
 
 | Measure | Expected | Obtained |
 |---|---|---|
-| SHA-256 fingerprints of the 48 files | 48 exact | **48 of 48 exact** (checked against `sha256sum` on an independent copy) |
+| SHA-256 fingerprints of the 48 files | 48 exact | **48 of 48 correct** (checked against `sha256sum` on an independent copy) |
 | Amount paid, per driver card | 6 cards with the right total | **6 of 6** |
 | Total paid by the whole line | S/ 5,420 | **S/ 5,420** |
 | Escalation level per person | 6 right | **5 of 6** (C was given 3; the answer is 4 because his minibus was shot at) |
@@ -87,8 +87,10 @@ The answer sheet defines scenarios T1 to T9. This table says which ones the real
 ## What the Skill added that nobody asked for (good and bad)
 
 * **Good:** a “facts that could be relevant to the police” section; a note that the report stays on the NAS and that in immediate danger one should contact the police first; and, in an earlier run with only one valid card, an honest “I cannot identify matches with a single card” instead of inventing one.
-* **Bad:** in one card, text for E’s **inaudible** audio was invented; cards for B and E printed a child’s first name (and B’s, the school); some cards listed non-aliases (an account holder’s initials, “Co-workers”) and non-places (an app and a bank); one citation named a file that does not exist; the office card was titled “Member X”.
+* **Bad:** E’s card counted the **inaudible** audio as read and listed no gap; five of six final cards printed a name, a school or a plate (the children of B and E by first name, B’s school); one card is one block of text and another has literal `\n` marks; some cards listed non-aliases (an account holder’s initials, “Co-workers”) and non-places (an app and a bank); one citation named a file that does not exist; the office card was titled “Member X”.
 
 Each of these is listed with its fix in [limits, failures and fixes](10-limits-failures-and-fixes.md).
 
 <p align="right"><a href="08-what-people-share.md">Next: what the people share →</a></p>
+
+> **See also:** the nine files that the NAS saved were later downloaded and audited line by line in [The saved cards](15-the-saved-cards.md).
