@@ -1,0 +1,18 @@
+name: Verificar Skill
+
+on:
+  push:
+    paths: ['extortion-case-hub/**', 'tools/uliya-skill-kit/**']
+  pull_request:
+    paths: ['extortion-case-hub/**', 'tools/uliya-skill-kit/**']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificador uliya-skill-kit (falla si hay errores)
+        run: scripts/check-skill.sh

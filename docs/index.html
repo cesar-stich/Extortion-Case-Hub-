@@ -91,9 +91,9 @@ footer a{color:var(--m)}
 <h2>Bus companies pay to stay alive.</h2>
 <p class="sub">In Lima and Callao, gangs charge a daily "cupo" per bus. The threats arrive as voice notes from disposable numbers. Drivers delete them out of fear, and the police receive loose files they cannot verify or connect.</p>
 <div class="stats">
-<div class="card stat"><b>26,585</b><span>extortion complaints in Peru in 2025</span><small>INEI with National Police data, via Exitosa Noticias</small></div>
-<div class="card stat"><b style="color:var(--red)">~80%</b><span>of about 400 bus companies in Lima and Callao are extorted, often by several gangs</span><small>Transport leaders in broadcast interviews</small></div>
-<div class="card stat"><b>20</b><span>sentences from more than 85,000 complaints in five years</span><small>Caretas</small></div>
+<div class="card stat"><b>26,585</b><span>extortion complaints in Peru in 2025</span><small>Head of INEI, via Exitosa Noticias</small></div>
+<div class="card stat"><b style="color:var(--red)">~80%</b><span>of crime victims in Lima and Callao do not report</span><small>INEI, Bulletin No. 05, October 2026</small></div>
+<div class="card stat"><b>1,470</b><span>people sentenced (about 1.7%) out of roughly 85,000 complaints, 2020 to 2025</span><small>Analysis reported by Infobae</small></div>
 </div></div></section>
 
 <section id="how"><div class="wrap">
@@ -102,7 +102,7 @@ footer a{color:var(--m)}
 <p class="sub">The company runs a UGREEN AI NAS at its depot. Our Skill is the conductor: it hands each job to the NAS's own expert agents, all read-only on the originals.</p>
 <div class="grid3">
 <div class="card step"><b>1</b><h3>Drivers back up</h3><p>Phones copy threats, screenshots and payment captures into a private folder per driver, over the depot Wi-Fi.</p></div>
-<div class="card step"><b>2</b><h3>The Skill reads</h3><p>Five NAS experts inventory files, read screenshots, transcribe Spanish voice notes, read chats and the route, and link camera events.</p></div>
+<div class="card step"><b>2</b><h3>The Skill reads</h3><p>Five NAS experts inventory files, read screenshots, transcribe voice notes in a stated language, read chats and the route, and (if the company has cameras) link camera events.</p></div>
 <div class="card step"><b>3</b><h3>Reports come out</h3><p>Every file gets a SHA-256 fingerprint. Reports show matches between drivers, escalation and what could not be read.</p></div>
 </div></div></section>
 
@@ -142,7 +142,7 @@ footer a{color:var(--m)}
 <li>Never edits, moves or deletes an original file</li><li>Never invents what it could not read</li>
 </ul>
 <div style="height:26px"></div>
-<div class="honest"><b>HONEST STATUS</b><p>The Skill package passes the official validator with 0 errors and 0 warnings. It has <strong>not yet run on a real NAS</strong>; testing it there is the next step. The demo and the images are illustrative, with synthetic data.</p></div>
+<div class="honest"><b>HONEST STATUS</b><p>The delivered Skill, <code>extorsion-case</code> 1.0.8, passes the official static checker with 0 errors and 0 warnings, and it was <strong>run on a real UGREEN AI NAS on 11 and 12 December 2026</strong> with a synthetic six-person case: 48 of 48 fingerprints exact, 3 of 4 strong matches found, and a list of what failed. <a href="https://github.com/cesar-stich/extortion-case-hub-">Read the guided tour on GitHub</a>. The 2-minute concept video and the report mockups are illustrative, with synthetic data.</p></div>
 </div></section>
 
 <footer><div class="wrap">Built for the UGREEN Hackathon 2026 on AI NAS ·

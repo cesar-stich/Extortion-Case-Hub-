@@ -2,7 +2,7 @@
 
 The 2-minute demo video uses this narration (English). The video itself: <https://www.youtube.com/watch?v=JxxjrwvxM5M>
 
-> The video is an **illustrative animation with synthetic data**, narrated with an AI-generated voice. The Skill has not yet run on a real NAS.
+> This is the script of the **Round 1 concept video**: an illustrative animation with synthetic data, narrated with an AI-generated voice. It was written before the real-NAS test; where it says the Skill has not yet run on a NAS, see [the run on the real NAS](06-the-run-on-the-nas.md) for what happened later (December 2026).
 
 | Scene | Narration |
 |---|---|
